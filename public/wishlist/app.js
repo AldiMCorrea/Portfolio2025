@@ -205,7 +205,7 @@ const ITEMS = [
     es: "Bata de ducha blanca", en: "White bathrobe",
     noteEs: "100% algodón · talle S o M. Para salir de la ducha como señora de novela de las 3 de la tarde 🛁", noteEn: "100% cotton · size S or M. To step out of the shower like a soap-opera diva 🛁",
     url: ML + "/bata-de-toalla-palette-crepe-100-algodon-400-grm2/up/MLAU3571466985" },
-  { id: "parlante", tier: "mid", img: "parlante.jpg", price: 87500,
+  { id: "parlante", tier: "mid", group: true, multi: true, img: "parlante.jpg", price: 87500,
     es: "Parlantito para entrenar al aire libre", en: "Portable speaker for outdoor workouts",
     noteEs: "JBL Go 5 para entrenar con mis amigas 🎶 Pero para, para, para: no me hago la fifi, ¡regalame el que venga mientras no chille! Andá al chino si querés 😂", noteEn: "JBL Go 5 for training with my friends 🎶 But hold on: I'm not fancy, any speaker works as long as it doesn't screech! 😂",
     url: ML + "/parlante-portable-jbl-go-5-bluetooth-48w-pro-sound-auracast-negro/p/MLA67497923" },
@@ -214,7 +214,7 @@ const ITEMS = [
     noteEs: "Aesthetic, sin marca · blanco, negro, celeste o beige · talle M o L", noteEn: "Aesthetic, any brand · white, black, light blue or beige · size M or L",
     url: ML + "/short-deportivo-biker-mujer-liso-gym-yoga/up/MLAU5158360732",
     inspo: PIN("aesthetic gym outfit women beige white black light blue") },
-  { id: "isadora", tier: "mid", img: "isadora.jpg", price: 70200,
+  { id: "isadora", tier: "mid", group: true, multi: true, img: "isadora.jpg", price: 70200,
     es: "Perfume Isadora Caramel", en: "Isadora Caramel perfume",
     noteEs: "Notas de almendra y coco, 75 ml. Para oler a postre todo el día 🥥", noteEn: "Almond & coconut notes, 75 ml. To smell like dessert all day 🥥",
     url: ML + "/perfume-caramel-isadora-con-notas-de-almendras-y-coco-75ml/p/MLA68459047" },
@@ -228,31 +228,31 @@ const ITEMS = [
     noteEs: "Top + short seamless · beige, blanco, negro o celeste · talle M", noteEn: "Seamless top + shorts · beige, white, black or light blue · size M",
     url: "https://articulo.mercadolibre.com.ar/MLA-1942724056-short-con-frunce-top-seamless-acanalado-702-boreal-store-_JM",
     inspo: PIN("aesthetic matching gym set women beige") },
-  { id: "freidora", tier: "dream", img: "freidora.jpg", price: 112300,
+  { id: "freidora", tier: "dream", group: true, multi: true, img: "freidora.jpg", price: 112300,
     es: "Freidora de aire", en: "Air fryer",
     noteEs: "Cecotec 6,5 L digital (la famosa airfiasher 😂). Prometo invitarte las primeras papas, palabra de cumpleañera 🍟", noteEn: "Cecotec 6.5 L digital. I promise you get the first fries, birthday-girl's word 🍟",
     url: ML + "/freidora-de-aire-sin-aceite-cecotec-cecofry-fantastik-6500-inox-1700w-65l-12-menus-perfectcook-pantalla-tactil-temperatura-80-200c-acero-inoxidable/p/MLA53924845" },
-  { id: "nb530", tier: "dream", img: "nb530.jpg", price: 129900,
+  { id: "nb530", tier: "dream", group: true, multi: true, img: "nb530.jpg", price: 129900,
     es: "Zapas New Balance 530 blancas", en: "White New Balance 530 sneakers",
     noteEs: "O cualquier NB aesthetic blanca o beige · talle 36,5 👟 Con estas corro hacia mis sueños (bueno, camino, tampoco exageremos)", noteEn: "Or any aesthetic white/beige NB · size 36.5 (AR) / US 6.5 W 👟 To run towards my dreams (ok, walk, let's not exaggerate)",
     url: ML + "/nb-530-adultos-liso-ar/p/MLA29583559" },
-  { id: "running", tier: "dream", img: "adidas-run.jpg", price: 110000,
+  { id: "running", tier: "dream", group: true, multi: true, img: "adidas-run.jpg", price: 110000,
     es: "Zapas deportivas negras básicas", en: "Basic black running shoes",
     noteEs: "Nike o adidas, como estas Duramo · talle 36,5 🏃‍♀️ Porque entrenar con zapas rotas ya es deporte extremo (soy mitad caballo, necesito buenas patas 🐴🏹)", noteEn: "Nike or adidas, like these Duramo · size 36.5 (AR) / US 6.5 W 🏃‍♀️ Because training in broken shoes is an extreme sport (I'm half horse, I need good hooves 🐴🏹)",
     url: ML + "/zapatillas-adidas-running-duramo-rc2-mujer-negro-kk3209/up/MLAU3963290702" },
-  { id: "joystick", tier: "dream", img: "joystick.jpg", price: 200000,
+  { id: "joystick", tier: "dream", group: true, multi: true, img: "joystick.jpg", price: 200000,
     es: "Joystick PS5 DualSense Chroma Pearl", en: "PS5 DualSense controller · Chroma Pearl",
     noteEs: "Blanco perla cromado 🎮 Si me lo regalás, te dejo ganar una partida (una sola, no te agrandes)", noteEn: "Pearl white chrome 🎮 Gift it and I'll let you win one game (just one, don't get cocky)",
     url: ML + "/joystick-control-inalambrico-dualsense-ps5-chroma-pearl/up/MLAU3847672294" },
-  { id: "dior", tier: "dream", img: "dior.jpg", price: 249000,
+  { id: "dior", tier: "dream", group: true, multi: true, img: "dior.jpg", price: 249000,
     es: "Perfume Miss Dior Blooming Bouquet", en: "Miss Dior Blooming Bouquet perfume",
     noteEs: "EDT 50 ml (ok, me pasé 🙈). Si lo regalás vos solo/a, sos mi persona favorita por un año entero. Si hacen vaca, también 💐", noteEn: "EDT 50 ml (ok, I went big 🙈). Gift it solo and you're my favourite person for a whole year. Group gift works too 💐",
     url: ML + "/dior-miss-dior-blooming-bouquet-eau-de-toilette-50ml-floral-2023/p/MLA28860039" },
-  { id: "trapecio", tier: "dream", img: "trapecio.jpg", priceText: { es: "ver en su web", en: "see their site" },
+  { id: "trapecio", tier: "dream", group: true, multi: true, img: "trapecio.jpg", priceText: { es: "ver en su web", en: "see their site" },
     es: "Trapecio galvanizado de Delta Circus", en: "Galvanised trapeze by Delta Circus",
     noteEs: "Trapecio Profesional, barra galvanizada · hago dance trapeze: ¡es uno de mis sueños! 🤸‍♀️ Invitación de por vida a verme colgada (del trapecio, no de la luz). Los sagitario no le tenemos miedo a nada (salvo a la rutina)", noteEn: "Professional trapeze, galvanised bar · I do dance trapeze: a dream of mine! 🤸‍♀️ Lifetime invite to watch me hang around (literally). Sagittarians fear nothing (except routine)",
     url: "https://delta-circus.com/producto/trapecio-profesional/", linkEs: "Ver en Delta Circus", linkEn: "See at Delta Circus" },
-  { id: "sierras", tier: "dream", emoji: "⛰️", priceText: { es: "a elección", en: "your choice" },
+  { id: "sierras", tier: "dream", group: true, multi: true, emoji: "⛰️", priceText: { es: "a elección", en: "your choice" },
     es: "Una escapada a las sierras de Córdoba", en: "A getaway to the Córdoba hills",
     noteEs: "Un finde, un día de río, ¡lo que sea con vista a las sierras! Yo pongo el mate y la buena onda, vos el auto 😇 Una sagitario sin aventura se marchita 🏹", noteEn: "A weekend, a river day, anything with a mountain view! I bring mate and good vibes, you bring the car 😇 A Sagittarius without adventures withers 🏹" },
 ];
@@ -279,6 +279,11 @@ const T = {
     afterHint: "¡Seguí tocando mis bolas! Ya casi… 👀", ballHint: "🪩 Psst… tocá mis bolas 27 veces (la disco, mal pensado/a) 👀", afterOn: "🪩 MODO AFTER ACTIVADO", afterExit: "Salir del after 🌙",
     tKicker: "Para la fiesta", tTitle: "Pedí un tema 🎶", tText: "Aldi arma la playlist con lo que pidan. Prohibido el reggaetón triste (mentira, vale todo).", tSong: "Tema", tArtist: "Artista o link", tName: "Tu nombre (opcional)", tSend: "Mandar tema 🎧", tOk: "¡Tema anotado! Preparate para bailarlo 💃", tErr: "Escribí el nombre del tema 🙏",
     dev: "Página hecha a mano por una programadora con 6 años de experiencia y futura founder de renombre 💻✨ · Certificada en armar wishlists a las 3 AM · Campeona mundial de mate amargo · Debuggea con tarot 🔮 · Su código no tiene bugs, tiene features sorpresa · Sagitario (eso explica todo) 🏹",
+    joinGroup: "Me sumo a la vaca 🐄", groupCount: (n) => n === 1 ? "🐄 1 persona se sumó a la vaca" : "🐄 " + n + " personas se sumaron a la vaca", groupHint: "🐄 Regalo grupal: sumate con quien quieras", mineGroup: "Te sumaste a la vaca 🐄",
+    vqPct: "Ya juntamos el <b>{p}%</b> del viaje ✈️", vqZero: "Vamos 0%… ¡estrená la vaquita! 🐄",
+    lettersN: (n) => n === 1 ? "💌 Ya me escribió 1 persona" : "💌 Ya me escribieron " + n + " cartitas", lettersZero: "💌 Todavía nadie me escribió… ¡estrenala vos!",
+    sing: "Cantame el feliz cumple 🎂", singing: "🎶 Feliz cumpleaños, Aldi… 🎶",
+    bdayBanner: "🎂 ¡HOY CUMPLE ALDI! 🎂",
     sagi: "♐ Sagitario de pura cepa: viajera, sincericida y con la valija siempre a medio hacer 🏹",
     thxKicker: "Le vas a regalar", skip: "Ver mi cartita 💌", thxClose: "¡De nada, Aldi! 💖", horoTitle: "Tu horóscopo por regalarle a una sagitario",
     letter: "<p>¡Graciaaas! 💖</p><p>De verdad, gracias por tomarte el tiempo de elegir algo para mí. Lo que más me importa es que estés festejando mis 27 conmigo; lo demás es la frutilla del postre (bueno, el regalo, bah).</p><p>Como buena sagitario te lo digo sin filtro: sos lo más. Nos vemos para bailar hasta que la bola disco diga basta 🪩</p><p class=\"sign\">Te quiero mucho,<br>Aldi 🏹</p>",
@@ -325,6 +330,11 @@ const T = {
     afterHint: "Keep touching my balls! Almost there… 👀", ballHint: "🪩 Psst… touch my balls 27 times (the disco one, dirty mind) 👀", afterOn: "🪩 AFTER-PARTY MODE ON", afterExit: "Leave the after-party 🌙",
     tKicker: "For the party", tTitle: "Request a song 🎶", tText: "Aldi builds the playlist from your requests. Sad reggaeton is banned (just kidding, anything goes).", tSong: "Song", tArtist: "Artist or link", tName: "Your name (optional)", tSend: "Send song 🎧", tOk: "Song added! Get ready to dance 💃", tErr: "Write the song name 🙏",
     dev: "Hand-coded by a developer with 6 years of experience and a future renowned founder 💻✨ · Certified in building wishlists at 3 AM · World mate-drinking champion · Debugs with tarot 🔮 · Her code has no bugs, only surprise features · Sagittarius (that explains everything) 🏹",
+    joinGroup: "Chip in to the group gift 🐄", groupCount: (n) => n === 1 ? "🐄 1 person chipped in" : "🐄 " + n + " people chipped in", groupHint: "🐄 Group gift: team up with anyone", mineGroup: "You chipped in 🐄",
+    vqPct: "We've raised <b>{p}%</b> of the trip ✈️", vqZero: "We're at 0%… be the first to chip in! 🐄",
+    lettersN: (n) => n === 1 ? "💌 1 person already wrote to me" : "💌 " + n + " letters so far", lettersZero: "💌 Nobody has written yet… be the first!",
+    sing: "Sing me happy birthday 🎂", singing: "🎶 Happy birthday, Aldi… 🎶",
+    bdayBanner: "🎂 IT'S ALDI'S BIRTHDAY TODAY! 🎂",
     sagi: "♐ Sagittarius through and through: wanderer, brutally honest and always half-packed 🏹",
     thxKicker: "You're gifting", skip: "See my letter 💌", thxClose: "You're welcome, Aldi! 💖", horoTitle: "Your horoscope for gifting a Sagittarius",
     letter: "<p>Thank youuu! 💖</p><p>Really, thanks for taking the time to pick something for me. What matters most is having you there for my 27th; the rest is the cherry on top (well, the gift).</p><p>As a proper Sagittarius I'll say it with no filter: you're the best. See you on the dance floor until the disco ball gives up 🪩</p><p class=\"sign\">Lots of love,<br>Aldi 🏹</p>",
@@ -389,7 +399,7 @@ function demoApi(p) {
   return list();
 }
 async function refresh() {
-  try { const d = await api(); counts = d.items || {}; render(); } catch (e) { console.warn(e); }
+  try { const d = await api(); counts = d.items || {}; extras.letters = d.letters ?? null; extras.vaquita = d.vaquita ?? null; render(); } catch (e) { console.warn(e); }
 }
 
 /* ---------- render ---------- */
@@ -418,14 +428,15 @@ function card(item) {
 
   let stamp = "", giveBtn = "", extra = "";
   if (isMine) {
-    stamp = `<span class="stamp mine">${t("mine")}</span>`;
+    stamp = `<span class="stamp mine">${item.group ? t("mineGroup") : t("mine")}</span>`;
     extra = `<button class="release" data-release="${item.id}">${t("release")}</button>`;
   } else if (taken) {
     stamp = `<span class="stamp">${t("taken")}</span>`;
   } else {
-    giveBtn = `<button class="btn btn-pink" data-give="${item.id}">${item.multi && n ? t("multiGive") : t("give")}</button>`;
+    giveBtn = `<button class="btn btn-pink" data-give="${item.id}">${item.group ? t("joinGroup") : item.multi && n ? t("multiGive") : t("give")}</button>`;
   }
-  if (item.multi && n) extra = `<span class="multi-count">${t("multiCount")(n)}</span>` + extra;
+  if (item.multi && n) extra = `<span class="multi-count">${item.group ? t("groupCount")(n) : t("multiCount")(n)}</span>` + extra;
+  if (item.group && !n && !isMine) extra = `<span class="multi-count group-hint">${t("groupHint")}</span>` + extra;
 
   return `<article class="card ${taken && !isMine ? "taken" : ""}" data-tier="${item.tier}">
     <div class="ph ${item.img ? "" : "art"}">${ph}<span class="tier ${item.tier}">${tierLabel}</span>${stamp}</div>
@@ -444,6 +455,7 @@ function card(item) {
 }
 
 let budget = 0;
+const extras = { letters: null, vaquita: null };
 const fits = (it) => !budget || (it.price ? it.price <= budget : it.tier !== "dream");
 const available = (it) => (it.multi || !(counts[it.id] > 0)) && !mine.has(it.id);
 
@@ -460,6 +472,14 @@ function render() {
   grid.innerHTML = list.length ? list.map(card).join("") : `<p class="no-fit">${t("noFit")}</p>`;
   const done = ITEMS.filter((i) => counts[i.id] > 0).length;
   $("#progBar").style.width = Math.max(2, (done / ITEMS.length) * 100) + "%";
+  const vq = $("#vqTxt");
+  if (vq) {
+    const p = extras.vaquita;
+    $("#vqBox").hidden = p === null;
+    if (p !== null) { $("#vqBar").style.width = Math.max(2, p) + "%"; $(".cow-run").style.left = Math.max(2, p) + "%"; vq.innerHTML = p ? t("vqPct").replace("{p}", p) : t("vqZero"); }
+  }
+  const lc = $("#lettersCount");
+  if (lc) { const n = extras.letters; lc.hidden = n === null; if (n !== null) lc.textContent = n ? t("lettersN")(n) : t("lettersZero"); }
   $("#progTxt").innerHTML = done ? t("prog").replace("{n}", done).replace("{t}", ITEMS.length) : t("progZero");
   grid.dataset.hidden = filter === "ny" ? "1" : "0";
   $("#vaquita").dataset.hidden = filter === "all" || filter === "ny" ? "0" : "1";
@@ -761,6 +781,47 @@ $("#temaForm").addEventListener("submit", async (e) => {
   finally { btn.disabled = false; }
 });
 $("#temaForm").elements.name.value = localStorage.getItem("wl_name") || "";
+
+/* ---------- feliz cumple (cajita de música, melodía de dominio público) ---------- */
+let singing = false;
+$("#sing").onclick = () => {
+  if (singing) return;
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  const ac = new AC(); singing = true;
+  const N = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+  const song = [["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],
+                ["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],
+                ["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],
+                ["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",2.5]];
+  const beat = 0.42; let tt = ac.currentTime + 0.1;
+  const master = ac.createGain(); master.gain.value = 0.22; master.connect(ac.destination);
+  song.forEach(([n, d]) => {
+    [1, 2].forEach((h, i) => {                       // tono + armónico = cajita de música
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = i ? "sine" : "triangle"; o.frequency.value = N[n] * h;
+      g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime(i ? 0.25 : 1, tt + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, tt + d * beat + 0.6);
+      o.connect(g); g.connect(master); o.start(tt); o.stop(tt + d * beat + 0.7);
+    });
+    tt += d * beat;
+  });
+  toast(t("singing")); confetti();
+  const every = setInterval(confetti, 1600);
+  setTimeout(() => { clearInterval(every); singing = false; ac.close(); }, (tt - ac.currentTime + 1) * 1000);
+};
+
+/* ---------- modo cumple (lunes 14) ---------- */
+(function bday() {
+  const now = Date.now(), start = Date.parse("2026-12-14T03:00:00Z"), end = Date.parse("2026-12-15T03:00:00Z");
+  if (now < start || now >= end) return;
+  document.body.classList.add("bday");
+  const b = document.createElement("div"); b.className = "bday-banner"; b.setAttribute("data-i18n", "bdayBanner"); b.textContent = t("bdayBanner");
+  document.body.prepend(b);
+  const box = document.createElement("div"); box.className = "balloons"; box.setAttribute("aria-hidden", "true");
+  box.innerHTML = Array.from({ length: 14 }, (_, i) => `<i style="left:${Math.random() * 96}%;--d:${7 + Math.random() * 6}s;--dl:${-Math.random() * 10}s;--c:${["#f04a86","#b79be6","#ffd1e3","#ffe08a","#c9ccd6"][i % 5]}"></i>`).join("");
+  document.body.appendChild(box);
+  setTimeout(confetti, 800); setTimeout(confetti, 1800);
+})();
 
 /* ---------- boot ---------- */
 sparkles();
