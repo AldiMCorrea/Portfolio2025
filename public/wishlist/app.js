@@ -303,8 +303,11 @@ const T = {
     lettersN: (n) => n === 1 ? "💌 Ya me escribió 1 persona" : "💌 Ya me escribieron " + n + " cartitas", lettersZero: "💌 Todavía nadie me escribió… ¡estrenala vos!",
     sing: "Cantame el feliz cumple 🎂", singing: "🎶 Feliz cumpleaños, Aldi… 🎶",
     bdayBanner: "🎂 ¡HOY CUMPLE ALDI! 🎂",
+    qzCertName: "Tu nombre para el certificado", qzCertPh: "Ej: Cami", qzCertDl: "📄 Descargar mi certificado (PDF)", qzCertShare: "📲 Mandárselo a Aldi",
+    qzCertWon: "Mandale el PDF a Aldi por WhatsApp para reclamar tu premio 🎁", qzCertLost: "Igual podés descargar tu certificado y mandárselo a Aldi para presumir 😎", qzCertOk: "📄 ¡Certificado descargado! Mandáselo a Aldi 💌",
+    qzShareText: "¡Saqué {s} de {n} en el quiz de Aldi! 🪩 Acá está mi certificado 🎁",
     qzLegend: "Modo leyenda: 100 preguntas 👑", qzPrizeNote: "🎁 ¡Los quizzes tienen premio! 12/12 en el normal, 45+ en el experto o 90+ en el leyenda.",
-    qzWon: "🎉 ¡GANASTE UN PREMIO!", qzClaim: "📸 Sacale captura a esta pantalla y mostrásela a Aldi en la fiesta para reclamarlo.", qzNoPrize: "Para el premio necesitás {m} de {n}. ¡Intentalo de nuevo! 💪",
+    qzWon: "🎉 ¡GANASTE UN PREMIO!", qzClaim: "📄 Descargá tu certificado acá abajo y mandáselo a Aldi para reclamarlo.", qzNoPrize: "Para el premio necesitás {m} de {n}. ¡Intentalo de nuevo! 💪",
     qzMode: { normal: "Quiz normal", pro: "Modo experto", legend: "Modo leyenda" }, qzHalf: "👑 ¡Mitad del camino! Vas {s} de 50. Seguí, leyenda…",
     qzLegendLevels: [[100, "👑 LEYENDA ABSOLUTA", "100 de 100. Sos Aldi, ¿no? Confesá. 🫵"], [90, "🏆 Leyenda viviente", "Sabés hasta lo del Teletubbie. Respeto total 🙇‍♀️"], [75, "🧬 Doctorado en Aldi", "Nivel experto real. Abrazo de oso garantizado 🐻"], [55, "💖 Mejor amistad certificada", "Me conocés muchísimo 🤍"], [35, "😎 Amistad de la vida", "Bien, pero te falta chusmear más 👀"], [0, "🤨 ¿Llegaste hasta acá sin conocerme?", "Admiro la perseverancia. Te espero en la fiesta 😂"]],
     qzPro: "Modo experto en Aldi: 50 preguntas 🔥",
@@ -362,8 +365,11 @@ const T = {
     lettersN: (n) => n === 1 ? "💌 1 person already wrote to me" : "💌 " + n + " letters so far", lettersZero: "💌 Nobody has written yet… be the first!",
     sing: "Sing me happy birthday 🎂", singing: "🎶 Happy birthday, Aldi… 🎶",
     bdayBanner: "🎂 IT'S ALDI'S BIRTHDAY TODAY! 🎂",
+    qzCertName: "Your name for the certificate", qzCertPh: "e.g. Cami", qzCertDl: "📄 Download my certificate (PDF)", qzCertShare: "📲 Send it to Aldi",
+    qzCertWon: "Send the PDF to Aldi on WhatsApp to claim your prize 🎁", qzCertLost: "You can still download your certificate and send it to Aldi to show off 😎", qzCertOk: "📄 Certificate downloaded! Send it to Aldi 💌",
+    qzShareText: "I got {s} out of {n} on Aldi's quiz! 🪩 Here's my certificate 🎁",
     qzLegend: "Legend mode: 100 questions 👑", qzPrizeNote: "🎁 The quizzes have prizes! 12/12 in normal, 45+ in expert or 90+ in legend.",
-    qzWon: "🎉 YOU WON A PRIZE!", qzClaim: "📸 Screenshot this and show it to Aldi at the party to claim it.", qzNoPrize: "You need {m} out of {n} for the prize. Try again! 💪",
+    qzWon: "🎉 YOU WON A PRIZE!", qzClaim: "📄 Download your certificate below and send it to Aldi to claim it.", qzNoPrize: "You need {m} out of {n} for the prize. Try again! 💪",
     qzMode: { normal: "Normal quiz", pro: "Expert mode", legend: "Legend mode" }, qzHalf: "👑 Halfway there! {s} out of 50 so far. Keep going, legend…",
     qzLegendLevels: [[100, "👑 ABSOLUTE LEGEND", "100 out of 100. You're Aldi, aren't you? Confess. 🫵"], [90, "🏆 Living legend", "You even know the Teletubby story. Total respect 🙇‍♀️"], [75, "🧬 PhD in Aldi", "Real expert level. Bear hug guaranteed 🐻"], [55, "💖 Certified best friend", "You know me so well 🤍"], [35, "😎 Friend for life", "Good, but snoop a bit more 👀"], [0, "🤨 You got this far without knowing me?", "I admire the persistence. See you at the party 😂"]],
     qzPro: "Aldi expert mode: 50 questions 🔥",
@@ -878,9 +884,16 @@ function quizView() {
     const pct = (quiz.score / n) * 100;
     const lv = t(quiz.mode === "normal" ? "qzLevels" : quiz.mode === "pro" ? "qzProLevels" : "qzLegendLevels").find(([min]) => pct >= (quiz.mode === "normal" ? (min / 12) * 100 : min));
     const prize = PRIZES[quiz.mode], won = quiz.score >= prize.min;
+    quiz.result = { mode: quiz.mode, score: quiz.score, n, title: lv[1], text: lv[2], prize: won ? prize[lang] : "", min: prize.min, date: new Date() };
     box.innerHTML = `<div class="qz-result"><p class="qz-score">${t("qzScore").replace("{s}", quiz.score).replace("{n}", n)}</p><h3>${lv[1]}</h3><p>${lv[2]}</p>
       ${won ? `<div class="qz-prize"><p class="qz-prize-k">${t("qzWon")}</p><p class="qz-prize-t">${prize[lang]}</p><p class="qz-prize-h">${t("qzClaim")}</p><p class="qz-prize-stamp">${t("qzMode")[quiz.mode]} · ${quiz.score}/${n} · ${new Date().toLocaleString(lang === "es" ? "es-AR" : "en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p></div>`
              : `<p class="qz-noprize">${t("qzNoPrize").replace("{m}", prize.min).replace("{n}", n)}</p>`}
+      <div class="qz-cert">
+        <label>${t("qzCertName")}<input type="text" id="qzName" maxlength="40" autocomplete="name" value="${(localStorage.getItem("wl_name") || "").replace(/"/g, "&quot;")}" placeholder="${t("qzCertPh")}" /></label>
+        <div class="qz-modes"><button type="button" class="btn btn-pink" data-qz="pdf">${t("qzCertDl")}</button>
+        ${navigator.canShare ? `<button type="button" class="btn btn-ghost" data-qz="share">${t("qzCertShare")}</button>` : ""}</div>
+        <p class="qz-cert-h">${t(won ? "qzCertWon" : "qzCertLost")}</p>
+      </div>
       <div class="qz-modes"><button type="button" class="btn btn-ghost" data-qz="start" data-mode="${quiz.mode}">${t("qzAgain")}</button>
       ${["normal", "pro", "legend"].filter((m) => m !== quiz.mode).map((m) => `<button type="button" class="btn ${m === "legend" ? "btn-gold" : m === "pro" ? "btn-dark" : "btn-pink"}" data-qz="start" data-mode="${m}">${t(m === "legend" ? "qzLegend" : m === "pro" ? "qzPro" : "qzStart")}</button>`).join("")}</div></div>`;
   } else {
@@ -900,6 +913,7 @@ document.addEventListener("click", (e) => {
     quiz.order = QZ().es.map((q) => shuffle(q.o.map((_, k) => k))); quizView();
     $("#quiz").scrollIntoView({ behavior: "smooth", block: "start" }); return;
   }
+  if (act === "pdf" || act === "share") { certDeliver(act); return; }
   if (act === "next") { quiz.i++; quizView();
     if (quiz.mode === "legend" && quiz.i === 50) { toast(t("qzHalf").replace("{s}", quiz.score)); confetti(); } if (quiz.i >= QZ().es.length) { confetti(); if (quiz.score / QZ().es.length >= 0.75) setTimeout(confetti, 600); } return; }
   if (act === "pick") {
@@ -914,6 +928,86 @@ document.addEventListener("click", (e) => {
   }
 });
 quizView();
+
+/* ---------- certificado PDF del quiz ---------- */
+function certCanvas(r, name) {
+  const W = 1240, H = 1754, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#fff6ea"); g.addColorStop(1, "#ffe3ef");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = r.prize ? "#f5b942" : "#f04a86"; x.lineWidth = 10; x.setLineDash([28, 18]); x.strokeRect(50, 50, W - 100, H - 100); x.setLineDash([]);
+  for (let i = 0; i < 60; i++) { x.fillStyle = ["#f04a86", "#b79be6", "#ffd1e3", "#ffe08a"][i % 4]; x.globalAlpha = .35; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, 4 + Math.random() * 8, 0, 7); x.fill(); }
+  x.globalAlpha = 1; x.textAlign = "center";
+  const line = (txt, y, font, color, maxW = W - 220) => {
+    x.font = font; x.fillStyle = color;
+    const words = String(txt).split(" "); let cur = "", lines = [];
+    words.forEach((w) => { const tst = cur ? cur + " " + w : w; if (x.measureText(tst).width > maxW && cur) { lines.push(cur); cur = w; } else cur = tst; });
+    lines.push(cur); const fs = parseInt(font.match(/(\d+)px/)[1], 10), lh = fs * 1.2;
+    lines.forEach((l, i) => x.fillText(l, W / 2, y + fs * 0.92 + i * lh)); return y + lines.length * lh;   // y = borde de arriba
+  };
+  const es = lang === "es";
+  let y = line("🪩", 120, "130px serif", "#000");
+  y = line(es ? "CERTIFICADO OFICIAL" : "OFFICIAL CERTIFICATE", y + 20, "900 40px Montserrat, sans-serif", "#c2185b");
+  y = line(es ? "¿Cuánto conocés a Aldi?" : "How well do you know Aldi?", y + 30, "700 104px 'Amatic SC', cursive", "#1b1418");
+  y = line(t("qzMode")[r.mode], y + 4, "600 40px Montserrat, sans-serif", "#7a5a6a");
+  y = line(es ? "Se certifica que" : "This certifies that", y + 60, "500 38px Montserrat, sans-serif", "#5a4a52");
+  y = line(name || (es ? "Alguien misterioso/a" : "Someone mysterious"), y + 20, "700 120px 'Amatic SC', cursive", "#f04a86");
+  y = line(es ? `respondió bien ${r.score} de ${r.n} preguntas` : `got ${r.score} out of ${r.n} questions right`, y + 30, "700 46px Montserrat, sans-serif", "#1b1418");
+  y = line(r.title, y + 40, "700 90px 'Amatic SC', cursive", "#1b1418");
+  y = line(r.text, y + 10, "500 36px Montserrat, sans-serif", "#5a4a52");
+  if (r.prize) {
+    const top = y + 50;
+    x.font = "700 64px 'Amatic SC', cursive"; const rows = Math.ceil(x.measureText(r.prize).width / (W - 360)) || 1;
+    const h = 130 + rows * 77;
+    x.fillStyle = "#fff8e1"; x.strokeStyle = "#f5b942"; x.lineWidth = 6; x.beginPath(); x.roundRect(140, top, W - 280, h, 30); x.fill(); x.stroke();
+    const yy = line(es ? "🎉 PREMIO GANADO 🎉" : "🎉 PRIZE WON 🎉", top + 36, "900 40px Montserrat, sans-serif", "#b07800");
+    line(r.prize, yy + 14, "700 64px 'Amatic SC', cursive", "#1b1418", W - 360);
+    y = top + h;
+  } else {
+    y = line(es ? `Para el premio hacían falta ${r.min}. ¡La próxima sale! 💪` : `The prize needed ${r.min}. Next time! 💪`, y + 60, "600 36px Montserrat, sans-serif", "#7a5a6a");
+  }
+  line(es ? "📲 Mandale este PDF a Aldi para reclamar tu premio" : "📲 Send this PDF to Aldi to claim your prize", H - 280, "600 34px Montserrat, sans-serif", "#c2185b");
+  line(r.date.toLocaleString(es ? "es-AR" : "en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " · aldicorrea.com/wishlist", H - 210, "500 28px Montserrat, sans-serif", "#9a8a92");
+  line("Cumple 27 de Aldi · 14·12·2026 ♐", H - 160, "700 30px Montserrat, sans-serif", "#b79be6");
+  return c;
+}
+function jpegToPdf(jpeg, w, h) {             // PDF A4 de una página con la imagen (sin librerías)
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const push = (p) => { const b = typeof p === "string" ? enc.encode(p) : p; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; push(`${n} 0 obj\n${body}\nendobj\n`); };
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>");
+  offs[4] = len; push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`); push(jpeg); push("\nendstream\nendobj\n");
+  const content = "q 595 0 0 842 0 0 cm /Im0 Do Q";
+  obj(5, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+  const xref = len;
+  push("xref\n0 6\n0000000000 65535 f \n" + [1, 2, 3, 4, 5].map((n) => String(offs[n]).padStart(10, "0") + " 00000 n \n").join(""));
+  push(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, { type: "application/pdf" });
+}
+async function certDeliver(how) {
+  const r = quiz.result; if (!r) return;
+  const name = ($("#qzName")?.value || "").trim().slice(0, 40);
+  if (name) localStorage.setItem("wl_name", name);
+  await document.fonts.ready;
+  const c = certCanvas(r, name);
+  const bin = atob(c.toDataURL("image/jpeg", 0.9).split(",")[1]);
+  const jpeg = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) jpeg[i] = bin.charCodeAt(i);
+  const pdf = jpegToPdf(jpeg, c.width, c.height);
+  const fname = `quiz-aldi-${r.mode}-${r.score}de${r.n}.pdf`;
+  if (how === "share") {
+    const file = new File([pdf], fname, { type: "application/pdf" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: t("qzTitle"), text: t("qzShareText").replace("{s}", r.score).replace("{n}", r.n) }); return; }
+      catch (e) { if (e.name === "AbortError") return; }
+    }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(pdf); a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast(t("qzCertOk"));
+}
 
 /* ---------- boot ---------- */
 sparkles();
