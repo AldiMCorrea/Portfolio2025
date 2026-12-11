@@ -408,3 +408,24 @@ body.after .cartita .muted, body.after .card p { color: inherit; }
 .balloons i { position: absolute; bottom: -120px; width: 44px; height: 56px; border-radius: 50% 50% 48% 48%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.7), transparent 30%), var(--c); animation: rise var(--d) linear var(--dl) infinite; opacity: .85; }
 .balloons i::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 60px; background: rgba(0,0,0,.25); }
 @keyframes rise { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-120vh) rotate(6deg); } }
+
+/* quiz */
+.quiz-link { display: inline-block; margin: 10px 14px 0 0; font-weight: 700; font-size: .9rem; color: var(--pink-deep); }
+.qz { margin-top: 8px; }
+.qz-step { margin: 0 0 6px; font-size: .82rem; font-weight: 600; opacity: .7; }
+.qz-bar { height: 8px; border-radius: 999px; background: #f3e3ea; overflow: hidden; margin-bottom: 14px; }
+.qz-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--pink), #b79be6); border-radius: inherit; transition: width .4s; }
+.qz-q { font-size: 1.25rem; margin: 0 0 14px; }
+.qz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .qz-opts { grid-template-columns: 1fr; } }
+.qz-opt { font: 600 .95rem "Montserrat", sans-serif; padding: 14px 12px; border-radius: 16px; border: 1.5px solid #ecd6df; background: #fff; color: #1b1418; cursor: pointer; transition: transform .15s, background .2s; }
+.qz-opt:hover:not([disabled]) { transform: translateY(-2px); border-color: var(--pink); }
+.qz-opt.right { background: #d9f7e3; border-color: #3cb371; }
+.qz-opt.wrong { background: #ffe0e6; border-color: #e5484d; animation: shake .35s; }
+.qz-opt[disabled] { cursor: default; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.qz-fb { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; }
+.qz-fb[hidden] { display: none; }
+.qz-result h3 { font: 700 2rem "Amatic SC", cursive; margin: 4px 0; }
+.qz-score { margin: 0; font-size: 1rem; }
+.qz-score b { color: var(--pink-deep); font-size: 1.4rem; }

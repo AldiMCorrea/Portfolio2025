@@ -257,6 +257,8 @@ const ITEMS = [
     noteEs: "Un finde, un día de río, ¡lo que sea con vista a las sierras! Yo pongo el mate y la buena onda, vos el auto 😇 Una sagitario sin aventura se marchita 🏹", noteEn: "A weekend, a river day, anything with a mountain view! I bring mate and good vibes, you bring the car 😇 A Sagittarius without adventures withers 🏹" },
 ];
 
+const QUIZ = {"es": [{"q": "¿Dónde nació Aldi?", "o": ["Salta 🏔️", "Córdoba", "Mendoza", "Buenos Aires"], "f": "¡Salteña de pura cepa, pue! 🏔️"}, {"q": "¿Cuál es su comida favorita?", "o": ["Lasagna 🍝", "Sushi", "Asado", "Milanesa con puré"], "f": "Lasagna, siempre 🍝"}, {"q": "¿Qué es lo primero que hace a la mañana?", "o": ["Lavarse los dientes 🪥", "Tomar mate", "Chusmear Instagram", "Apagar 5 alarmas"], "f": "Se lava los dientes: no es cochina 😂🪥"}, {"q": "¿Qué toma en una fiesta?", "o": ["Gin tonic 🍸", "Fernet con coca", "Vino tinto", "Agüita (es fit)"], "f": "Gin tonic, obvio 🍸"}, {"q": "¿Cuál es su película favorita?", "o": ["Interstellar 🪐", "Titanic", "Shrek 2", "Mean Girls"], "f": "Interstellar 🪐 (llora con la escena de los videos, seguro)"}, {"q": "¿Qué no puede faltar en su fiesta?", "o": ["Bad Bunny 🐰", "Luis Miguel", "Taylor Swift", "Cuarteto de La Mona"], "f": "Bad Bunny: ella perrea sola 💃"}, {"q": "¿A qué le tiene miedo?", "o": ["Arañas, ratas y psicópatas 🕷️", "Los aviones", "Los payasos", "Al compromiso"], "f": "Arañas, ratas… y psicópatas 🕷️🐀"}, {"q": "¿Cuál es su mayor talento?", "o": ["La resiliencia 💪", "Cantar ópera", "Hacer malabares", "Dormir 14 horas"], "f": "Resiliencia: se cae y se levanta con glitter 💪✨"}, {"q": "¿Cuáles son sus emojis más usados?", "o": ["🤍🌸✨", "😂💀🔥", "👍🙏🙂", "🤡🫠🙃"], "f": "Corazón blanco, flor rosa y estrellitas 🤍🌸✨"}, {"q": "¿Qué haría con un millón de dólares?", "o": ["Llevar de viaje a sus amigos, su familia y a su mamá a la playa 🏖️", "Comprarse un yate", "Invertir todo en cripto", "Fundar un club de tortugas"], "f": "Llevaría a todos de viaje y a su mamá a la playa 🥹🏖️"}, {"q": "¿Cuántos años lleva programando?", "o": ["6 oficiales (pero desde chica) 💻", "2", "10 exactos", "0, es influencer"], "f": "6 años oficiales, pero programa desde chiquita 💻"}, {"q": "¿Cuál es su animal favorito?", "o": ["Las tortuguitas 🐢", "Los gatos", "Los perros", "Los caballos (es mitad centauro)"], "f": "¡Tortuguitas! 🐢💚"}], "en": [{"q": "Where was Aldi born?", "o": ["Salta 🏔️", "Córdoba", "Mendoza", "Buenos Aires"], "f": "A proud salteña! 🏔️"}, {"q": "What's her favourite food?", "o": ["Lasagna 🍝", "Sushi", "Asado", "Milanesa with mash"], "f": "Lasagna, always 🍝"}, {"q": "What's the first thing she does in the morning?", "o": ["Brush her teeth 🪥", "Drink mate", "Scroll Instagram", "Snooze 5 alarms"], "f": "Brushes her teeth: she's not gross 😂🪥"}, {"q": "What does she drink at a party?", "o": ["Gin & tonic 🍸", "Fernet & coke", "Red wine", "Water (she's fit)"], "f": "Gin & tonic, obviously 🍸"}, {"q": "What's her favourite movie?", "o": ["Interstellar 🪐", "Titanic", "Shrek 2", "Mean Girls"], "f": "Interstellar 🪐"}, {"q": "What can't be missing at her party?", "o": ["Bad Bunny 🐰", "Luis Miguel", "Taylor Swift", "Cuarteto (La Mona)"], "f": "Bad Bunny: she twerks alone 💃"}, {"q": "What is she afraid of?", "o": ["Spiders, rats and psychos 🕷️", "Planes", "Clowns", "Commitment"], "f": "Spiders, rats… and psychos 🕷️🐀"}, {"q": "What's her greatest talent?", "o": ["Resilience 💪", "Opera singing", "Juggling", "Sleeping 14 hours"], "f": "Resilience: falls down, gets up with glitter 💪✨"}, {"q": "Which emojis does she use the most?", "o": ["🤍🌸✨", "😂💀🔥", "👍🙏🙂", "🤡🫠🙃"], "f": "White heart, pink flower and sparkles 🤍🌸✨"}, {"q": "What would she do with a million dollars?", "o": ["Take her friends, family and her mum to the beach 🏖️", "Buy a yacht", "Put it all in crypto", "Start a turtle club"], "f": "She'd take everyone travelling and her mum to the beach 🥹🏖️"}, {"q": "How many years has she been coding?", "o": ["6 official (but since she was little) 💻", "2", "Exactly 10", "0, she's an influencer"], "f": "6 official years, but coding since she was little 💻"}, {"q": "What's her favourite animal?", "o": ["Little turtles 🐢", "Cats", "Dogs", "Horses (she's half centaur)"], "f": "Little turtles! 🐢💚"}]};   // la primera opción de cada pregunta es la correcta
+
 const T = {
   es: {
     kicker: "Wishlist de cumple", dow: "LUN", month: "DIC",
@@ -279,11 +281,13 @@ const T = {
     afterHint: "¡Seguí tocando mis bolas! Ya casi… 👀", ballHint: "🪩 Psst… tocá mis bolas 27 veces (la disco, mal pensado/a) 👀", afterOn: "🪩 MODO AFTER ACTIVADO", afterExit: "Salir del after 🌙",
     tKicker: "Para la fiesta", tTitle: "Pedí un tema 🎶", tText: "Aldi arma la playlist con lo que pidan. Prohibido el reggaetón triste (mentira, vale todo).", tSong: "Tema", tArtist: "Artista o link", tName: "Tu nombre (opcional)", tSend: "Mandar tema 🎧", tOk: "¡Tema anotado! Preparate para bailarlo 💃", tErr: "Escribí el nombre del tema 🙏",
     dev: "Página hecha a mano por una programadora con 6 años de experiencia y futura founder de renombre 💻✨ · Certificada en armar wishlists a las 3 AM · Campeona mundial de mate amargo · Debuggea con tarot 🔮 · Su código no tiene bugs, tiene features sorpresa · Sagitario (eso explica todo) 🏹",
-    joinGroup: "Me sumo a la vaca 🐄", groupCount: (n) => n === 1 ? "🐄 1 persona se sumó a la vaca" : "🐄 " + n + " personas se sumaron a la vaca", groupHint: "🐄 Regalo grupal: sumate con quien quieras", mineGroup: "Te sumaste a la vaca 🐄",
+    joinGroup: "Me sumo a la vaca (o lo regalo solo/a) 🐄", groupCount: (n) => n === 1 ? "🐄 1 persona se sumó a la vaca" : "🐄 " + n + " personas se sumaron a la vaca", groupHint: "🐄 Regalo grupal… o individual si te da la nafta ⛽😂", mineGroup: "Te sumaste a la vaca 🐄",
     vqPct: "Ya juntamos el <b>{p}%</b> del viaje ✈️", vqZero: "Vamos 0%… ¡estrená la vaquita! 🐄",
     lettersN: (n) => n === 1 ? "💌 Ya me escribió 1 persona" : "💌 Ya me escribieron " + n + " cartitas", lettersZero: "💌 Todavía nadie me escribió… ¡estrenala vos!",
     sing: "Cantame el feliz cumple 🎂", singing: "🎶 Feliz cumpleaños, Aldi… 🎶",
     bdayBanner: "🎂 ¡HOY CUMPLE ALDI! 🎂",
+    qzKicker: "Ponete a prueba", qzTitle: "¿Cuánto conocés a Aldi? 🧠", qzText: "12 preguntas, sin googlear (igual no está en Google 😂)", qzStart: "¡Empezar! 🚀", qzNext: "Siguiente →", qzOf: "Pregunta {i} de {n}", qzRight: "¡Bien! ✅", qzWrong: "¡Nooo! ❌", qzAgain: "Jugar de nuevo 🔁", qzScore: "Sacaste <b>{s}</b> de {n}",
+    qzLevels: [[12, "🏆 Alma gemela sagitaria", "¡Sabés TODO! Te ganaste un gin tonic invitado por Aldi 🍸"], [9, "💖 Mejor amistad certificada", "Me conocés de memoria. Te quiero 🤍"], [6, "😎 Amistad de la vida", "Bien, pero te falta chusmear un poquito más 👀"], [3, "😅 Conocidos de la facu", "Venite a la fiesta y nos ponemos al día 🪩"], [0, "🤨 ¿Nos conocemos?", "Igual te espero en la fiesta, así arreglamos esto 😂"]],
     sagi: "♐ Sagitario de pura cepa: viajera, sincericida y con la valija siempre a medio hacer 🏹",
     thxKicker: "Le vas a regalar", skip: "Ver mi cartita 💌", thxClose: "¡De nada, Aldi! 💖", horoTitle: "Tu horóscopo por regalarle a una sagitario",
     letter: "<p>¡Graciaaas! 💖</p><p>De verdad, gracias por tomarte el tiempo de elegir algo para mí. Lo que más me importa es que estés festejando mis 27 conmigo; lo demás es la frutilla del postre (bueno, el regalo, bah).</p><p>Como buena sagitario te lo digo sin filtro: sos lo más. Nos vemos para bailar hasta que la bola disco diga basta 🪩</p><p class=\"sign\">Te quiero mucho,<br>Aldi 🏹</p>",
@@ -330,11 +334,13 @@ const T = {
     afterHint: "Keep touching my balls! Almost there… 👀", ballHint: "🪩 Psst… touch my balls 27 times (the disco one, dirty mind) 👀", afterOn: "🪩 AFTER-PARTY MODE ON", afterExit: "Leave the after-party 🌙",
     tKicker: "For the party", tTitle: "Request a song 🎶", tText: "Aldi builds the playlist from your requests. Sad reggaeton is banned (just kidding, anything goes).", tSong: "Song", tArtist: "Artist or link", tName: "Your name (optional)", tSend: "Send song 🎧", tOk: "Song added! Get ready to dance 💃", tErr: "Write the song name 🙏",
     dev: "Hand-coded by a developer with 6 years of experience and a future renowned founder 💻✨ · Certified in building wishlists at 3 AM · World mate-drinking champion · Debugs with tarot 🔮 · Her code has no bugs, only surprise features · Sagittarius (that explains everything) 🏹",
-    joinGroup: "Chip in to the group gift 🐄", groupCount: (n) => n === 1 ? "🐄 1 person chipped in" : "🐄 " + n + " people chipped in", groupHint: "🐄 Group gift: team up with anyone", mineGroup: "You chipped in 🐄",
+    joinGroup: "Chip in (or gift it solo) 🐄", groupCount: (n) => n === 1 ? "🐄 1 person chipped in" : "🐄 " + n + " people chipped in", groupHint: "🐄 Group gift… or solo if your wallet can handle it ⛽😂", mineGroup: "You chipped in 🐄",
     vqPct: "We've raised <b>{p}%</b> of the trip ✈️", vqZero: "We're at 0%… be the first to chip in! 🐄",
     lettersN: (n) => n === 1 ? "💌 1 person already wrote to me" : "💌 " + n + " letters so far", lettersZero: "💌 Nobody has written yet… be the first!",
     sing: "Sing me happy birthday 🎂", singing: "🎶 Happy birthday, Aldi… 🎶",
     bdayBanner: "🎂 IT'S ALDI'S BIRTHDAY TODAY! 🎂",
+    qzKicker: "Test yourself", qzTitle: "How well do you know Aldi? 🧠", qzText: "12 questions, no googling (it's not on Google anyway 😂)", qzStart: "Start! 🚀", qzNext: "Next →", qzOf: "Question {i} of {n}", qzRight: "Nice! ✅", qzWrong: "Nooo! ❌", qzAgain: "Play again 🔁", qzScore: "You got <b>{s}</b> out of {n}",
+    qzLevels: [[12, "🏆 Sagittarius soulmate", "You know EVERYTHING! Aldi owes you a gin & tonic 🍸"], [9, "💖 Certified best friend", "You know me by heart. Love you 🤍"], [6, "😎 Friend for life", "Good, but you need to snoop a little more 👀"], [3, "😅 Uni acquaintances", "Come to the party and we'll catch up 🪩"], [0, "🤨 Do we know each other?", "See you at the party anyway, we'll fix this 😂"]],
     sagi: "♐ Sagittarius through and through: wanderer, brutally honest and always half-packed 🏹",
     thxKicker: "You're gifting", skip: "See my letter 💌", thxClose: "You're welcome, Aldi! 💖", horoTitle: "Your horoscope for gifting a Sagittarius",
     letter: "<p>Thank youuu! 💖</p><p>Really, thanks for taking the time to pick something for me. What matters most is having you there for my 27th; the rest is the cherry on top (well, the gift).</p><p>As a proper Sagittarius I'll say it with no filter: you're the best. See you on the dance floor until the disco ball gives up 🪩</p><p class=\"sign\">Lots of love,<br>Aldi 🏹</p>",
@@ -542,7 +548,7 @@ document.addEventListener("click", async (e) => {
     return;
   }
   const lb = e.target.closest("[data-lang]");
-  if (lb) { lang = lb.dataset.lang; localStorage.setItem("wl_lang", lang); applyI18n(); render(); }
+  if (lb) { lang = lb.dataset.lang; localStorage.setItem("wl_lang", lang); applyI18n(); render(); quizView(); }
 });
 
 let toastTimer;
@@ -822,6 +828,44 @@ $("#sing").onclick = () => {
   document.body.appendChild(box);
   setTimeout(confetti, 800); setTimeout(confetti, 1800);
 })();
+
+/* ---------- quiz ---------- */
+const quiz = { i: -1, score: 0, order: [] };
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function quizView() {
+  const box = $("#quizBox"), n = QUIZ.es.length;
+  if (quiz.i < 0) {
+    box.innerHTML = `<button type="button" class="btn btn-pink" data-qz="start">${t("qzStart")}</button>`;
+  } else if (quiz.i >= n) {
+    const lv = t("qzLevels").find(([min]) => quiz.score >= min);
+    box.innerHTML = `<div class="qz-result"><p class="qz-score">${t("qzScore").replace("{s}", quiz.score).replace("{n}", n)}</p><h3>${lv[1]}</h3><p>${lv[2]}</p>
+      <button type="button" class="btn btn-ghost" data-qz="start">${t("qzAgain")}</button></div>`;
+  } else {
+    const q = QUIZ[lang][quiz.i], opts = quiz.order[quiz.i];
+    box.innerHTML = `<p class="qz-step">${t("qzOf").replace("{i}", quiz.i + 1).replace("{n}", n)}</p>
+      <div class="qz-bar"><i style="width:${(quiz.i / n) * 100}%"></i></div>
+      <h3 class="qz-q">${q.q}</h3>
+      <div class="qz-opts">${opts.map((k) => `<button type="button" class="qz-opt" data-qz="pick" data-k="${k}">${q.o[k]}</button>`).join("")}</div>
+      <p class="qz-fb" hidden></p>`;
+  }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-qz]"); if (!b) return;
+  const act = b.dataset.qz;
+  if (act === "start") { quiz.i = 0; quiz.score = 0; quiz.order = QUIZ.es.map((q) => shuffle(q.o.map((_, k) => k))); quizView(); return; }
+  if (act === "next") { quiz.i++; quizView(); if (quiz.i >= QUIZ.es.length) { confetti(); if (quiz.score >= 9) setTimeout(confetti, 600); } return; }
+  if (act === "pick") {
+    const box = $("#quizBox"); if (box.querySelector(".qz-opt[disabled]")) return;
+    const k = Number(b.dataset.k), ok = k === 0;
+    if (ok) quiz.score++;
+    box.querySelectorAll(".qz-opt").forEach((o) => { o.disabled = true; if (o.dataset.k === "0") o.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    const fb = box.querySelector(".qz-fb"); fb.hidden = false;
+    fb.innerHTML = `<b>${ok ? t("qzRight") : t("qzWrong")}</b> ${QUIZ[lang][quiz.i].f} <button type="button" class="btn btn-pink" data-qz="next">${t("qzNext")}</button>`;
+    if (ok) confetti();
+  }
+});
+quizView();
 
 /* ---------- boot ---------- */
 sparkles();
