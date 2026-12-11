@@ -226,7 +226,7 @@ const T = {
     cHowPh: "Contame la historia, con todos los detalles vergonzosos 😂", cLikePh: "Podés exagerar, soy sagitario y me lo creo todo 🏹", cWishPh: "Que se cumpla todo lo que me desees ✨",
     cSend: "Enviar cartita 💌", cOk: "¡Cartita enviada! Aldi la va a leer con mucho amor 💖", cErr: "Escribí tu nombre y al menos una de las tres cosas 🙏",
     sagi: "♐ Sagitario de pura cepa: viajera, sincericida y con la valija siempre a medio hacer 🏹",
-    thxKicker: "Le vas a regalar", thxClose: "¡De nada, Aldi! 💖", horoTitle: "Tu horóscopo por regalarle a una sagitario",
+    thxKicker: "Le vas a regalar", skip: "Ver mi cartita 💌", thxClose: "¡De nada, Aldi! 💖", horoTitle: "Tu horóscopo por regalarle a una sagitario",
     letter: "<p>¡Graciaaas! 💖</p><p>De verdad, gracias por tomarte el tiempo de elegir algo para mí. Lo que más me importa es que estés festejando mis 27 conmigo; lo demás es la frutilla del postre (bueno, el regalo, bah).</p><p>Como buena sagitario te lo digo sin filtro: sos lo más. Nos vemos para bailar hasta que la bola disco diga basta 🪩</p><p class=\"sign\">Te quiero mucho,<br>Aldi 🏹</p>",
     horo: ["Mercurio entra en tu casa del buen gusto: elegiste muy bien ✨", "Los astros dicen que este año te va bárbaro (karma de buen regalo) 🌟", "Venus aprueba tu regalo. Aldi también 💅", "Se viene un viaje en tu futuro… probablemente con Aldi ✈️", "Tu suerte sube 27 puntos. ¿Coincidencia? No creo 🔮", "Júpiter, regente de Sagitario, te debe una 🪐"],
     secret: "🤫 Tu nombre no aparece en la web: la sorpresa queda a salvo.",
@@ -258,7 +258,7 @@ const T = {
     cHowPh: "Tell me the story, embarrassing details included 😂", cLikePh: "Feel free to exaggerate, I'm a Sagittarius, I'll believe it all 🏹", cWishPh: "May everything you wish me come true ✨",
     cSend: "Send letter 💌", cOk: "Letter sent! Aldi will read it with lots of love 💖", cErr: "Add your name and at least one of the three 🙏",
     sagi: "♐ Sagittarius through and through: wanderer, brutally honest and always half-packed 🏹",
-    thxKicker: "You're gifting", thxClose: "You're welcome, Aldi! 💖", horoTitle: "Your horoscope for gifting a Sagittarius",
+    thxKicker: "You're gifting", skip: "See my letter 💌", thxClose: "You're welcome, Aldi! 💖", horoTitle: "Your horoscope for gifting a Sagittarius",
     letter: "<p>Thank youuu! 💖</p><p>Really, thanks for taking the time to pick something for me. What matters most is having you there for my 27th; the rest is the cherry on top (well, the gift).</p><p>As a proper Sagittarius I'll say it with no filter: you're the best. See you on the dance floor until the disco ball gives up 🪩</p><p class=\"sign\">Lots of love,<br>Aldi 🏹</p>",
     horo: ["Mercury enters your house of good taste: great pick ✨", "The stars say this year goes great for you (good-gift karma) 🌟", "Venus approves your gift. So does Aldi 💅", "A trip is in your future… probably with Aldi ✈️", "Your luck goes up 27 points. Coincidence? I think not 🔮", "Jupiter, ruler of Sagittarius, owes you one 🪐"],
     secret: "🤫 Your name never shows on the page: the surprise is safe.",
@@ -469,41 +469,82 @@ function celebrate(item) {
   const L = T[lang], horo = L.horo[Math.floor(Math.random() * L.horo.length)];
   const ov = document.createElement("div");
   ov.className = "party-ov";
-  ov.innerHTML = `<canvas></canvas>
-    <div class="cow" aria-hidden="true"><span class="cape"></span><span class="moo">🐄</span></div>
-    <div class="thx" role="dialog" aria-modal="true" aria-labelledby="thxT">
+  ov.innerHTML = `<canvas></canvas><div class="words" aria-hidden="true"></div>
+    <div class="cow" aria-hidden="true"><span class="halo"></span><span class="cape"></span><span class="moo">🐄</span></div>
+    <button type="button" class="skip">${L.skip}</button>
+    <div class="thx" role="dialog" aria-modal="true" aria-labelledby="thxT" hidden>
       <p class="kicker">${L.thxKicker}</p><h3 id="thxT">${item[lang]}</h3>
       <div class="letter">${L.letter}</div>
       <div class="horo"><b>♐ ${L.horoTitle}</b><span>${horo}</span></div>
-      <button type="button" class="btn btn-pink">${L.thxClose}</button>
+      <button type="button" class="btn btn-pink close">${L.thxClose}</button>
     </div>`;
   document.body.appendChild(ov);
-  let alive = true;
+  let alive = true, shown = false;
+  const thx = ov.querySelector(".thx");
+  const showLetter = () => {
+    if (shown) return; shown = true;
+    ov.querySelector(".skip").remove(); thx.hidden = false; ov.classList.add("letter-on");
+    setTimeout(() => thx.querySelector(".close").focus(), 60);
+  };
   const close = () => { alive = false; ov.classList.add("bye"); setTimeout(() => ov.remove(), 350); };
-  ov.querySelector("button").onclick = close;
-  ov.addEventListener("click", (e) => { if (e.target === ov || e.target.tagName === "CANVAS") close(); });
-  document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); } });
-  setTimeout(() => ov.querySelector("button").focus(), 60);
-  if (calm) { ov.querySelector(".cow").remove(); return; }
+  thx.querySelector(".close").onclick = close;
+  ov.querySelector(".skip").onclick = showLetter;
+  document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { shown ? close() : showLetter(); if (shown && !alive) document.removeEventListener("keydown", esc); } });
+  if (calm) { ov.querySelector(".cow").remove(); showLetter(); return; }
+  setTimeout(showLetter, 5600);
   confetti();
-  // fireworks
+
+  // "gracias" en muchos idiomas
+  const words = ["¡Gracias!", "Thank you!", "Merci !", "Grazie!", "Obrigada!", "Danke!", "ありがとう", "감사합니다", "Спасибо!", "شكراً", "谢谢", "תודה", "Ευχαριστώ", "Tack!", "Dank je!", "Kiitos!", "Dziękuję!", "Gràcies!", "Asante!", "Mahalo!", "Teşekkürler!", "धन्यवाद", "Aguyje!", "Eskerrik asko!"];
+  const wbox = ov.querySelector(".words");
+  words.sort(() => Math.random() - 0.5).forEach((w, i) => {
+    const el = document.createElement("span");
+    el.textContent = w;
+    el.style.cssText = `left:${4 + Math.random() * 82}%;top:${12 + Math.random() * 70}%;font-size:${18 + Math.random() * 22}px;animation-delay:${i * 0.2}s;--r:${-12 + Math.random() * 24}deg;color:${["#ffd1e3", "#fff", "#e9dcff", "#ffe08a", "#bfeaff"][i % 5]}`;
+    wbox.appendChild(el);
+  });
+
+  // estela mágica de la vaquita
+  const cow = ov.querySelector(".cow");
+  const trail = setInterval(() => {
+    if (!alive || shown) return clearInterval(trail);
+    const r = cow.getBoundingClientRect();
+    if (r.right < 0 || r.left > innerWidth) return;
+    for (let k = 0; k < 2; k++) {
+      const sp = document.createElement("i");
+      sp.className = "trail";
+      sp.textContent = ["✨", "⭐", "💖", "🌈", "✨", "💫"][Math.floor(Math.random() * 6)];
+      sp.style.left = r.left + r.width * 0.15 + (Math.random() * 20 - 10) + "px";
+      sp.style.top = r.top + r.height * (0.3 + Math.random() * 0.4) + "px";
+      ov.appendChild(sp);
+      setTimeout(() => sp.remove(), 1400);
+    }
+  }, 70);
+
+  // muchos fuegos artificiales
   const cv = ov.querySelector("canvas"), cx = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
   const size = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
   size(); addEventListener("resize", size);
-  const cols = ["#f04a86", "#ffd1e3", "#b79be6", "#ffffff", "#ffe08a", "#7fd6ff"];
-  let parts = [], rockets = [], t0 = performance.now();
-  const launch = () => rockets.push({ x: (0.15 + Math.random() * 0.7) * cv.width, y: cv.height, vy: -(9 + Math.random() * 4) * dpr, ty: (0.15 + Math.random() * 0.35) * cv.height, c: cols[Math.floor(Math.random() * cols.length)] });
-  const boom = (r) => { const n = 60 + Math.floor(Math.random() * 30); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, v = (2 + Math.random() * 4) * dpr; parts.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: Math.random() < 0.25 ? "#fff" : r.c }); } };
-  let next = 0;
+  const cols = ["#f04a86", "#ffd1e3", "#b79be6", "#ffffff", "#ffe08a", "#7fd6ff", "#9dffb0"];
+  let parts = [], rockets = [], t0 = performance.now(), next = 0;
+  const launch = () => rockets.push({ x: (0.08 + Math.random() * 0.84) * cv.width, y: cv.height, vy: -(10 + Math.random() * 5) * dpr, ty: (0.08 + Math.random() * 0.42) * cv.height, c: cols[Math.floor(Math.random() * cols.length)] });
+  const boom = (r) => {
+    const n = 80 + Math.floor(Math.random() * 50), ring = Math.random() < 0.35, c2 = cols[Math.floor(Math.random() * cols.length)];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, v = (ring ? 4.5 : 1.5 + Math.random() * 5) * dpr;
+      parts.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, d: 0.009 + Math.random() * 0.008, c: Math.random() < 0.2 ? "#fff" : i % 2 ? r.c : c2 });
+    }
+  };
+  for (let i = 0; i < 4; i++) launch();
   (function frame(now) {
     if (!alive) return removeEventListener("resize", size);
     const el = now - t0;
-    if (el < 4200 && now > next) { launch(); next = now + 220 + Math.random() * 320; }
-    cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "rgba(0,0,0,.22)"; cx.fillRect(0, 0, cv.width, cv.height);
+    if (el < 9000 && now > next) { launch(); if (Math.random() < 0.5) launch(); next = now + (shown ? 500 : 140) + Math.random() * 200; }
+    cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "rgba(0,0,0,.2)"; cx.fillRect(0, 0, cv.width, cv.height);
     cx.globalCompositeOperation = "lighter";
-    rockets = rockets.filter((r) => { r.y += r.vy; r.vy *= 0.985; cx.fillStyle = r.c; cx.fillRect(r.x - 1.5 * dpr, r.y, 3 * dpr, 8 * dpr); if (r.y <= r.ty) { boom(r); return false; } return true; });
-    parts = parts.filter((p) => { p.x += p.vx; p.y += p.vy; p.vy += 0.05 * dpr; p.vx *= 0.985; p.vy *= 0.985; p.life -= 0.012; if (p.life <= 0) return false; cx.globalAlpha = p.life; cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 2.2 * dpr, 0, 7); cx.fill(); cx.globalAlpha = 1; return true; });
-    if (el < 7000 || parts.length) requestAnimationFrame(frame); else cx.clearRect(0, 0, cv.width, cv.height);
+    rockets = rockets.filter((r) => { r.y += r.vy; r.vy *= 0.985; cx.fillStyle = r.c; cx.fillRect(r.x - 1.5 * dpr, r.y, 3 * dpr, 9 * dpr); if (r.y <= r.ty) { boom(r); return false; } return true; });
+    parts = parts.filter((p) => { p.x += p.vx; p.y += p.vy; p.vy += 0.045 * dpr; p.vx *= 0.986; p.vy *= 0.986; p.life -= p.d; if (p.life <= 0) return false; cx.globalAlpha = p.life; cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 2.3 * dpr, 0, 7); cx.fill(); cx.globalAlpha = 1; return true; });
+    if (el < 12000 || parts.length) requestAnimationFrame(frame); else cx.clearRect(0, 0, cv.width, cv.height);
   })(t0);
 }
 

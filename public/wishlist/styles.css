@@ -259,7 +259,7 @@ dialog input:focus { outline: none; border-color: var(--pink); }
 .party-ov.bye { opacity: 0; transition: opacity .3s; }
 .party-ov canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; }
 @keyframes ovIn { from { opacity: 0; } }
-.cow { position: absolute; left: -140px; top: 62%; font-size: 84px; z-index: 4; pointer-events: none; animation: fly 4.6s cubic-bezier(.45,.05,.55,.95) .25s forwards; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+.cow { position: absolute; left: -140px; top: 62%; font-size: 84px; z-index: 4; pointer-events: none; animation: fly 5.2s cubic-bezier(.45,.05,.55,.95) .2s forwards; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
 .cow .moo { display: inline-block; transform: scaleX(-1); animation: bob .5s ease-in-out infinite alternate; }
 .cow .cape { position: absolute; right: 52%; top: 22%; width: 70px; height: 34px; background: linear-gradient(90deg, transparent, #f04a86); border-radius: 0 40% 60% 0 / 0 50% 50% 0; transform-origin: right center; animation: flap .25s ease-in-out infinite alternate; }
 .cow::after { content: "✨"; position: absolute; left: -36px; top: 10px; font-size: 30px; animation: bob .4s ease-in-out infinite alternate-reverse; }
@@ -285,3 +285,17 @@ dialog input:focus { outline: none; border-color: var(--pink); }
 .carta-form input:focus, .carta-form textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px #ffd1e3; }
 .carta-form .btn { justify-self: center; margin-top: 4px; }
 .carta-form .err { color: var(--pink-deep); margin: 0; font-size: .9rem; }
+
+/* show mágico */
+.party-ov .words { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.party-ov .words span { position: absolute; font: 700 1em "Montserrat", sans-serif; white-space: nowrap; opacity: 0; text-shadow: 0 0 14px rgba(240, 74, 134, .9), 0 2px 6px rgba(0,0,0,.4); animation: word 2.6s ease-out forwards; }
+@keyframes word { 0% { opacity: 0; transform: translateY(20px) scale(.6) rotate(var(--r)); } 20% { opacity: 1; transform: translateY(0) scale(1.08) rotate(var(--r)); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-50px) scale(1) rotate(var(--r)); } }
+.party-ov.letter-on .words { opacity: .25; transition: opacity .6s; }
+.cow .halo { position: absolute; inset: -18px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 224, 138, .75), rgba(240, 74, 134, .35) 45%, transparent 70%); animation: glow 1s ease-in-out infinite alternate; }
+@keyframes glow { to { transform: scale(1.25); opacity: .7; } }
+.cow .moo { position: relative; }
+.party-ov .trail { position: fixed; z-index: 3; font-style: normal; font-size: 22px; pointer-events: none; animation: trail 1.4s ease-out forwards; }
+@keyframes trail { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: translateY(40px) scale(.3) rotate(120deg); } }
+.party-ov .skip { position: absolute; z-index: 5; bottom: 22px; left: 50%; transform: translateX(-50%); border: 0; border-radius: 999px; padding: 10px 18px; font: 600 14px "Montserrat", sans-serif; background: rgba(255,255,255,.18); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); cursor: pointer; backdrop-filter: blur(4px); }
+.party-ov .thx[hidden] { display: none; }
+.party-ov.letter-on .cow { opacity: 0; transition: opacity .4s; }
