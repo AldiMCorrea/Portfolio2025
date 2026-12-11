@@ -446,3 +446,10 @@ body.after .cartita .muted, body.after .card p { color: inherit; }
 .qz-prize-stamp { font-size: .75rem; opacity: .6; }
 .qz-noprize { font-size: .9rem; opacity: .8; }
 @keyframes prizepop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* certificado */
+.qz-cert { margin: 18px auto 6px; max-width: 420px; text-align: left; }
+.qz-cert label { display: block; font-weight: 600; font-size: .88rem; }
+.qz-cert input { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #ecd6df; font: 500 1rem "Montserrat", sans-serif; background: #fff; color: #1b1418; box-sizing: border-box; }
+.qz-cert .qz-modes { margin-top: 12px; }
+.qz-cert-h { margin: 10px 0 0; text-align: center; font-size: .85rem; opacity: .8; }
