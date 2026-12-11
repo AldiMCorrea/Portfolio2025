@@ -144,7 +144,7 @@ const ITEMS = [
     es: "Libro: Homo Deus, Yuval Noah Harari", en: "Book: Homo Deus, Yuval Noah Harari",
     noteEs: "En español (Sapiens ya lo tengo)", noteEn: "Spanish edition (I already have Sapiens)",
     url: ML + "/libro-homo-deus-de-harari-yuval-noah-vol-1-editorial-debolsillo-tapa-blanda-2023/p/MLA24696398" },
-  { id: "flores", tier: "mid", emoji: "🌹", priceText: { es: "a elección", en: "your choice" }, multi: true,
+  { id: "flores", tier: "mid", img: "flores.jpg", priceText: { es: "a elección", en: "your choice" }, multi: true,
     es: "Un ramo de rosas 🌹", en: "A bouquet of roses 🌹",
     noteEs: "De Amapolas Córdoba, ¡me encantan!", noteEn: "From Amapolas Córdoba, I love them!",
     url: "https://www.instagram.com/amapolascordoba/", linkEs: "Ver en Instagram", linkEn: "See on Instagram" },
