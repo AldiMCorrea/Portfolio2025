@@ -233,3 +233,20 @@ dialog input:focus { outline: none; border-color: var(--pink); }
 
 .credit { font-size: .7rem; opacity: .55; margin-top: 6px; }
 .credit a { color: inherit; }
+
+.pay-logo { flex: 0 0 auto; display: grid; place-items: center; width: 84px; height: 40px; padding: 6px 10px; border-radius: 12px; background: #fff; }
+.pay-logo { overflow: hidden; }
+.pay-logo { box-sizing: border-box; }
+.pay-logo img { height: 26px; width: auto; max-width: 100%; object-fit: contain; display: block; }
+.pay-logo img[src*="mp.svg"] { height: 32px; }
+.pay-info { flex: 1 1 auto; min-width: 0; }
+.pay-row { gap: 12px; }
+@media (max-width: 520px) {
+  .pay-logo { width: 60px; height: 36px; padding: 4px 6px; border-radius: 10px; }
+  .pay-logo img { height: 20px; }
+  .pay-logo img[src*="mp.svg"] { height: 28px; }
+  .pay-row { flex-wrap: wrap; }
+  .pay-info { flex-basis: calc(100% - 80px); }
+  .pay-row .btn { flex: 1 0 100%; text-align: center; padding: 10px 12px; }
+  .pay-row code { font-size: 15px; }
+}
