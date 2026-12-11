@@ -2,7 +2,7 @@
    Reservas compartidas a través de una planilla de Google (Apps Script).
    Pegá la URL de la implementación en API_URL. Si queda vacía, la página
    funciona en "modo prueba" guardando las reservas solo en este navegador. */
-const API_URL = "";
+const API_URL = "https://script.google.com/macros/s/AKfycbwPWGEzDYYQ0_bJYOi5bb1ZBN45I681buyOQckAuR6ao86Cj_yL5TxCkVKMiITxUx-OCA/exec";
 
 const ML = "https://www.mercadolibre.com.ar";
 const PIN = (q) => "https://ar.pinterest.com/search/pins/?q=" + encodeURIComponent(q);
@@ -121,6 +121,10 @@ const ITEMS = [
     es: "Bata de ducha blanca", en: "White bathrobe",
     noteEs: "100% algodón · talle S o M", noteEn: "100% cotton · size S or M",
     url: ML + "/bata-de-toalla-palette-crepe-100-algodon-400-grm2/up/MLAU3571466985" },
+  { id: "parlante", tier: "mid", img: "parlante.jpg", price: 87500,
+    es: "Parlantito para entrenar al aire libre", en: "Portable speaker for outdoor workouts",
+    noteEs: "JBL Go 5, resistente al agua · para entrenar con mis amigas 🎶", noteEn: "JBL Go 5, waterproof · for training outdoors with my friends 🎶",
+    url: ML + "/parlante-portable-jbl-go-5-bluetooth-48w-pro-sound-auracast-negro/p/MLA67497923" },
   { id: "short", tier: "mid", img: "short.jpg", price: 70000,
     es: "Short para el gym", en: "Gym shorts",
     noteEs: "Nike Tempo · talle M o L", noteEn: "Nike Tempo · size M or L",
