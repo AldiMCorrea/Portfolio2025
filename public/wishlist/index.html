@@ -75,7 +75,7 @@
         <button type="button" class="chip" data-filter="mini" aria-pressed="false" data-i18n="fMini">Mimitos 💌</button>
         <button type="button" class="chip" data-filter="mid" aria-pressed="false" data-i18n="fMid">Intermedios 🎁</button>
         <button type="button" class="chip" data-filter="dream" aria-pressed="false" data-i18n="fDream">Sueños ✨</button>
-        <button type="button" class="chip" data-filter="ny" aria-pressed="false" data-i18n="fNy">Vaquita NY 🗽</button>
+        <button type="button" class="chip" data-filter="ny" aria-pressed="false" data-i18n="fNy">Vaquita viajera ✈️</button>
       </div>
       <p class="prices-note" data-i18n="pricesNote">Precios aproximados de Mercado Libre (diciembre 2026). Podés comprarlo donde quieras 😉</p>
     </div>
@@ -84,13 +84,18 @@
 
     <section class="vaquita" id="vaquita" data-tier="ny">
       <div class="ny-art" aria-hidden="true">
-        <span class="statue">🗽</span>
+        <span class="statue">✈️</span>
         <div class="skyline"></div>
       </div>
       <div class="ny-body">
         <p class="kicker" data-i18n="nyKicker">El sueño grande</p>
-        <h2 data-i18n="nyTitle">Vaquita para mi pasaje a Nueva York</h2>
-        <p data-i18n="nyText">Si preferís sumar plata en vez de un regalo, ¡cualquier monto ayuda a que Aldi conozca Nueva York! 🍎✈️</p>
+        <h2 data-i18n="nyTitle">Vaquita viajera</h2>
+        <p data-i18n="nyText">Si preferís sumar plata en vez de un regalo, ¡cualquier monto ayuda a que Aldi se vaya de viaje! Estos son mis destinos soñados (todavía no sé cuál va a ser 🙈):</p>
+        <ul class="destinos">
+          <li><span>🎭</span><b data-i18n="d1">Río en Carnaval</b></li>
+          <li><span>🦙</span><b data-i18n="d2">Cusco y Machu Picchu</b></li>
+          <li><span>🗽</span><b data-i18n="d3">Nueva York</b></li>
+        </ul>
         <div class="pay">
           <div class="pay-row">
             <div>
@@ -126,7 +131,7 @@
     <form method="dialog" id="reserveForm">
       <img id="rImg" alt="" />
       <h3 id="rTitle"></h3>
-      <p data-i18n="rText">¡Qué lindo! Dejá tu nombre así Aldi sabe a quién agradecerle (solo lo ve ella, no aparece en la web).</p>
+      <p data-i18n="rText">¡Qué lindo! Dejá tu nombre para reservarlo (no aparece en la web, la sorpresa queda a salvo).</p>
       <label>
         <span data-i18n="rName">Tu nombre</span>
         <input id="rName" name="name" maxlength="60" autocomplete="name" required />
