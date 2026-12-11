@@ -250,3 +250,27 @@ dialog input:focus { outline: none; border-color: var(--pink); }
   .pay-row .btn { flex: 1 0 100%; text-align: center; padding: 10px 12px; }
   .pay-row code { font-size: 15px; }
 }
+
+/* sagitario */
+.sagi { display: inline-block; margin: 6px 0 2px; padding: 6px 14px; border-radius: 999px; background: linear-gradient(90deg, #ffe3ef, #ece2ff); color: var(--pink-deep); font-weight: 600; font-size: .9rem; }
+
+/* celebración al reservar */
+.party-ov { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 18px; background: rgba(27, 16, 32, .72); backdrop-filter: blur(3px); animation: ovIn .3s ease; overflow: hidden; }
+.party-ov.bye { opacity: 0; transition: opacity .3s; }
+.party-ov canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; }
+@keyframes ovIn { from { opacity: 0; } }
+.cow { position: absolute; left: -140px; top: 62%; font-size: 84px; z-index: 4; pointer-events: none; animation: fly 4.6s cubic-bezier(.45,.05,.55,.95) .25s forwards; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+.cow .moo { display: inline-block; transform: scaleX(-1); animation: bob .5s ease-in-out infinite alternate; }
+.cow .cape { position: absolute; right: 52%; top: 22%; width: 70px; height: 34px; background: linear-gradient(90deg, transparent, #f04a86); border-radius: 0 40% 60% 0 / 0 50% 50% 0; transform-origin: right center; animation: flap .25s ease-in-out infinite alternate; }
+.cow::after { content: "✨"; position: absolute; left: -36px; top: 10px; font-size: 30px; animation: bob .4s ease-in-out infinite alternate-reverse; }
+@keyframes fly { 0% { transform: translate(0, 0) rotate(-6deg); } 35% { transform: translate(40vw, -32vh) rotate(8deg); } 65% { transform: translate(70vw, -14vh) rotate(-8deg); } 100% { transform: translate(calc(100vw + 300px), -58vh) rotate(10deg); } }
+@keyframes bob { to { transform: scaleX(-1) translateY(-8px); } }
+@keyframes flap { to { transform: scaleY(.6) skewY(8deg); } }
+.thx { position: relative; z-index: 3; width: min(460px, 100%); max-height: calc(100dvh - 36px); overflow: auto; background: #fffaf4; border-radius: 26px; padding: 26px 24px 22px; text-align: center; box-shadow: 0 24px 70px rgba(0,0,0,.4); animation: pop .5s cubic-bezier(.2,1.4,.4,1) .15s both; }
+@keyframes pop { from { transform: scale(.7) translateY(30px); opacity: 0; } }
+.thx h3 { font: 700 1.6rem "Amatic SC", cursive; margin: 2px 0 12px; color: var(--ink, #1b1418); }
+.thx .letter { text-align: left; background: #fff; border: 1px dashed #f3b7cf; border-radius: 16px; padding: 14px 16px; font-size: .95rem; line-height: 1.5; }
+.thx .letter p { margin: 0 0 8px; }
+.thx .letter .sign { margin: 10px 0 0; text-align: right; font: 700 1.35rem "Amatic SC", cursive; color: var(--pink-deep); }
+.thx .horo { display: grid; gap: 4px; margin: 14px 0 16px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(90deg, #ffe3ef, #ece2ff); font-size: .9rem; }
+.thx .horo b { color: var(--pink-deep); font-size: .8rem; letter-spacing: .02em; }

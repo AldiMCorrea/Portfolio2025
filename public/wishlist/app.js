@@ -11,7 +11,7 @@ const PIN = (q) => "https://ar.pinterest.com/search/pins/?q=" + encodeURICompone
 const ITEMS = [
   { id: "carta", tier: "mini", emoji: "💌", priceText: { es: "gratis y vale oro", en: "free & priceless" }, multi: true,
     es: "Una carta escrita a mano", en: "A handwritten letter",
-    noteEs: "Lo más lindo que me podés regalar 🥹 ¡Sin límite, que escriban todos!", noteEn: "The sweetest gift ever 🥹 No limit, everyone can write one!" },
+    noteEs: "Lo más lindo que me podés regalar 🥹 ¡Sin límite, que escriban todos! Aviso: soy sagitario, si es muy linda lloro en público", noteEn: "The sweetest gift ever 🥹 No limit, everyone can write one! Warning: I'm a Sagittarius, if it's too sweet I'll cry in public" },
   { id: "salida", tier: "mini", emoji: "🌸", priceText: { es: "a elección", en: "your choice" }, multi: true,
     es: "Una salida a pasear", en: "A day out together",
     noteEs: "Un café, una caminata, un paseo… ¡vos elegís!", noteEn: "Coffee, a walk, a stroll… you pick!" },
@@ -26,7 +26,7 @@ const ITEMS = [
     noteEs: "Para entrenar, para el auto o para llorar, ¡vos sabés!", noteEn: "For training, driving or crying, you decide!" },
   { id: "exp-picnic", tier: "mini", emoji: "🧺", priceText: { es: "gratis o casi", en: "free-ish" }, multi: true,
     es: "Un picnic en el parque", en: "A picnic in the park",
-    noteEs: "Mantita, frutitas y charla", noteEn: "Blanket, fruit and good chats" },
+    noteEs: "Mantita, frutitas y charla, y si salen los astros mejor ✨", noteEn: "Blanket, fruit and good chats, bonus points if the stars come out ✨" },
   { id: "exp-cocinar", tier: "mini", emoji: "🍝", priceText: { es: "gratis o casi", en: "free-ish" }, multi: true,
     es: "Cocinarme algo rico", en: "Cook me something yummy",
     noteEs: "Tu especialidad, en tu casa o en la mía", noteEn: "Your specialty, at your place or mine" },
@@ -87,6 +87,10 @@ const ITEMS = [
     es: "Funda de silicona lila", en: "Lilac silicone case",
     noteEs: "Para iPhone 16 Pro 💜", noteEn: "For iPhone 16 Pro 💜",
     url: ML + "/funda-silicone-case-para-iphone-16-pro-colores-a-elegir/up/MLAU3724915740" },
+  { id: "sagitario", tier: "mini", img: "sagitario.jpg", price: 16900,
+    es: "Collar dorado con dije de Sagitario ♐", en: "Gold Sagittarius necklace ♐",
+    noteEs: "Para que nadie se olvide de que soy fuego 🔥🏹", noteEn: "So nobody forgets I'm a fire sign 🔥🏹",
+    url: ML + "/collar-cadena-acero-quirurgico-dije-luna-y-signo-sagitario/up/MLAU5744060637" },
   { id: "vela", tier: "mini", img: "vela.jpg", price: 13800, multi: true,
     es: "Velas aromáticas 🕯️", en: "Scented candles 🕯️",
     noteEs: "¡Amo las velas! Esta u otra que te guste", noteEn: "I love candles! This one or any you like",
@@ -134,7 +138,7 @@ const ITEMS = [
     inspo: PIN("short satin pajama set aesthetic") },
   { id: "tarot", tier: "mid", img: "tarot.jpg", price: 36800,
     es: "Mazo de tarot Rider Waite Gold", en: "Rider Waite Gold tarot deck",
-    noteEs: "78 cartas con bordes dorados 🔮", noteEn: "78 cards, gold edges 🔮",
+    noteEs: "78 cartas con bordes dorados 🔮 Una sagitario con tarot: que Dios nos ampare", noteEn: "78 cards, gold edges 🔮 A Sagittarius with tarot cards: heaven help us",
     url: ML + "/cartas-de-tarot-rider-waite-mazo-rdr-gold-iluminarte/up/MLAU5186830728" },
   { id: "planta", tier: "mid", img: "planta.jpg", price: 31000,
     es: "Una Monstera (o una palmerita pal balcón) 🌿", en: "A Monstera (or a balcony palm) 🌿",
@@ -193,7 +197,7 @@ const ITEMS = [
     url: ML + "/nb-530-adultos-liso-ar/p/MLA29583559" },
   { id: "running", tier: "dream", img: "adidas-run.jpg", price: 110000,
     es: "Zapas deportivas negras básicas", en: "Basic black running shoes",
-    noteEs: "Nike o adidas, como estas Duramo · talle 36,5 🏃‍♀️ Porque entrenar con zapas rotas ya es deporte extremo", noteEn: "Nike or adidas, like these Duramo · size 36.5 (AR) / US 6.5 W 🏃‍♀️ Because training in broken shoes is an extreme sport",
+    noteEs: "Nike o adidas, como estas Duramo · talle 36,5 🏃‍♀️ Porque entrenar con zapas rotas ya es deporte extremo (soy mitad caballo, necesito buenas patas 🐴🏹)", noteEn: "Nike or adidas, like these Duramo · size 36.5 (AR) / US 6.5 W 🏃‍♀️ Because training in broken shoes is an extreme sport (I'm half horse, I need good hooves 🐴🏹)",
     url: ML + "/zapatillas-adidas-running-duramo-rc2-mujer-negro-kk3209/up/MLAU3963290702" },
   { id: "joystick", tier: "dream", img: "joystick.jpg", price: 200000,
     es: "Joystick PS5 DualSense Chroma Pearl", en: "PS5 DualSense controller · Chroma Pearl",
@@ -205,17 +209,21 @@ const ITEMS = [
     url: ML + "/dior-miss-dior-blooming-bouquet-eau-de-toilette-50ml-floral-2023/p/MLA28860039" },
   { id: "trapecio", tier: "dream", img: "trapecio.jpg", priceText: { es: "ver en su web", en: "see their site" },
     es: "Trapecio galvanizado de Delta Circus", en: "Galvanised trapeze by Delta Circus",
-    noteEs: "Trapecio Profesional, barra galvanizada · hago dance trapeze: ¡es uno de mis sueños! 🤸‍♀️ Invitación de por vida a verme colgada (del trapecio, no de la luz)", noteEn: "Professional trapeze, galvanised bar · I do dance trapeze: a dream of mine! 🤸‍♀️ Lifetime invite to watch me hang around (literally)",
+    noteEs: "Trapecio Profesional, barra galvanizada · hago dance trapeze: ¡es uno de mis sueños! 🤸‍♀️ Invitación de por vida a verme colgada (del trapecio, no de la luz). Los sagitario no le tenemos miedo a nada (salvo a la rutina)", noteEn: "Professional trapeze, galvanised bar · I do dance trapeze: a dream of mine! 🤸‍♀️ Lifetime invite to watch me hang around (literally). Sagittarians fear nothing (except routine)",
     url: "https://delta-circus.com/producto/trapecio-profesional/", linkEs: "Ver en Delta Circus", linkEn: "See at Delta Circus" },
   { id: "sierras", tier: "dream", emoji: "⛰️", priceText: { es: "a elección", en: "your choice" },
     es: "Una escapada a las sierras de Córdoba", en: "A getaway to the Córdoba hills",
-    noteEs: "Un finde, un día de río, ¡lo que sea con vista a las sierras! Yo pongo el mate y la buena onda, vos el auto 😇", noteEn: "A weekend, a river day, anything with a mountain view! I bring mate and good vibes, you bring the car 😇" },
+    noteEs: "Un finde, un día de río, ¡lo que sea con vista a las sierras! Yo pongo el mate y la buena onda, vos el auto 😇 Una sagitario sin aventura se marchita 🏹", noteEn: "A weekend, a river day, anything with a mountain view! I bring mate and good vibes, you bring the car 😇 A Sagittarius without adventures withers 🏹" },
 ];
 
 const T = {
   es: {
     kicker: "Wishlist de cumple", dow: "LUN", month: "DIC",
     intro: "Me pidieron una lista, así que acá va 🎀 Elegí lo que quieras, tocá <b>«¡Yo te lo regalo!»</b> y queda reservado para que nadie lo repita.",
+    sagi: "♐ Sagitario de pura cepa: viajera, sincericida y con la valija siempre a medio hacer 🏹",
+    thxKicker: "Le vas a regalar", thxClose: "¡De nada, Aldi! 💖", horoTitle: "Tu horóscopo por regalarle a una sagitario",
+    letter: "<p>¡Graciaaas! 💖</p><p>De verdad, gracias por tomarte el tiempo de elegir algo para mí. Lo que más me importa es que estés festejando mis 27 conmigo; lo demás es la frutilla del postre (bueno, el regalo, bah).</p><p>Como buena sagitario te lo digo sin filtro: sos lo más. Nos vemos para bailar hasta que la bola disco diga basta 🪩</p><p class=\"sign\">Te quiero mucho,<br>Aldi 🏹</p>",
+    horo: ["Mercurio entra en tu casa del buen gusto: elegiste muy bien ✨", "Los astros dicen que este año te va bárbaro (karma de buen regalo) 🌟", "Venus aprueba tu regalo. Aldi también 💅", "Se viene un viaje en tu futuro… probablemente con Aldi ✈️", "Tu suerte sube 27 puntos. ¿Coincidencia? No creo 🔮", "Júpiter, regente de Sagitario, te debe una 🪐"],
     secret: "🤫 Tu nombre no aparece en la web: la sorpresa queda a salvo.",
     cta: "Ver la lista ✨", listTitle: "Mi lista ✨",
     listHint: "Hay de todo, desde una cartita. Lo que más me importa es que vengas 💖",
@@ -227,7 +235,7 @@ const T = {
     multiCount: (n) => n === 1 ? "1 persona ya regala esto" : n + " personas ya regalan esto",
     multiGive: "¡Yo también!",
     nyKicker: "El sueño grande", d1: "Río en Carnaval", d2: "Cusco y Machu Picchu", d3: "Nueva York", nyTitle: "Vaquita viajera",
-    nyText: "Si preferís sumar plata en vez de un regalo, ¡cualquier monto ayuda a que Aldi se vaya de viaje! Estos son mis destinos soñados (todavía no sé cuál va a ser 🙈):",
+    nyText: "Soy sagitario: viajar no es un hobby, es mi signo 🏹 Si preferís sumar plata en vez de un regalo, ¡cualquier monto ayuda a que Aldi se vaya de viaje! Estos son mis destinos soñados (todavía no sé cuál va a ser 🙈):",
     copy: "Copiar alias", intl: "desde el exterior", payWise: "Pagar con Wise", payoneerLabel: "Link de pago", payPayoneer: "Pagar en USD",
     footer: "Hecho con 💖 por Aldi · ¡Gracias por estar!",
     rText: "¡Qué lindo! Dejá tu nombre para reservarlo (no aparece en la web, la sorpresa queda a salvo).",
@@ -240,6 +248,10 @@ const T = {
   en: {
     kicker: "Birthday wishlist", dow: "MON", month: "DEC",
     intro: "People asked for a list, so here it is 🎀 Pick anything, tap <b>“I'll gift this!”</b> and it gets reserved so nobody repeats it.",
+    sagi: "♐ Sagittarius through and through: wanderer, brutally honest and always half-packed 🏹",
+    thxKicker: "You're gifting", thxClose: "You're welcome, Aldi! 💖", horoTitle: "Your horoscope for gifting a Sagittarius",
+    letter: "<p>Thank youuu! 💖</p><p>Really, thanks for taking the time to pick something for me. What matters most is having you there for my 27th; the rest is the cherry on top (well, the gift).</p><p>As a proper Sagittarius I'll say it with no filter: you're the best. See you on the dance floor until the disco ball gives up 🪩</p><p class=\"sign\">Lots of love,<br>Aldi 🏹</p>",
+    horo: ["Mercury enters your house of good taste: great pick ✨", "The stars say this year goes great for you (good-gift karma) 🌟", "Venus approves your gift. So does Aldi 💅", "A trip is in your future… probably with Aldi ✈️", "Your luck goes up 27 points. Coincidence? I think not 🔮", "Jupiter, ruler of Sagittarius, owes you one 🪐"],
     secret: "🤫 Your name never shows on the page: the surprise is safe.",
     cta: "See the list ✨", listTitle: "My list ✨",
     listHint: "Something for every budget. Honestly, you coming is what matters most 💖",
@@ -251,7 +263,7 @@ const T = {
     multiCount: (n) => n === 1 ? "1 person is already gifting this" : n + " people are already gifting this",
     multiGive: "Me too!",
     nyKicker: "The big dream", d1: "Rio for Carnival", d2: "Cusco & Machu Picchu", d3: "New York", nyTitle: "Travel fund",
-    nyText: "If you'd rather chip in instead of a gift, any amount helps Aldi travel! These are my dream destinations (still deciding 🙈):",
+    nyText: "I'm a Sagittarius: travelling isn't a hobby, it's my star sign 🏹 If you'd rather chip in instead of a gift, any amount helps Aldi travel! These are my dream destinations (still deciding 🙈):",
     copy: "Copy alias", intl: "from abroad", payWise: "Pay with Wise", payoneerLabel: "Payment link", payPayoneer: "Pay in USD",
     footer: "Made with 💖 by Aldi · Thanks for being here!",
     rText: "Aww, thank you! Leave your name to reserve it (it never shows on the page, the surprise is safe).",
@@ -390,7 +402,7 @@ $("#reserveForm").addEventListener("submit", async (e) => {
     }
     localStorage.setItem("wl_name", name);
     mine.add(current.id); saveMine();
-    dlg.close(); render(); toast(t("okReserved")); confetti();
+    dlg.close(); render(); celebrate(current);
   } catch (err) {
     $("#rErr").textContent = t("errNet"); $("#rErr").hidden = false;
   } finally { ok.disabled = false; }
@@ -439,6 +451,49 @@ function confetti() {
       { transform: `translate(${Math.cos(a) * v}px, ${Math.sin(a) * v + 260}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }],
       { duration: 1300 + Math.random() * 700, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = () => p.remove();
   }
+}
+
+function celebrate(item) {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const L = T[lang], horo = L.horo[Math.floor(Math.random() * L.horo.length)];
+  const ov = document.createElement("div");
+  ov.className = "party-ov";
+  ov.innerHTML = `<canvas></canvas>
+    <div class="cow" aria-hidden="true"><span class="cape"></span><span class="moo">🐄</span></div>
+    <div class="thx" role="dialog" aria-modal="true" aria-labelledby="thxT">
+      <p class="kicker">${L.thxKicker}</p><h3 id="thxT">${item[lang]}</h3>
+      <div class="letter">${L.letter}</div>
+      <div class="horo"><b>♐ ${L.horoTitle}</b><span>${horo}</span></div>
+      <button type="button" class="btn btn-pink">${L.thxClose}</button>
+    </div>`;
+  document.body.appendChild(ov);
+  let alive = true;
+  const close = () => { alive = false; ov.classList.add("bye"); setTimeout(() => ov.remove(), 350); };
+  ov.querySelector("button").onclick = close;
+  ov.addEventListener("click", (e) => { if (e.target === ov || e.target.tagName === "CANVAS") close(); });
+  document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); } });
+  setTimeout(() => ov.querySelector("button").focus(), 60);
+  if (calm) { ov.querySelector(".cow").remove(); return; }
+  confetti();
+  // fireworks
+  const cv = ov.querySelector("canvas"), cx = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+  const size = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+  size(); addEventListener("resize", size);
+  const cols = ["#f04a86", "#ffd1e3", "#b79be6", "#ffffff", "#ffe08a", "#7fd6ff"];
+  let parts = [], rockets = [], t0 = performance.now();
+  const launch = () => rockets.push({ x: (0.15 + Math.random() * 0.7) * cv.width, y: cv.height, vy: -(9 + Math.random() * 4) * dpr, ty: (0.15 + Math.random() * 0.35) * cv.height, c: cols[Math.floor(Math.random() * cols.length)] });
+  const boom = (r) => { const n = 60 + Math.floor(Math.random() * 30); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, v = (2 + Math.random() * 4) * dpr; parts.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: Math.random() < 0.25 ? "#fff" : r.c }); } };
+  let next = 0;
+  (function frame(now) {
+    if (!alive) return removeEventListener("resize", size);
+    const el = now - t0;
+    if (el < 4200 && now > next) { launch(); next = now + 220 + Math.random() * 320; }
+    cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "rgba(0,0,0,.22)"; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.globalCompositeOperation = "lighter";
+    rockets = rockets.filter((r) => { r.y += r.vy; r.vy *= 0.985; cx.fillStyle = r.c; cx.fillRect(r.x - 1.5 * dpr, r.y, 3 * dpr, 8 * dpr); if (r.y <= r.ty) { boom(r); return false; } return true; });
+    parts = parts.filter((p) => { p.x += p.vx; p.y += p.vy; p.vy += 0.05 * dpr; p.vx *= 0.985; p.vy *= 0.985; p.life -= 0.012; if (p.life <= 0) return false; cx.globalAlpha = p.life; cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 2.2 * dpr, 0, 7); cx.fill(); cx.globalAlpha = 1; return true; });
+    if (el < 7000 || parts.length) requestAnimationFrame(frame); else cx.clearRect(0, 0, cv.width, cv.height);
+  })(t0);
 }
 
 function sparkles() {
