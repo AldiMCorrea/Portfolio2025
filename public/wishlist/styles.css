@@ -433,3 +433,16 @@ body.after .cartita .muted, body.after .card p { color: inherit; }
 .qz-modes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
 .btn-dark { background: #1b1418; color: #fff; }
 .btn-dark:hover { background: #2e2229; }
+
+/* quiz: leyenda + premios */
+.btn-gold { background: linear-gradient(135deg, #ffe08a, #f5b942); color: #3a2a00; }
+.btn-gold:hover { filter: brightness(1.05); }
+.qz-prize-note { margin: 14px 0 0; font-size: .88rem; font-weight: 600; color: var(--pink-deep); }
+.qz-prize { margin: 16px auto 4px; max-width: 420px; padding: 18px 16px; border-radius: 20px; border: 2px dashed #f5b942; background: linear-gradient(135deg, #fff8e1, #ffe3ef); box-shadow: 0 10px 30px rgba(245,185,66,.25); animation: prizepop .5s cubic-bezier(.2,1.6,.4,1); }
+.qz-prize p { margin: 4px 0; }
+.qz-prize-k { font: 900 1rem "Montserrat", sans-serif; letter-spacing: .06em; color: #b07800; }
+.qz-prize-t { font: 700 1.6rem "Amatic SC", cursive; color: #1b1418; }
+.qz-prize-h { font-size: .85rem; }
+.qz-prize-stamp { font-size: .75rem; opacity: .6; }
+.qz-noprize { font-size: .9rem; opacity: .8; }
+@keyframes prizepop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
