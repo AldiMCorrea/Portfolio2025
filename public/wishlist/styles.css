@@ -381,3 +381,30 @@ body.after .ball-hint { background: #2a1830; color: #ffb3d1; }
 /* cajas claras: texto siempre oscuro (también en modo after) */
 .thx, .roul, #reserve, .cartita, .card, .toast-light { color: #1b1418; }
 body.after .cartita .muted, body.after .card p { color: inherit; }
+
+/* regalos grupales */
+.multi-count.group-hint { background: #fff1c9; color: #7a5a00; }
+
+/* termómetro vaquita */
+.vq { margin: 4px 0 16px; }
+.vq .bar { position: relative; height: 14px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: visible; }
+.vq .bar i { display: block; height: 100%; width: 2%; border-radius: inherit; background: linear-gradient(90deg, #ffd1e3, #f04a86, #b79be6); transition: width 1s cubic-bezier(.2,.8,.2,1); }
+.vq .cow-run { position: absolute; top: 50%; left: 0; transform: translate(-30%, -60%) scaleX(-1); font-size: 24px; transition: left 1s cubic-bezier(.2,.8,.2,1); }
+.vq p { margin: 8px 0 0; font-size: .92rem; color: #f3e6ee; }
+.vq p b { color: #ffd1e3; }
+
+/* contador de cartitas */
+.letters-count { display: inline-block; margin: 0 0 10px; padding: 6px 14px; border-radius: 999px; background: #ffe3ef; color: var(--pink-deep); font-weight: 600; font-size: .9rem; }
+.letters-count[hidden] { display: none; }
+
+/* feliz cumple */
+.sing { display: inline-block; margin: 2px 0 6px; padding: 6px 14px; border-radius: 999px; border: 1.5px dashed var(--pink); background: #fff; color: var(--pink-deep); font: 600 .85rem "Montserrat", sans-serif; cursor: pointer; }
+.sing:hover { background: #ffe3ef; }
+
+/* modo cumple */
+.bday-banner { position: sticky; top: 0; z-index: 60; padding: 10px 14px; text-align: center; font: 900 clamp(14px, 3.6vw, 20px) "Montserrat", sans-serif; letter-spacing: .06em; color: #fff; background: linear-gradient(90deg, #f04a86, #b79be6, #f04a86); background-size: 200% 100%; animation: shine 3s linear infinite; }
+@keyframes shine { to { background-position: 200% 0; } }
+.balloons { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.balloons i { position: absolute; bottom: -120px; width: 44px; height: 56px; border-radius: 50% 50% 48% 48%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.7), transparent 30%), var(--c); animation: rise var(--d) linear var(--dl) infinite; opacity: .85; }
+.balloons i::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 60px; background: rgba(0,0,0,.25); }
+@keyframes rise { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-120vh) rotate(6deg); } }
