@@ -376,3 +376,6 @@ body.after .secret, body.after .hint, body.after .prices-note, body.after .progr
 @keyframes wiggle { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-2deg) translateY(-3px); } }
 @media (max-width: 820px) { .ball-hint { position: static; display: inline-block; margin: 0 auto 10px; transform: none; animation: none; } }
 body.after .ball-hint { background: #2a1830; color: #ffb3d1; }
+/* cajas claras: texto siempre oscuro (también en modo after) */
+.thx, .roul, #reserve, .cartita, .card, .toast-light { color: #1b1418; }
+body.after .cartita .muted, body.after .card p { color: inherit; }
