@@ -267,6 +267,18 @@ const T = {
     cSend: "Enviar cartita 💌", cOk: "¡Cartita enviada! Aldi la va a leer con mucho amor 💖", cErr: "Escribí tu nombre y al menos una de las tres cosas 🙏",
     broke: "Che, la puta madre: entre mi cumple, renovar el contrato de la casa y mi nueva empresa perdí un riñón y medio 🫠 Maldito mundo cruel y capitalista. Así que si querés mandarme plata, acá tenés 👇",
     memeExp: "Expectativa", memeReal: "Realidad", memeExpTxt: "Yo en Río en Carnaval 🎭", memeRealTxt: "Yo tomando mate en el balcón (gris, recién pintado)", memeCap: "Ayudame a que gane la expectativa 🙏",
+    cdBefore: "⏳ Faltan <b>{t}</b> para la fiesta 🪩", cdNow: "🪩 <b>¡ES HOY!</b> Estamos de fiesta", cdBday: "🎂 <b>¡Hoy cumplo 27!</b>", cdAfter: "💖 ¡Gracias por todo! Fue hermoso", cdUnits: ["d", "h", "min", "s"],
+    agendar: "Agendar la fiesta 📅", gcal: "o agendala en Google Calendar", calTitle: "Cumple de Aldi 🪩 27", calDesc: "¡Let's party! Wishlist:",
+    budget: "Tengo $", budgetPh: "tu presupuesto", noFit: "Con ese presupuesto no entra nada… ¡pero una cartita es gratis y vale oro! 💌",
+    roulette: "No sé qué regalarle 😩", rouTitle: "Los astros eligieron por vos ♐", rouGo: "¡Este! Lo regalo 🎁", rouAgain: "Girar de nuevo 🎰", rouClose: "Cerrar", rouNone: "¡Ya reservaron todo! Sumate a la vaquita ✈️",
+    prog: "Ya reservaron <b>{n}</b> de {t} regalos 🎁", progZero: "Todavía nadie reservó nada… ¡estrenala vos! 🎁",
+    rSign: "Tu signo (opcional) ✨",
+    signs: ["Aries ♈", "Tauro ♉", "Géminis ♊", "Cáncer ♋", "Leo ♌", "Virgo ♍", "Libra ♎", "Escorpio ♏", "Sagitario ♐", "Capricornio ♑", "Acuario ♒", "Piscis ♓"],
+    compat: ["Fuego + fuego = fiesta asegurada 🔥", "Seguro elegiste algo rico y de calidad. Gracias por tu buen gusto 🐂", "Dudaste entre cinco regalos, pero elegiste bien 👯", "Me vas a hacer llorar con la dedicatoria, lo sé 🦀", "Regalo con estilo, como vos 🦁✨", "Seguro elegiste lo más práctico. Te quiero igual 🌾", "Lo pensaste tres días, pero quedó divino ⚖️", "Intenso pero funciona 🦂", "¡Sagitario con sagitario! Nos vamos de viaje YA ✈️", "Regalo responsable y con presupuesto. Respeto 🐐", "Seguro es el regalo más original de la lista 🌊", "Lo elegiste con el corazón, y se nota 🐟"],
+    compatTitle: "{s} + Sagitario ♐",
+    afterHint: "Seguí tocando la bola… 👀", afterOn: "🪩 MODO AFTER ACTIVADO", afterExit: "Salir del after 🌙",
+    tKicker: "Para la fiesta", tTitle: "Pedí un tema 🎶", tText: "Aldi arma la playlist con lo que pidan. Prohibido el reggaetón triste (mentira, vale todo).", tSong: "Tema", tArtist: "Artista o link", tName: "Tu nombre (opcional)", tSend: "Mandar tema 🎧", tOk: "¡Tema anotado! Preparate para bailarlo 💃", tErr: "Escribí el nombre del tema 🙏",
+    dev: "Página hecha a mano por una programadora con 6 años de experiencia y futura founder de renombre 💻✨ · Certificada en armar wishlists a las 3 AM · Campeona mundial de mate amargo · Debuggea con tarot 🔮 · Su código no tiene bugs, tiene features sorpresa · Sagitario (eso explica todo) 🏹",
     sagi: "♐ Sagitario de pura cepa: viajera, sincericida y con la valija siempre a medio hacer 🏹",
     thxKicker: "Le vas a regalar", skip: "Ver mi cartita 💌", thxClose: "¡De nada, Aldi! 💖", horoTitle: "Tu horóscopo por regalarle a una sagitario",
     letter: "<p>¡Graciaaas! 💖</p><p>De verdad, gracias por tomarte el tiempo de elegir algo para mí. Lo que más me importa es que estés festejando mis 27 conmigo; lo demás es la frutilla del postre (bueno, el regalo, bah).</p><p>Como buena sagitario te lo digo sin filtro: sos lo más. Nos vemos para bailar hasta que la bola disco diga basta 🪩</p><p class=\"sign\">Te quiero mucho,<br>Aldi 🏹</p>",
@@ -301,6 +313,18 @@ const T = {
     cSend: "Send letter 💌", cOk: "Letter sent! Aldi will read it with lots of love 💖", cErr: "Add your name and at least one of the three 🙏",
     broke: "Ugh, honestly: between my birthday, renewing my lease and my new company, I've lost a kidney and a half 🫠 Cruel capitalist world. So if you feel like sending money, here you go 👇",
     memeExp: "Expectation", memeReal: "Reality", memeExpTxt: "Me at Rio Carnival 🎭", memeRealTxt: "Me drinking mate on my (freshly grey) balcony", memeCap: "Help expectation win 🙏",
+    cdBefore: "⏳ <b>{t}</b> to go until the party 🪩", cdNow: "🪩 <b>IT'S TODAY!</b> We're partying", cdBday: "🎂 <b>I'm 27 today!</b>", cdAfter: "💖 Thank you for everything! It was beautiful", cdUnits: ["d", "h", "min", "s"],
+    agendar: "Add the party to your calendar 📅", gcal: "or add it to Google Calendar", calTitle: "Aldi's birthday 🪩 27", calDesc: "Let's party! Wishlist:",
+    budget: "I have $", budgetPh: "your budget (ARS)", noFit: "Nothing fits that budget… but a letter is free and priceless! 💌",
+    roulette: "No idea what to get her 😩", rouTitle: "The stars picked for you ♐", rouGo: "This one! I'll gift it 🎁", rouAgain: "Spin again 🎰", rouClose: "Close", rouNone: "Everything's taken! Chip in to the travel fund ✈️",
+    prog: "<b>{n}</b> of {t} gifts already reserved 🎁", progZero: "Nobody has reserved anything yet… be the first! 🎁",
+    rSign: "Your star sign (optional) ✨",
+    signs: ["Aries ♈", "Taurus ♉", "Gemini ♊", "Cancer ♋", "Leo ♌", "Virgo ♍", "Libra ♎", "Scorpio ♏", "Sagittarius ♐", "Capricorn ♑", "Aquarius ♒", "Pisces ♓"],
+    compat: ["Fire + fire = guaranteed party 🔥", "You surely picked something tasty and high quality. Thanks for your good taste 🐂", "You hesitated between five gifts, but chose well 👯", "Your card will make me cry, I know it 🦀", "A gift with style, just like you 🦁✨", "You surely picked the most practical thing. Love you anyway 🌾", "You thought about it for three days, but it's gorgeous ⚖️", "Intense, but it works 🦂", "Sagittarius + Sagittarius! Let's go travelling NOW ✈️", "A responsible, on-budget gift. Respect 🐐", "Surely the most original gift on the list 🌊", "You picked it with your heart, and it shows 🐟"],
+    compatTitle: "{s} + Sagittarius ♐",
+    afterHint: "Keep tapping the ball… 👀", afterOn: "🪩 AFTER-PARTY MODE ON", afterExit: "Leave the after-party 🌙",
+    tKicker: "For the party", tTitle: "Request a song 🎶", tText: "Aldi builds the playlist from your requests. Sad reggaeton is banned (just kidding, anything goes).", tSong: "Song", tArtist: "Artist or link", tName: "Your name (optional)", tSend: "Send song 🎧", tOk: "Song added! Get ready to dance 💃", tErr: "Write the song name 🙏",
+    dev: "Hand-coded by a developer with 6 years of experience and a future renowned founder 💻✨ · Certified in building wishlists at 3 AM · World mate-drinking champion · Debugs with tarot 🔮 · Her code has no bugs, only surprise features · Sagittarius (that explains everything) 🏹",
     sagi: "♐ Sagittarius through and through: wanderer, brutally honest and always half-packed 🏹",
     thxKicker: "You're gifting", skip: "See my letter 💌", thxClose: "You're welcome, Aldi! 💖", horoTitle: "Your horoscope for gifting a Sagittarius",
     letter: "<p>Thank youuu! 💖</p><p>Really, thanks for taking the time to pick something for me. What matters most is having you there for my 27th; the rest is the cherry on top (well, the gift).</p><p>As a proper Sagittarius I'll say it with no filter: you're the best. See you on the dance floor until the disco ball gives up 🪩</p><p class=\"sign\">Lots of love,<br>Aldi 🏹</p>",
@@ -350,7 +374,7 @@ async function api(payload) {
   return res.json();
 }
 function demoApi(p) {
-  if (p && p.action === "letter") return { ok: true, items: {} };
+  if (p && (p.action === "letter" || p.action === "song")) return { ok: true, items: {} };
   const db = JSON.parse(localStorage.getItem("wl_demo") || "[]");
   const list = () => { const items = {}; db.filter((r) => r.on).forEach((r) => (items[r.id] = (items[r.id] || 0) + 1)); return { ok: true, items }; };
   if (!p) return list();
@@ -373,6 +397,11 @@ function applyI18n() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => { const v = T[lang][el.dataset.i18n]; if (typeof v === "string") el.innerHTML = v; });
   document.querySelectorAll("[data-i18n-ph]").forEach((el) => { const v = T[lang][el.dataset.i18nPh]; if (typeof v === "string") el.placeholder = v; });
+  const sel = $("#rSign");
+  if (sel) { const v = sel.value || localStorage.getItem("wl_sign") || ""; sel.innerHTML = `<option value="">—</option>` + T[lang].signs.map((n, i) => `<option value="${i}">${n}</option>`).join(""); sel.value = v; }
+  const g = $("#gcal");
+  if (g) g.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(t("calTitle")) + "&dates=20261214T000000Z/20261214T060000Z&details=" + encodeURIComponent(t("calDesc") + " https://www.aldicorrea.com/wishlist/");
+  if (typeof tick === "function") tick();
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
 }
 
@@ -414,9 +443,13 @@ function card(item) {
   </article>`;
 }
 
+let budget = 0;
+const fits = (it) => !budget || (it.price ? it.price <= budget : it.tier !== "dream");
+const available = (it) => (it.multi || !(counts[it.id] > 0)) && !mine.has(it.id);
+
 function render() {
   const grid = $("#grid");
-  const show = (it) => filter === "all" || it.tier === filter;
+  const show = (it) => (filter === "all" || it.tier === filter) && fits(it);
   // available first, then taken — inside each tier keep the price order
   const list = ITEMS.filter(show).sort((a, b) => {
     const ta = !a.multi && counts[a.id] > 0 && !mine.has(a.id), tb = !b.multi && counts[b.id] > 0 && !mine.has(b.id);
@@ -424,7 +457,10 @@ function render() {
     const val = (i) => i.price ?? (i.tier === "dream" ? 1e9 : 0);   // experiences: first among mimitos, last among dreams
     return ta - tb || tier[a.tier] - tier[b.tier] || val(a) - val(b);
   });
-  grid.innerHTML = list.map(card).join("");
+  grid.innerHTML = list.length ? list.map(card).join("") : `<p class="no-fit">${t("noFit")}</p>`;
+  const done = ITEMS.filter((i) => counts[i.id] > 0).length;
+  $("#progBar").style.width = Math.max(2, (done / ITEMS.length) * 100) + "%";
+  $("#progTxt").innerHTML = done ? t("prog").replace("{n}", done).replace("{t}", ITEMS.length) : t("progZero");
   grid.dataset.hidden = filter === "ny" ? "1" : "0";
   $("#vaquita").dataset.hidden = filter === "all" || filter === "ny" ? "0" : "1";
 }
@@ -456,8 +492,9 @@ $("#reserveForm").addEventListener("submit", async (e) => {
       $("#rErr").hidden = false; render(); return;
     }
     localStorage.setItem("wl_name", name);
+    const sign = $("#rSign").value; localStorage.setItem("wl_sign", sign);
     mine.add(current.id); saveMine();
-    dlg.close(); render(); celebrate(current);
+    dlg.close(); render(); celebrate(current, sign);
   } catch (err) {
     $("#rErr").textContent = t("errNet"); $("#rErr").hidden = false;
   } finally { ok.disabled = false; }
@@ -508,7 +545,7 @@ function confetti() {
   }
 }
 
-function celebrate(item) {
+function celebrate(item, sign) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const L = T[lang], horo = L.horo[Math.floor(Math.random() * L.horo.length)];
   const ov = document.createElement("div");
@@ -519,6 +556,7 @@ function celebrate(item) {
     <div class="thx" role="dialog" aria-modal="true" aria-labelledby="thxT" hidden>
       <p class="kicker">${L.thxKicker}</p><h3 id="thxT">${item[lang]}</h3>
       <div class="letter">${L.letter}</div>
+      ${sign !== undefined && sign !== "" ? `<div class="horo compat"><b>${L.compatTitle.replace("{s}", L.signs[sign])}</b><span>${L.compat[sign]}</span></div>` : ""}
       <div class="horo"><b>♐ ${L.horoTitle}</b><span>${horo}</span></div>
       <button type="button" class="btn btn-pink close">${L.thxClose}</button>
     </div>`;
@@ -619,6 +657,110 @@ $("#cartaForm").addEventListener("submit", async (e) => {
   finally { btn.disabled = false; }
 });
 if ($("#cartaForm")) $("#cartaForm").elements.name.value = localStorage.getItem("wl_name") || "";
+
+/* ---------- cuenta regresiva ---------- */
+const PARTY = Date.parse("2026-12-14T00:00:00Z");     // domingo 13, 21 h (Argentina)
+const BDAY_END = Date.parse("2026-12-15T03:00:00Z");  // fin del lunes 14
+function tick() {
+  const el = $("#countdown"); if (!el) return;
+  const now = Date.now();
+  if (now < PARTY) {
+    let x = Math.floor((PARTY - now) / 1000); const u = t("cdUnits");
+    const d = Math.floor(x / 86400); x %= 86400; const hh = Math.floor(x / 3600); x %= 3600; const mm = Math.floor(x / 60), ss = x % 60;
+    const parts = (d ? [`${d} ${u[0]}`] : []).concat([`${hh} ${u[1]}`, `${mm} ${u[2]}`, `${ss} ${u[3]}`]);
+    el.innerHTML = t("cdBefore").replace("{t}", parts.join(" "));
+  } else if (now < PARTY + 9 * 3600e3) el.innerHTML = t("cdNow");
+  else if (now < BDAY_END) el.innerHTML = t("cdBday");
+  else el.innerHTML = t("cdAfter");
+}
+setInterval(tick, 1000);
+
+/* ---------- agendar ---------- */
+$("#agendar").onclick = () => {
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//aldi27//wishlist//ES", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+    "UID:aldi27-party@aldicorrea.com", "DTSTAMP:20261211T000000Z", "DTSTART:20261214T000000Z", "DTEND:20261214T060000Z",
+    "SUMMARY:" + t("calTitle"), "DESCRIPTION:" + t("calDesc") + " https://www.aldicorrea.com/wishlist/",
+    "BEGIN:VALARM", "TRIGGER:-PT3H", "ACTION:DISPLAY", "DESCRIPTION:" + t("calTitle"), "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  a.download = "cumple-aldi-27.ics"; document.body.appendChild(a); a.click(); a.remove();
+};
+
+/* ---------- presupuesto ---------- */
+$("#budget").addEventListener("input", (e) => { budget = Math.max(0, Number(e.target.value) || 0); render(); });
+
+/* ---------- ruleta ---------- */
+$("#roulette").onclick = () => {
+  const pool = ITEMS.filter((i) => available(i) && fits(i));
+  const ov = document.createElement("div");
+  ov.className = "roul-ov";
+  ov.innerHTML = `<div class="roul" role="dialog" aria-modal="true"><p class="kicker">🎰</p><div class="slot"><div class="pic"></div><h3></h3><p class="price"></p></div>
+    <p class="verdict" hidden>${t("rouTitle")}</p>
+    <div class="r-actions"><button type="button" class="btn btn-ghost again">${t("rouAgain")}</button><button type="button" class="btn btn-pink go" disabled>${t("rouGo")}</button></div>
+    <button type="button" class="x" aria-label="${t("rouClose")}">✕</button></div>`;
+  document.body.appendChild(ov);
+  const close = () => ov.remove();
+  ov.querySelector(".x").onclick = close;
+  ov.addEventListener("click", (e) => { if (e.target === ov) close(); });
+  if (!pool.length) { ov.querySelector(".slot h3").textContent = t("rouNone"); ov.querySelector(".r-actions").remove(); return; }
+  let pick = null;
+  const show = (it) => {
+    ov.querySelector(".pic").innerHTML = it.img ? `<img src="img/${it.img}" alt="">` : `<span>${it.emoji}</span>`;
+    ov.querySelector(".slot h3").textContent = it[lang];
+    ov.querySelector(".price").textContent = it.price ? "$" + it.price.toLocaleString("es-AR") + (it.each ? " c/u" : "") : it.priceText[lang];
+  };
+  const spin = () => {
+    const go = ov.querySelector(".go"), verdict = ov.querySelector(".verdict");
+    go.disabled = true; verdict.hidden = true; ov.querySelector(".slot").classList.add("spinning");
+    const final = pool[Math.floor(Math.random() * pool.length)];
+    const steps = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 16;
+    let k = 0;
+    (function step() {
+      if (k < steps) { show(pool[Math.floor(Math.random() * pool.length)]); k++; setTimeout(step, 40 + k * k * 1.1); }
+      else { pick = final; show(final); ov.querySelector(".slot").classList.remove("spinning"); verdict.hidden = false; go.disabled = false; confetti(); }
+    })();
+  };
+  ov.querySelector(".again").onclick = spin;
+  ov.querySelector(".go").onclick = () => { close(); openReserve(pick.id); };
+  spin();
+};
+
+/* ---------- modo after (tocá la bola 27 veces) ---------- */
+let taps = 0, tapTimer;
+const setAfter = (on) => {
+  document.body.classList.toggle("after", on);
+  window.discoBoost = on ? 4 : 1;
+  $("#afterExit").hidden = !on;
+  if (on) { toast(t("afterOn")); confetti(); }
+};
+$(".disco").addEventListener("click", () => {
+  clearTimeout(tapTimer); tapTimer = setTimeout(() => (taps = 0), 4000);
+  taps++;
+  if (taps === 15) toast(t("afterHint"));
+  if (taps >= 27) { taps = 0; setAfter(!document.body.classList.contains("after")); }
+});
+$("#afterExit").onclick = () => setAfter(false);
+
+/* ---------- pedir un tema ---------- */
+$("#temaForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, v = (n) => f.elements[n].value.trim();
+  const body = { action: "song", id: "tema", token, name: v("name"), song: v("song"), artist: v("artist") };
+  const err = $("#tErr");
+  if (!body.song) { err.textContent = t("tErr"); err.hidden = false; return; }
+  err.hidden = true;
+  const btn = f.querySelector("button[type=submit]"); btn.disabled = true;
+  try {
+    const d = await api(body);
+    if (!d.ok) throw new Error(d.error);
+    if (body.name) localStorage.setItem("wl_name", body.name);
+    f.elements.song.value = ""; f.elements.artist.value = "";
+    toast(t("tOk")); confetti();
+  } catch { err.textContent = t("errNet"); err.hidden = false; }
+  finally { btn.disabled = false; }
+});
+$("#temaForm").elements.name.value = localStorage.getItem("wl_name") || "";
 
 /* ---------- boot ---------- */
 sparkles();
