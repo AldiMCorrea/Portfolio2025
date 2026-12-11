@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Aldi 27 · Wishlist ✨</title>
+  <meta name="description" content="La wishlist de cumple de Aldi 🎀 / Aldi's birthday wishlist" />
+  <meta name="theme-color" content="#f8f1e7" />
+  <meta property="og:title" content="Aldi 27 · Wishlist ✨" />
+  <meta property="og:description" content="Elegí un regalo y reservalo para que nadie lo repita 🎀" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪩</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,900;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <span class="brand">🪩 Aldi · 27</span>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="disco" aria-hidden="true"><div class="disco-fallback">🪩</div></div>
+
+    <div class="hero-text">
+      <p class="kicker" data-i18n="kicker">Wishlist de cumple</p>
+      <h1 class="party">Let's party!</h1>
+      <div class="name-row">
+        <span class="name">ALDI</span>
+        <span class="chrome27" aria-label="27">27</span>
+      </div>
+      <div class="date">
+        <span data-i18n="dow">LUN</span><i></i><b>14</b><small data-i18n="month">DIC</small>
+      </div>
+      <p class="intro" data-i18n="intro">Me pidieron una lista, así que acá va 🎀 Elegí lo que quieras, tocá <b>«¡Yo te lo regalo!»</b> y queda reservado para que nadie lo repita.</p>
+      <p class="secret" data-i18n="secret">🤫 Tu nombre no aparece en la web: la sorpresa queda a salvo.</p>
+      <a class="btn btn-pink" href="#lista" data-i18n="cta">Ver la lista ✨</a>
+    </div>
+
+    <svg class="bow" viewBox="0 0 300 220" aria-hidden="true">
+      <defs>
+        <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+          <rect width="7" height="7" fill="#f04a86" />
+          <circle cx="3.5" cy="3.5" r="2" fill="#c2185b" />
+        </pattern>
+      </defs>
+      <g stroke="#f8e9dc" stroke-width="8" stroke-linejoin="round">
+        <path d="M150 95 C110 40 40 10 22 45 C5 80 60 120 150 110Z" fill="url(#dots)" />
+        <path d="M150 95 C190 40 260 10 278 45 C295 80 240 120 150 110Z" fill="url(#dots)" />
+        <path d="M140 105 L95 205 L120 190 L135 212 L150 112Z" fill="url(#dots)" />
+        <path d="M160 105 L205 205 L180 190 L165 212 L150 112Z" fill="url(#dots)" />
+        <ellipse cx="150" cy="102" rx="20" ry="18" fill="url(#dots)" />
+      </g>
+    </svg>
+  </section>
+
+  <main id="lista">
+    <div class="list-head">
+      <h2 data-i18n="listTitle">Mi lista ✨</h2>
+      <p class="hint" data-i18n="listHint">Hay de todo, desde una cartita. Lo que más me importa es que vengas 💖</p>
+      <div class="chips" role="tablist">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="fAll">Todo</button>
+        <button type="button" class="chip" data-filter="mini" aria-pressed="false" data-i18n="fMini">Mimitos 💌</button>
+        <button type="button" class="chip" data-filter="mid" aria-pressed="false" data-i18n="fMid">Intermedios 🎁</button>
+        <button type="button" class="chip" data-filter="dream" aria-pressed="false" data-i18n="fDream">Sueños ✨</button>
+        <button type="button" class="chip" data-filter="ny" aria-pressed="false" data-i18n="fNy">Vaquita NY 🗽</button>
+      </div>
+      <p class="prices-note" data-i18n="pricesNote">Precios aproximados de Mercado Libre (diciembre 2026). Podés comprarlo donde quieras 😉</p>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite"></div>
+
+    <section class="vaquita" id="vaquita" data-tier="ny">
+      <div class="ny-art" aria-hidden="true">
+        <span class="statue">🗽</span>
+        <div class="skyline"></div>
+      </div>
+      <div class="ny-body">
+        <p class="kicker" data-i18n="nyKicker">El sueño grande</p>
+        <h2 data-i18n="nyTitle">Vaquita para mi pasaje a Nueva York</h2>
+        <p data-i18n="nyText">Si preferís sumar plata en vez de un regalo, ¡cualquier monto ayuda a que Aldi conozca Nueva York! 🍎✈️</p>
+        <div class="pay">
+          <div class="pay-row">
+            <div>
+              <small>Mercado Pago · ARS</small>
+              <code id="alias">rito.suyo.pero.mp</code>
+            </div>
+            <button type="button" class="btn btn-ghost" data-copy="rito.suyo.pero.mp" data-i18n="copy">Copiar alias</button>
+          </div>
+          <div class="pay-row">
+            <div>
+              <small>Wise · <span data-i18n="intl">desde el exterior</span></small>
+              <code>@aldanamelanic</code>
+            </div>
+            <a class="btn btn-ghost" href="https://wise.com/pay/me/aldanamelanic" target="_blank" rel="noopener" data-i18n="payWise">Pagar con Wise</a>
+          </div>
+          <div class="pay-row">
+            <div>
+              <small>Payoneer · USD</small>
+              <code data-i18n="payoneerLabel">Link de pago</code>
+            </div>
+            <a class="btn btn-ghost" href="https://link.payoneer.com/Token?t=3A710D260F514969BE93DB7A64294463&amp;src=mobile" target="_blank" rel="noopener" data-i18n="payPayoneer">Pagar en USD</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer">Hecho con 💖 por Aldi · ¡Gracias por estar!</p>
+  </footer>
+
+  <dialog id="reserve">
+    <form method="dialog" id="reserveForm">
+      <img id="rImg" alt="" />
+      <h3 id="rTitle"></h3>
+      <p data-i18n="rText">¡Qué lindo! Dejá tu nombre así Aldi sabe a quién agradecerle (solo lo ve ella, no aparece en la web).</p>
+      <label>
+        <span data-i18n="rName">Tu nombre</span>
+        <input id="rName" name="name" maxlength="60" autocomplete="name" required />
+      </label>
+      <p class="r-err" id="rErr" hidden></p>
+      <div class="r-actions">
+        <button type="button" class="btn btn-ghost" id="rCancel" data-i18n="cancel">Cancelar</button>
+        <button type="submit" class="btn btn-pink" id="rOk" data-i18n="confirm">¡Lo reservo! 🎁</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script src="disco.js"></script>
+</body>
+</html>
