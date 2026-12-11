@@ -274,3 +274,14 @@ dialog input:focus { outline: none; border-color: var(--pink); }
 .thx .letter .sign { margin: 10px 0 0; text-align: right; font: 700 1.35rem "Amatic SC", cursive; color: var(--pink-deep); }
 .thx .horo { display: grid; gap: 4px; margin: 14px 0 16px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(90deg, #ffe3ef, #ece2ff); font-size: .9rem; }
 .thx .horo b { color: var(--pink-deep); font-size: .8rem; letter-spacing: .02em; }
+
+/* cartita */
+.cartita { max-width: 720px; margin: 56px auto 0; padding: 32px 26px; background: #fffaf4; border-radius: 28px; box-shadow: 0 18px 50px rgba(194, 24, 91, .12); border: 2px dashed #f3b7cf; text-align: center; scroll-margin-top: 80px; }
+.cartita h2 { font: 700 clamp(2rem, 6vw, 2.8rem) "Amatic SC", cursive; margin: 4px 0 6px; }
+.cartita .muted { opacity: .7; margin: 0 0 18px; }
+.carta-form { display: grid; gap: 14px; text-align: left; }
+.carta-form label { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; }
+.carta-form input, .carta-form textarea { font: inherit; font-weight: 400; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #ecd6df; background: #fff; resize: vertical; }
+.carta-form input:focus, .carta-form textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px #ffd1e3; }
+.carta-form .btn { justify-self: center; margin-top: 4px; }
+.carta-form .err { color: var(--pink-deep); margin: 0; font-size: .9rem; }
