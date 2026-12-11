@@ -370,3 +370,9 @@ body.after .card, body.after .cartita, body.after .vaquita { position: relative;
 body.after .countdown b, body.after .gcal { color: #ffb3d1; }
 body.after .secret, body.after .hint, body.after .prices-note, body.after .progress p, body.after .intro { color: #eadde6; }
 .after-exit { left: auto; right: 18px; transform: none; }
+
+.hero { position: relative; }
+.ball-hint { position: absolute; right: 22%; bottom: 9%; z-index: 4; margin: 0; padding: 7px 14px; border-radius: 999px; background: #fff; color: var(--pink-deep); font-size: .8rem; font-weight: 600; box-shadow: 0 6px 18px rgba(194,24,91,.18); transform: rotate(3deg); animation: wiggle 2.4s ease-in-out infinite; pointer-events: none; }
+@keyframes wiggle { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-2deg) translateY(-3px); } }
+@media (max-width: 820px) { .ball-hint { position: static; display: inline-block; margin: 0 auto 10px; transform: none; animation: none; } }
+body.after .ball-hint { background: #2a1830; color: #ffb3d1; }
