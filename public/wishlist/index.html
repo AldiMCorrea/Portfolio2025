@@ -8,7 +8,14 @@
   <meta name="description" content="La wishlist de cumple de Aldi 🎀 / Aldi's birthday wishlist" />
   <meta name="theme-color" content="#f8f1e7" />
   <meta property="og:title" content="Aldi 27 · Wishlist ✨" />
-  <meta property="og:description" content="Elegí un regalo y reservalo para que nadie lo repita 🎀" />
+  <meta property="og:description" content="Elegí un regalo y reservalo para que nadie lo repita 🎀 · Pick a gift and reserve it 🎀" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.aldicorrea.com/wishlist/" />
+  <meta property="og:image" content="https://www.aldicorrea.com/wishlist/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Let's party! Aldi 27 · Wishlist de cumple" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪩</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,10 +51,15 @@
       <div class="date">
         <span data-i18n="dow">LUN</span><i></i><b>14</b><small data-i18n="month">DIC</small>
       </div>
+      <p class="countdown" id="countdown" aria-live="polite"></p>
       <p class="sagi" data-i18n="sagi">♐ Sagitario de pura cepa: viajera, sincericida y con la valija siempre a medio hacer 🏹</p>
       <p class="intro" data-i18n="intro">Me pidieron una lista, así que acá va 🎀 Elegí lo que quieras, tocá <b>«¡Yo te lo regalo!»</b> y queda reservado para que nadie lo repita.</p>
       <p class="secret" data-i18n="secret">🤫 Tu nombre no aparece en la web: la sorpresa queda a salvo.</p>
-      <a class="btn btn-pink" href="#lista" data-i18n="cta">Ver la lista ✨</a>
+      <div class="hero-actions">
+        <a class="btn btn-pink" href="#lista" data-i18n="cta">Ver la lista ✨</a>
+        <button type="button" class="btn btn-ghost" id="agendar" data-i18n="agendar">Agendar la fiesta 📅</button>
+      </div>
+      <a class="gcal" id="gcal" target="_blank" rel="noopener" data-i18n="gcal">o agendala en Google Calendar</a>
     </div>
 
     <svg class="bow" viewBox="0 0 300 220" aria-hidden="true">
@@ -78,6 +90,11 @@
         <button type="button" class="chip" data-filter="dream" aria-pressed="false" data-i18n="fDream">Sueños ✨</button>
         <button type="button" class="chip" data-filter="ny" aria-pressed="false" data-i18n="fNy">Vaquita viajera ✈️</button>
       </div>
+      <div class="tools">
+        <label class="budget"><span data-i18n="budget">Tengo $</span><input id="budget" type="number" inputmode="numeric" min="0" step="1000" data-i18n-ph="budgetPh" /></label>
+        <button type="button" class="btn btn-ghost" id="roulette" data-i18n="roulette">No sé qué regalarle 😩</button>
+      </div>
+      <div class="progress"><div class="bar"><i id="progBar"></i></div><p id="progTxt"></p></div>
       <p class="prices-note" data-i18n="pricesNote">Precios aproximados de Mercado Libre (diciembre 2026). Podés comprarlo donde quieras 😉</p>
     </div>
 
@@ -144,12 +161,27 @@
         <button type="submit" class="btn btn-pink" data-i18n="cSend">Enviar cartita 💌</button>
       </form>
     </section>
+    <section class="cartita temas" id="temas">
+      <p class="kicker" data-i18n="tKicker">Para la fiesta</p>
+      <h2 data-i18n="tTitle">Pedí un tema 🎶</h2>
+      <p class="muted" data-i18n="tText">Aldi arma la playlist con lo que pidan. Prohibido el reggaetón triste (mentira, vale todo).</p>
+      <form id="temaForm" class="carta-form tema-form">
+        <label><span data-i18n="tSong">Tema</span><input name="song" maxlength="200" required /></label>
+        <label><span data-i18n="tArtist">Artista o link</span><input name="artist" maxlength="200" /></label>
+        <label><span data-i18n="tName">Tu nombre (opcional)</span><input name="name" maxlength="60" autocomplete="name" /></label>
+        <p class="err" id="tErr" hidden></p>
+        <button type="submit" class="btn btn-pink" data-i18n="tSend">Mandar tema 🎧</button>
+      </form>
+    </section>
   </main>
 
   <footer>
     <p data-i18n="footer">Hecho con 💖 por Aldi · ¡Gracias por estar!</p>
+    <p class="dev" data-i18n="dev"></p>
     <p class="credit">Foto de rosas: Jebulon, <a href="https://commons.wikimedia.org/wiki/File:Bouquet_de_roses_roses.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>)</p>
   </footer>
+  <div class="after-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <button type="button" class="after-exit" id="afterExit" hidden data-i18n="afterExit">Salir del after 🌙</button>
 
   <dialog id="reserve">
     <form method="dialog" id="reserveForm">
@@ -159,6 +191,10 @@
       <label>
         <span data-i18n="rName">Tu nombre</span>
         <input id="rName" name="name" maxlength="60" autocomplete="name" required />
+      </label>
+      <label>
+        <span data-i18n="rSign">Tu signo (opcional) ✨</span>
+        <select id="rSign"></select>
       </label>
       <p class="r-err" id="rErr" hidden></p>
       <div class="r-actions">

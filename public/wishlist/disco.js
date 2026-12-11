@@ -148,7 +148,7 @@
     intro = Math.min(1, intro + dt * 0.7);
     const e = 1 - Math.pow(1 - intro, 3);
 
-    ball.rotation.y += dt * (reduce ? 0.08 : 0.32);
+    ball.rotation.y += dt * (reduce ? 0.08 : 0.32) * (window.discoBoost || 1);
     ball.position.y = Math.sin(time * 0.8) * 0.06;
     hang.position.y = ball.position.y;
     ball.scale.setScalar(0.6 + 0.4 * e);
