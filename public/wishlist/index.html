@@ -125,6 +125,19 @@
         </div>
       </div>
     </section>
+    <section class="cartita" id="cartita">
+      <p class="kicker" data-i18n="cKicker">Para Aldi, con amor</p>
+      <h2 data-i18n="cTitle">Escribile una cartita 💌</h2>
+      <p class="muted" data-i18n="cText">Solo la lee Aldi (no aparece en la web). Completá lo que quieras:</p>
+      <form id="cartaForm" class="carta-form">
+        <label><span data-i18n="cName">Tu nombre</span><input name="name" maxlength="60" autocomplete="name" /></label>
+        <label><span data-i18n="cHow">¿Cómo nos conocimos?</span><textarea name="how" rows="3" maxlength="1500" data-i18n-ph="cHowPh"></textarea></label>
+        <label><span data-i18n="cLike">¿Qué te gusta de mí?</span><textarea name="like" rows="3" maxlength="1500" data-i18n-ph="cLikePh"></textarea></label>
+        <label><span data-i18n="cWish">Un deseo para mis 27</span><textarea name="wish" rows="3" maxlength="1500" data-i18n-ph="cWishPh"></textarea></label>
+        <p class="err" id="cErr" hidden></p>
+        <button type="submit" class="btn btn-pink" data-i18n="cSend">Enviar cartita 💌</button>
+      </form>
+    </section>
   </main>
 
   <footer>

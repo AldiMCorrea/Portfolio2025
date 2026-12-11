@@ -11,7 +11,8 @@ const PIN = (q) => "https://ar.pinterest.com/search/pins/?q=" + encodeURICompone
 const ITEMS = [
   { id: "carta", tier: "mini", emoji: "💌", priceText: { es: "gratis y vale oro", en: "free & priceless" }, multi: true,
     es: "Una carta escrita a mano", en: "A handwritten letter",
-    noteEs: "Lo más lindo que me podés regalar 🥹 ¡Sin límite, que escriban todos! Aviso: soy sagitario, si es muy linda lloro en público", noteEn: "The sweetest gift ever 🥹 No limit, everyone can write one! Warning: I'm a Sagittarius, if it's too sweet I'll cry in public" },
+    noteEs: "Lo más lindo que me podés regalar 🥹 ¡Sin límite, que escriban todos! Aviso: soy sagitario, si es muy linda lloro en público", noteEn: "The sweetest gift ever 🥹 No limit, everyone can write one! Warning: I'm a Sagittarius, if it's too sweet I'll cry in public",
+    url: "#cartita", linkEs: "Escribila acá ✍️", linkEn: "Write it here ✍️" },
   { id: "salida", tier: "mini", emoji: "🌸", priceText: { es: "a elección", en: "your choice" }, multi: true,
     es: "Una salida a pasear", en: "A day out together",
     noteEs: "Un café, una caminata, un paseo… ¡vos elegís!", noteEn: "Coffee, a walk, a stroll… you pick!" },
@@ -220,6 +221,10 @@ const T = {
   es: {
     kicker: "Wishlist de cumple", dow: "LUN", month: "DIC",
     intro: "Me pidieron una lista, así que acá va 🎀 Elegí lo que quieras, tocá <b>«¡Yo te lo regalo!»</b> y queda reservado para que nadie lo repita.",
+    cKicker: "Para Aldi, con amor", cTitle: "Escribile una cartita 💌", cText: "Solo la lee Aldi (no aparece en la web). Completá lo que quieras:",
+    cName: "Tu nombre", cHow: "¿Cómo nos conocimos?", cLike: "¿Qué te gusta de mí?", cWish: "Un deseo para mis 27",
+    cHowPh: "Contame la historia, con todos los detalles vergonzosos 😂", cLikePh: "Podés exagerar, soy sagitario y me lo creo todo 🏹", cWishPh: "Que se cumpla todo lo que me desees ✨",
+    cSend: "Enviar cartita 💌", cOk: "¡Cartita enviada! Aldi la va a leer con mucho amor 💖", cErr: "Escribí tu nombre y al menos una de las tres cosas 🙏",
     sagi: "♐ Sagitario de pura cepa: viajera, sincericida y con la valija siempre a medio hacer 🏹",
     thxKicker: "Le vas a regalar", thxClose: "¡De nada, Aldi! 💖", horoTitle: "Tu horóscopo por regalarle a una sagitario",
     letter: "<p>¡Graciaaas! 💖</p><p>De verdad, gracias por tomarte el tiempo de elegir algo para mí. Lo que más me importa es que estés festejando mis 27 conmigo; lo demás es la frutilla del postre (bueno, el regalo, bah).</p><p>Como buena sagitario te lo digo sin filtro: sos lo más. Nos vemos para bailar hasta que la bola disco diga basta 🪩</p><p class=\"sign\">Te quiero mucho,<br>Aldi 🏹</p>",
@@ -248,6 +253,10 @@ const T = {
   en: {
     kicker: "Birthday wishlist", dow: "MON", month: "DEC",
     intro: "People asked for a list, so here it is 🎀 Pick anything, tap <b>“I'll gift this!”</b> and it gets reserved so nobody repeats it.",
+    cKicker: "For Aldi, with love", cTitle: "Write her a little letter 💌", cText: "Only Aldi reads it (it never shows on the page). Fill in whatever you like:",
+    cName: "Your name", cHow: "How did we meet?", cLike: "What do you like about me?", cWish: "A wish for my 27th",
+    cHowPh: "Tell me the story, embarrassing details included 😂", cLikePh: "Feel free to exaggerate, I'm a Sagittarius, I'll believe it all 🏹", cWishPh: "May everything you wish me come true ✨",
+    cSend: "Send letter 💌", cOk: "Letter sent! Aldi will read it with lots of love 💖", cErr: "Add your name and at least one of the three 🙏",
     sagi: "♐ Sagittarius through and through: wanderer, brutally honest and always half-packed 🏹",
     thxKicker: "You're gifting", thxClose: "You're welcome, Aldi! 💖", horoTitle: "Your horoscope for gifting a Sagittarius",
     letter: "<p>Thank youuu! 💖</p><p>Really, thanks for taking the time to pick something for me. What matters most is having you there for my 27th; the rest is the cherry on top (well, the gift).</p><p>As a proper Sagittarius I'll say it with no filter: you're the best. See you on the dance floor until the disco ball gives up 🪩</p><p class=\"sign\">Lots of love,<br>Aldi 🏹</p>",
@@ -297,6 +306,7 @@ async function api(payload) {
   return res.json();
 }
 function demoApi(p) {
+  if (p && p.action === "letter") return { ok: true, items: {} };
   const db = JSON.parse(localStorage.getItem("wl_demo") || "[]");
   const list = () => { const items = {}; db.filter((r) => r.on).forEach((r) => (items[r.id] = (items[r.id] || 0) + 1)); return { ok: true, items }; };
   if (!p) return list();
@@ -318,6 +328,7 @@ async function refresh() {
 function applyI18n() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => { const v = T[lang][el.dataset.i18n]; if (typeof v === "string") el.innerHTML = v; });
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => { const v = T[lang][el.dataset.i18nPh]; if (typeof v === "string") el.placeholder = v; });
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
 }
 
@@ -352,7 +363,7 @@ function card(item) {
       ${extra}
       <div class="price">${price}</div>
       <div class="actions">
-        ${item.url ? `<a class="btn btn-ghost" href="${item.url}" target="_blank" rel="noopener">${linkLabel}</a>` : ""}
+        ${item.url ? `<a class="btn btn-ghost" href="${item.url}"${item.url[0] === "#" ? "" : ' target="_blank" rel="noopener"'}>${linkLabel}</a>` : ""}
         ${giveBtn}
       </div>
     </div>
@@ -504,6 +515,25 @@ function sparkles() {
   }
   box.innerHTML = html;
 }
+
+$("#cartaForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, v = (n) => f.elements[n].value.trim();
+  const body = { action: "letter", id: "carta", token, name: v("name"), how: v("how"), like: v("like"), wish: v("wish") };
+  const err = $("#cErr");
+  if (!body.name || !(body.how || body.like || body.wish)) { err.textContent = t("cErr"); err.hidden = false; return; }
+  err.hidden = true;
+  const btn = f.querySelector("button[type=submit]"); btn.disabled = true;
+  try {
+    const d = await api(body);
+    if (!d.ok) throw new Error(d.error);
+    localStorage.setItem("wl_name", body.name);
+    f.reset(); f.elements.name.value = body.name;
+    toast(t("cOk")); confetti();
+  } catch { err.textContent = t("errNet"); err.hidden = false; }
+  finally { btn.disabled = false; }
+});
+if ($("#cartaForm")) $("#cartaForm").elements.name.value = localStorage.getItem("wl_name") || "";
 
 /* ---------- boot ---------- */
 sparkles();
