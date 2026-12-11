@@ -1,3 +1,5 @@
+:root { color-scheme: light only; }
+html, body { background-color: #f8f1e7; }
 :root {
   --cream: #f8f1e7;
   --cream-2: #f3e7d8;
