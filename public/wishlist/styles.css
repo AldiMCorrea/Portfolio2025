@@ -429,3 +429,7 @@ body.after .cartita .muted, body.after .card p { color: inherit; }
 .qz-result h3 { font: 700 2rem "Amatic SC", cursive; margin: 4px 0; }
 .qz-score { margin: 0; font-size: 1rem; }
 .qz-score b { color: var(--pink-deep); font-size: 1.4rem; }
+
+.qz-modes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
+.btn-dark { background: #1b1418; color: #fff; }
+.btn-dark:hover { background: #2e2229; }
