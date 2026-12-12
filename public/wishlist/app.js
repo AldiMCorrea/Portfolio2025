@@ -1009,6 +1009,19 @@ async function certDeliver(how) {
   toast(t("qzCertOk"));
 }
 
+/* ---------- visitas anónimas (ciudad aprox., sin IP ni nombres) ---------- */
+(function visit() {
+  const q = new URLSearchParams(location.search);
+  if (q.has("yo")) localStorage.setItem("wl_owner", "1");            // aldicorrea.com/wishlist?yo → no cuenta las visitas de Aldi
+  if (q.has("noyo")) localStorage.removeItem("wl_owner");
+  if (demo || localStorage.getItem("wl_owner") || sessionStorage.getItem("wl_seen") || /localhost|127\.0\.0\.1/.test(location.hostname)) return;
+  sessionStorage.setItem("wl_seen", "1");
+  const device = /iPad|Tablet/i.test(navigator.userAgent) ? "tablet" : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "celu" : "compu";
+  fetch("https://get.geojs.io/v1/ip/geo.json").then((r) => r.json()).catch(() => ({}))
+    .then((g) => api({ action: "visit", city: g.city || "", region: g.region || "", country: g.country || "", device, lang: (navigator.language || "").slice(0, 5) }))
+    .catch(() => {});
+})();
+
 /* ---------- boot ---------- */
 sparkles();
 applyI18n();
