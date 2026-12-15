@@ -69,7 +69,7 @@ const PREGUNTAS_FRECUENTES = [
   ["¿Cómo recibo mi lectura?", "Por WhatsApp. Cele te manda la foto de tus cartas y te explica la lectura en audios."],
   ["¿También atiende en persona?", ""],
   ["¿Cuánto dura una lectura?", ""],
-  ["¿Cómo se paga?", ""],
+  ["¿Cómo se paga?", "Por transferencia al alias Llamadeluz (Celeste Micaela Lopez Jerez, Brubank). Antes de comenzar, hacés la transferencia y mandás el comprobante por WhatsApp."],
   ["¿Cuánto tarda Cele en responder?", ""],
   ["¿Qué lectura elijo?", "Si querés un panorama completo, la tirada general toca amor, trabajo, dinero y espiritualidad. Si tenés una duda concreta, elegí preguntas puntuales."],
   ["¿Hay temas que Cele no lee?", "Sí. No hace lecturas sobre embarazo ni salud. Para esos temas, consultá a un profesional de la salud."],
@@ -111,3 +111,6 @@ const SIGNOS = [
 const CARTA_ASTRAL = { precio: null };
 
 const LIMPIEZA = { nombre: "Limpieza energética", precio: 10000 };
+
+// Datos para transferir. Se muestran en "Cómo se paga" y al mandar un pedido.
+const PAGO = { alias: "Llamadeluz", titular: "Celeste Micaela Lopez Jerez", banco: "Brubank" };

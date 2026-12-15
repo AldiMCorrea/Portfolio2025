@@ -81,6 +81,22 @@ h1{font-size:clamp(2.6rem,14vw,3.5rem);line-height:1.1;padding:0 .12em;color:var
 section{padding-block:clamp(3.5rem,8vw,6.5rem)}
 .lecturas{padding-top:0}
 
+/* pago */
+.pago .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.pago h2+p{margin:1rem 0 1.6rem;max-width:40ch;font-size:1.25rem}
+.tarjeta-pago{position:relative;width:min(100%,460px);margin:auto;padding:1.8rem;border-radius:18px;background:var(--lamina-oro);color:var(--tinta);box-shadow:0 20px 50px #000a;overflow:hidden;animation:flotar 5s ease-in-out infinite alternate}
+.tarjeta-pago::before{content:"";position:absolute;inset:9px;border:1.5px solid var(--tinta);border-radius:11px;pointer-events:none}
+.tarjeta-pago::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 42%,#fffbe8 50%,transparent 58%) 115% 0/320% 100%;mix-blend-mode:soft-light;animation:destello 7s ease-in-out infinite}
+.tarjeta-pago dl{display:grid;gap:.8rem}
+.tarjeta-pago dt{font-size:1rem;font-weight:500}
+.tarjeta-pago dd{margin:0;font-weight:700;font-size:1.2rem;line-height:1.25}
+.tarjeta-pago .alias dd{font:400 clamp(2rem,6vw,2.7rem)/1.1 var(--display);user-select:all}
+.copiar{min-height:46px;padding:.5rem 1.2rem;border:0;border-radius:8px;background:var(--tinta);color:var(--claro);font-weight:700}
+.tarjeta-pago .copiar{position:relative;z-index:1;margin-top:1.2rem}
+.envio-pago{display:grid;gap:.7rem;justify-items:start;margin-bottom:1.1rem;padding:1rem 1.1rem;border:1.5px solid var(--oro);border-radius:10px}
+.envio-pago b{color:var(--claro);user-select:all}
+.envio-pago .copiar{background:none;border:1.5px solid var(--oro);color:var(--claro)}
+
 /* qué es el tarot */
 .que .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,6vw,5rem);align-items:center}
 .que p{margin-top:1rem;max-width:52ch}
@@ -461,7 +477,7 @@ dialog::backdrop{background:rgb(5 3 9/.82)}
 @media(max-width:700px){
   .estrella:nth-of-type(n+4):nth-of-type(-n+7){display:none}
   .mazo{grid-template-columns:1fr 1fr}
-  .anio .wrap,.puntual .wrap,.como .wrap,.eventos .wrap,.vivos .wrap,.limpieza .wrap,.regalo .wrap,.que .wrap,.signos .wrap,.astral .wrap,.cele .wrap{grid-template-columns:minmax(0,1fr)}
+  .anio .wrap,.puntual .wrap,.como .wrap,.eventos .wrap,.pago .wrap,.vivos .wrap,.limpieza .wrap,.regalo .wrap,.que .wrap,.signos .wrap,.astral .wrap,.cele .wrap{grid-template-columns:minmax(0,1fr)}
   .zodiaco-marco{--m:radial-gradient(ellipse 36% 9% at 50% 13%,transparent 78%,#000)}
   .vela.izq{left:calc(50% - 39vw)}
   .vela.der{left:calc(50% + 39vw)}

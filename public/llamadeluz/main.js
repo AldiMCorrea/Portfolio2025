@@ -344,6 +344,18 @@ $("#form-astral").onsubmit = (e) => {
   ] });
 };
 
+// Pago por transferencia
+$("#pago-alias").textContent = $("#envio-alias").textContent = PAGO.alias;
+$("#pago-titular").textContent = PAGO.titular;
+$("#pago-banco").textContent = PAGO.banco;
+if (CONTACTO.whatsapp) $("#pago-comprobante").href = `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent("¡Hola Cele! Te mando el comprobante de mi transferencia.")}`;
+else $("#pago-comprobante").remove();
+document.querySelectorAll(".copiar").forEach((b) => (b.onclick = async () => {
+  try { await navigator.clipboard.writeText(PAGO.alias); b.textContent = "Alias copiado"; }
+  catch { b.textContent = `Alias: ${PAGO.alias}`; }
+  setTimeout(() => (b.textContent = "Copiar alias"), 2500);
+}));
+
 // Envío del pedido
 const envio = $("#envio");
 let pedido = null;
@@ -361,6 +373,7 @@ function pedir(que, precio, lista = []) {
 function abrirEnvio(nuevo) {
   pedido = nuevo;
   $("#aviso").textContent = "";
+  $("#envio-pago").hidden = !nuevo.precio; // sin precio todavía no hay nada que transferir
   $("#mensaje").textContent = texto();
   $("#enviar").innerHTML = CONTACTO.whatsapp ? logo("whatsapp") + "Enviar por WhatsApp" : logo("instagram") + "Copiar mensaje y abrir Instagram";
   envio.showModal();

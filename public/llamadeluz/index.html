@@ -69,7 +69,7 @@
       <ul class="mazo" id="mazo"></ul>
       <p class="pista">Tocá una carta para ver qué preguntas responde.</p>
       <p class="limite">Cele no hace lecturas sobre embarazo ni salud.</p>
-      <nav class="atajos" aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#limpieza">Limpieza energética</a><a href="#dia">Carta del día</a><a href="#signos">Tu signo</a><a href="#astral">Carta astral</a><a href="#regalo">Regalar una lectura</a><a href="#eventos">Tarot para eventos</a><a href="#vivos">Vivos en TikTok</a><a href="#preguntas">Preguntas frecuentes</a></nav>
+      <nav class="atajos" aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#pago">Cómo se paga</a><a href="#limpieza">Limpieza energética</a><a href="#dia">Carta del día</a><a href="#signos">Tu signo</a><a href="#astral">Carta astral</a><a href="#regalo">Regalar una lectura</a><a href="#eventos">Tarot para eventos</a><a href="#vivos">Vivos en TikTok</a><a href="#preguntas">Preguntas frecuentes</a></nav>
     </section>
   </div>
 </div>
@@ -86,9 +86,23 @@
       <ol class="pasos" id="pasos">
         <li><button type="button"><b>Elegís tu lectura</b><span>Cada carta responde distintas preguntas. También podés hacer las tuyas.</span></button></li>
         <li><button type="button"><b>Mandás el mensaje</b><span id="paso-canal"></span></button></li>
-        <li><button type="button"><b>Cele te responde</b><span>Coordinan por chat y te manda la foto de tus cartas con su lectura en audios.</span></button></li>
+        <li><button type="button"><b>Cele te responde</b><span>Coordinan por chat, transferís y mandás el comprobante. Después te llega la foto de tus cartas con su lectura en audios.</span></button></li>
       </ol>
       <button type="button" class="pausa" id="pausa">Pausar animación</button>
+    </div>
+  </div>
+</section>
+
+<section class="pago" id="pago">
+  <div class="wrap">
+    <div>
+      <h2>Cómo se paga</h2>
+      <p>Antes de comenzar, transferí el valor de tu lectura o servicio y mandale el comprobante a Cele por WhatsApp.</p>
+      <a class="btn linea" id="pago-comprobante" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Mandar comprobante</a>
+    </div>
+    <div class="tarjeta-pago">
+      <dl><div class="alias"><dt>Alias</dt><dd id="pago-alias"></dd></div><div><dt>Titular</dt><dd id="pago-titular"></dd></div><div><dt>Banco</dt><dd id="pago-banco"></dd></div></dl>
+      <button type="button" class="copiar">Copiar alias</button>
     </div>
   </div>
 </section>
@@ -316,6 +330,7 @@
   <h2 id="envio-titulo">Tu mensaje para Cele</h2>
   <label for="nombre">Tu nombre (opcional)</label><input type="text" id="nombre" autocomplete="given-name" maxlength="60">
   <p id="mensaje"></p>
+  <div class="envio-pago" id="envio-pago"><p>Antes de comenzar, transferí al alias <b id="envio-alias"></b> y mandá el comprobante por WhatsApp.</p><button type="button" class="copiar">Copiar alias</button></div>
   <button class="btn" id="enviar"></button>
   <p id="aviso" role="status"></p>
 </dialog>
