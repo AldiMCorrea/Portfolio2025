@@ -60,6 +60,7 @@ $("#mazo").addEventListener("click", (e) => {
       <h2 id="detalle-titulo">${l.nombre}</h2>
       ${l.bajada ? `<p class="baj">${l.bajada}</p>` : ""}
       <ol>${l.preguntas.map((p, i) => `<li style="--i:${i}">${p}</li>`).join("")}</ol>
+      <p class="duracion">${DURACION_LECTURA}</p>
       ${l.precioExtra ? `<label class="extra"><input type="checkbox" id="extra"> Sumar 1 pregunta puntual (${pesos(l.precioExtra)} en total)</label>` : ""}
       <div class="pie-precio"><span class="precio" id="detalle-precio" aria-live="polite">${pesos(l.precio)}</span>
       <button class="btn" id="elegir">Quiero esta lectura</button></div>
