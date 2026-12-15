@@ -68,7 +68,7 @@ const OPINIONES = [
 const PREGUNTAS_FRECUENTES = [
   ["¿Cómo recibo mi lectura?", "Por WhatsApp. Cele te manda la foto de tus cartas y te explica la lectura en audios."],
   ["¿También atiende en persona?", ""],
-  ["¿Cuánto dura una lectura?", ""],
+  ["¿Cuánto dura una lectura?", "Depende de vos. Hay quienes reciben su lectura y listo, y quienes se quedan charlando con Cele sobre lo que les resonó y lo que no."],
   ["¿Cómo se paga?", "Por transferencia al alias Llamadeluz (Celeste Micaela Lopez Jerez, Brubank). Antes de comenzar, hacés la transferencia y mandás el comprobante por WhatsApp."],
   ["¿Cuánto tarda Cele en responder?", ""],
   ["¿Qué lectura elijo?", "Si querés un panorama completo, la tirada general toca amor, trabajo, dinero y espiritualidad. Si tenés una duda concreta, elegí preguntas puntuales."],

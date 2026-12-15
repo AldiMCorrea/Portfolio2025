@@ -370,6 +370,12 @@ details p{padding-bottom:1.3rem;max-width:62ch}
 .rg-ver{margin-top:1rem}
 .rg-ver a,.rg-sitio{color:var(--claro);font-weight:700;text-underline-offset:4px}
 
+/* acompañamiento */
+.acompana{text-align:center}
+.acompana .wrap{max-width:760px}
+.vela-sola{width:74px;margin:0 auto 1.6rem;overflow:visible;stroke-linecap:round}
+.acompana p{margin:1.3rem auto 0;max-width:46ch;font-size:1.3rem;line-height:1.5;text-wrap:pretty}
+
 /* vivos */
 .vivos .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:center;max-width:900px}
 .vivos h2+p{margin:1rem 0 1.6rem;max-width:36ch;font-size:1.25rem}
