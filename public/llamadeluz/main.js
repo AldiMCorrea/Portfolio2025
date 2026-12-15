@@ -347,8 +347,8 @@ $("#form-astral").onsubmit = (e) => {
 
 // Pago por transferencia
 $("#pago-alias").textContent = $("#envio-alias").textContent = PAGO.alias;
-$("#pago-titular").textContent = PAGO.titular;
-$("#pago-banco").textContent = PAGO.banco;
+$("#pago-titular").textContent = $("#envio-titular").textContent = PAGO.titular;
+$("#pago-banco").textContent = $("#envio-banco").textContent = PAGO.banco;
 if (CONTACTO.whatsapp) $("#pago-comprobante").href = `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent("¡Hola Cele! Te mando el comprobante de mi transferencia.")}`;
 else $("#pago-comprobante").remove();
 document.querySelectorAll(".copiar").forEach((b) => (b.onclick = async () => {
@@ -360,7 +360,8 @@ document.querySelectorAll(".copiar").forEach((b) => (b.onclick = async () => {
 // Envío del pedido
 const envio = $("#envio");
 let pedido = null;
-const texto = () => {
+const texto = () => pedidoEnTexto() + (pedido.precio ? `\n\nTransfiero al alias ${PAGO.alias} y te mando el comprobante por acá.` : "");
+const pedidoEnTexto = () => {
   const nombre = $("#nombre").value.trim();
   if (pedido.evento) return `¡Hola Cele!${nombre ? ` Soy ${nombre}.` : ""} Quiero consultarte por tarot para un evento.\n\n${pedido.evento.join("\n")}`;
   if (pedido.astral) return `¡Hola Cele!${nombre ? ` Soy ${nombre}.` : ""} Quiero pedir mi carta astral${pedido.precio ? ` (${pesos(pedido.precio)})` : ""}.\n\n${pedido.astral.join("\n")}`;
