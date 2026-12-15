@@ -97,6 +97,27 @@ section{padding-block:clamp(3.5rem,8vw,6.5rem)}
 .envio-pago b{color:var(--claro);user-select:all}
 .envio-pago .copiar{background:none;border:1.5px solid var(--oro);color:var(--claro)}
 
+/* forma de trabajo */
+.pago .limite{margin:0 0 1.6rem;text-align:left}
+.trabajo{--t:9s;grid-column:1/-1;position:relative;list-style:none;padding:0;margin-top:1rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;text-align:center}
+.trabajo li:not(.riel){position:relative;z-index:1}
+.sello-paso{width:132px;aspect-ratio:1;margin:0 auto 1rem;border-radius:50%;background:#000;border:2px solid var(--oro)}
+.sello-paso svg{width:100%;height:100%;overflow:visible}
+.sello-paso text{font-family:var(--body)}
+.trabajo b{display:block;font:italic 400 1.55rem/1.15 var(--display);color:var(--claro)}
+.trabajo span{display:block;margin-top:.3rem}
+.riel{position:absolute;left:16.6%;right:16.6%;top:66px;height:2px;background:repeating-linear-gradient(90deg,var(--oro) 0 8px,transparent 8px 16px)}
+.riel i{position:absolute;left:0;top:-13px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--lamina-oro);box-shadow:0 0 22px #e2b04fcc;opacity:0;animation:viaje var(--t) ease-in-out infinite}
+.t1 .sello-paso{animation:aviva1 var(--t) infinite}
+.t2 .sello-paso{animation:aviva2 var(--t) infinite}
+.t3 .sello-paso{animation:aviva3 var(--t) infinite}
+.t-moneda{transform-origin:60px 57px;animation:moneda var(--t) ease-in-out infinite}
+.t-papel{animation:imprimir var(--t) steps(9) infinite}
+.t-check{transform-origin:84px 84px;animation:tilde var(--t) cubic-bezier(.3,1.6,.5,1) infinite}
+.t-fuego{transform-origin:60px 60px;animation:encendido var(--t) infinite}
+.t-baila{transform-origin:60px 60px;animation:arder 2.3s ease-in-out infinite}
+.t-brillo{filter:blur(11px);opacity:.4;animation:brillovela var(--t) infinite}
+
 /* qué es el tarot */
 .que .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,6vw,5rem);align-items:center}
 .que p{margin-top:1rem;max-width:52ch}
@@ -239,6 +260,16 @@ section{padding-block:clamp(3.5rem,8vw,6.5rem)}
 @keyframes mecercelu{from{transform:rotate(-4deg) translateY(-5px)}to{transform:rotate(-1deg) translateY(7px)}}
 @keyframes subircorazon{0%{opacity:0;transform:scale(.3)}12%{opacity:1}50%{transform:translate(-22cqw,-62cqw) scale(1.1) rotate(-14deg)}75%{opacity:.8}100%{opacity:0;transform:translate(-6cqw,-118cqw) scale(.8) rotate(12deg)}}
 @keyframes onda{to{transform:scaleY(1)}}
+@keyframes viajeabajo{0%,13%{top:-14px;opacity:0}14%{opacity:1}27%{top:calc(50% - 14px);opacity:1}28%,45%{top:calc(50% - 14px);opacity:0}46%{top:calc(50% - 14px);opacity:1}59%{top:calc(100% - 14px);opacity:1}60%,100%{top:calc(100% - 14px);opacity:0}}
+@keyframes viaje{0%,13%{left:0;opacity:0}14%{opacity:1}27%{left:50%;opacity:1}28%,45%{left:50%;opacity:0}46%{left:50%;opacity:1}59%{left:100%;opacity:1}60%,100%{left:100%;opacity:0}}
+@keyframes aviva1{0%,18%{box-shadow:0 0 44px #e2b04f99}26%,100%{box-shadow:0 0 0 #e2b04f00}}
+@keyframes aviva2{0%,25%,52%,100%{box-shadow:0 0 0 #e2b04f00}30%,46%{box-shadow:0 0 44px #e2b04f99}}
+@keyframes aviva3{0%,58%,100%{box-shadow:0 0 0 #e2b04f00}64%,94%{box-shadow:0 0 60px #e2b04fbb}}
+@keyframes moneda{0%{transform:translateY(14px) scale(.4);opacity:0}5%{transform:none;opacity:1}10%{transform:scale(1.12)}15%,94%{transform:translateX(26px) scale(.5);opacity:0}100%{transform:translateY(14px) scale(.4);opacity:0}}
+@keyframes imprimir{0%,28%{clip-path:inset(0 0 100% 0)}39%,97%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
+@keyframes tilde{0%,39%{transform:scale(0)}43%,97%{transform:none}100%{transform:scale(0)}}
+@keyframes encendido{0%,59%{transform:scale(0);opacity:0}64%,95%{transform:none;opacity:1}100%{transform:scale(0);opacity:0}}
+@keyframes brillovela{0%,59%{opacity:0}66%,95%{opacity:.45}100%{opacity:0}}
 @keyframes flotar{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
 @keyframes nebulosa{to{transform:translate(4%,-5%) scale(1.15)}}
 @keyframes encender{from{opacity:0;transform:scale(0)}}
@@ -497,6 +528,11 @@ dialog::backdrop{background:rgb(5 3 9/.82)}
   .musica:not(.suena)::before{content:"♪";font-size:1.6rem;line-height:1}
   .musica-texto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   footer{padding-bottom:6rem}
+  .trabajo{grid-template-columns:1fr;grid-auto-rows:1fr;gap:1.6rem;text-align:left}
+  .trabajo li:not(.riel){display:grid;grid-template-columns:104px 1fr;gap:1.2rem;align-items:center}
+  .sello-paso{width:104px;margin:0}
+  .riel{left:51px;right:auto;top:16.6%;bottom:16.6%;width:2px;height:auto;background:repeating-linear-gradient(var(--oro) 0 8px,transparent 8px 16px)}
+  .riel i{left:1px;animation-name:viajeabajo}
   .ritual{width:min(100%,320px)}
   .bruja{width:270px}
   .palos{grid-template-columns:1fr 1fr;gap:1.6rem 1rem}

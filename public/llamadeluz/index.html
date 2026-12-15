@@ -69,7 +69,7 @@
       <ul class="mazo" id="mazo"></ul>
       <p class="pista">Tocá una carta para ver qué preguntas responde.</p>
       <p class="limite">Cele no hace lecturas sobre embarazo ni salud.</p>
-      <nav class="atajos" aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#pago">Cómo se paga</a><a href="#limpieza">Limpieza energética</a><a href="#dia">Carta del día</a><a href="#signos">Tu signo</a><a href="#astral">Carta astral</a><a href="#regalo">Regalar una lectura</a><a href="#eventos">Tarot para eventos</a><a href="#vivos">Vivos en TikTok</a><a href="#preguntas">Preguntas frecuentes</a></nav>
+      <nav class="atajos" aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#pago">Forma de trabajo</a><a href="#limpieza">Limpieza energética</a><a href="#dia">Carta del día</a><a href="#signos">Tu signo</a><a href="#astral">Carta astral</a><a href="#regalo">Regalar una lectura</a><a href="#eventos">Tarot para eventos</a><a href="#vivos">Vivos en TikTok</a><a href="#preguntas">Preguntas frecuentes</a></nav>
     </section>
   </div>
 </div>
@@ -96,14 +96,32 @@
 <section class="pago" id="pago">
   <div class="wrap">
     <div>
-      <h2>Cómo se paga</h2>
-      <p>Antes de comenzar, transferí el valor de tu lectura o servicio y mandale el comprobante a Cele por WhatsApp.</p>
+      <h2>Forma de trabajo</h2>
+      <p>Primero transferís el valor de tu lectura o servicio y le mandás el comprobante a Cele por WhatsApp.</p>
+      <p class="limite">Cele comienza a trabajar solo cuando la transferencia está hecha.</p>
       <a class="btn linea" id="pago-comprobante" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Mandar comprobante</a>
     </div>
     <div class="tarjeta-pago">
       <dl><div class="alias"><dt>Alias</dt><dd id="pago-alias"></dd></div><div><dt>Titular</dt><dd id="pago-titular"></dd></div><div><dt>Banco</dt><dd id="pago-banco"></dd></div></dl>
       <button type="button" class="copiar">Copiar alias</button>
     </div>
+    <ol class="trabajo">
+      <li class="t1"><div class="sello-paso"><svg viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="38" y="20" width="44" height="80" rx="9" fill="#15111d" stroke="url(#oro)" stroke-width="3"/><path d="M54 28H66" stroke="#e2b04f" stroke-width="3" stroke-linecap="round"/><path d="M47 86H73" stroke="#e2b04f" stroke-width="7" stroke-linecap="round"/>
+        <g class="t-moneda"><circle cx="60" cy="57" r="15" fill="#e2b04f"/><circle cx="60" cy="57" r="11.500" fill="none" stroke="#1d1304" stroke-width="1.300"/><text x="60" y="63" text-anchor="middle" font-size="17" font-weight="700" fill="#1d1304">$</text></g></svg></div>
+        <div><b>Transferís</b><span>Al alias Llamadeluz.</span></div></li>
+      <li class="t2"><div class="sello-paso"><svg viewBox="0 0 120 120" aria-hidden="true">
+        <g class="t-papel"><path fill="#f9e3a4" d="M36 20H84V94L76 88 68 94 60 88 52 94 44 88 36 94Z"/><path d="M45 34H75M45 45H66M45 56H71" stroke="#1d1304" stroke-width="3" stroke-linecap="round"/><text x="45" y="78" font-size="15" font-weight="700" fill="#1d1304">$</text></g>
+        <path d="M28 20H92" stroke="#e2b04f" stroke-width="5" stroke-linecap="round"/>
+        <g class="t-check"><circle cx="84" cy="84" r="17" fill="#1d1304" stroke="#f7dc94" stroke-width="2.500"/><path d="M76 85L82 91 93 78" fill="none" stroke="#f7dc94" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+        <div><b>Mandás el comprobante</b><span>Por WhatsApp, en el mismo chat.</span></div></li>
+      <li class="t3"><div class="sello-paso"><svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="t-brillo" cx="60" cy="44" r="34" fill="#e2a13c"/>
+        <g class="t-fuego"><g class="t-baila"><path fill="#f2b84b" d="M60 16C64 32 76 39 72 53C70 62 50 62 48 53C45 41 57 34 60 16Z"/><path fill="#fff6d8" d="M60 35C62 43 67 46 65 53C63 58 57 58 55 53C54 47 59 44 60 35Z"/></g></g>
+        <path d="M60 57V68" stroke="#f7dc94" stroke-width="2"/><path fill="url(#oro)" d="M47 70Q60 65 73 70V102H47Z"/></svg></div>
+        <div><b>Cele comienza</b><span>Con la transferencia hecha, arranca tu lectura.</span></div></li>
+      <li class="riel" aria-hidden="true"><i></i></li>
+    </ol>
   </div>
 </section>
 
@@ -338,7 +356,7 @@
   <h2 id="envio-titulo">Tu mensaje para Cele</h2>
   <label for="nombre">Tu nombre (opcional)</label><input type="text" id="nombre" autocomplete="given-name" maxlength="60">
   <p id="mensaje"></p>
-  <div class="envio-pago" id="envio-pago"><p><b>Antes de comenzar, transferí y mandá el comprobante por WhatsApp.</b></p><p>Alias: <b id="envio-alias"></b><br>Titular: <span id="envio-titular"></span><br>Banco: <span id="envio-banco"></span></p><button type="button" class="copiar">Copiar alias</button></div>
+  <div class="envio-pago" id="envio-pago"><p><b>Cele comienza solo cuando la transferencia está hecha. Transferí y mandá el comprobante por WhatsApp.</b></p><p>Alias: <b id="envio-alias"></b><br>Titular: <span id="envio-titular"></span><br>Banco: <span id="envio-banco"></span></p><button type="button" class="copiar">Copiar alias</button></div>
   <button class="btn" id="enviar"></button>
   <p id="aviso" role="status"></p>
 </dialog>
