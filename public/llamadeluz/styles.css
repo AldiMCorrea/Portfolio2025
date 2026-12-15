@@ -305,6 +305,15 @@ input::placeholder{color:#b5a582;opacity:1}
 /* limpieza energética */
 .limpieza .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,6vw,5rem);align-items:center}
 .limpieza h2+p{margin:1rem 0 1.6rem;max-width:36ch;font-size:1.25rem}
+.limpieza .para{font-weight:700;color:var(--claro)}
+.intenciones{list-style:none;padding:0;margin:.7rem 0 1.4rem;display:grid;gap:.5rem}
+.intenciones li{position:relative;padding-left:1.8rem}
+.intenciones li::before{content:"✦";position:absolute;left:0;color:var(--oro)}
+.limpieza .cierre{margin:1.2rem 0 1.6rem;font:italic 400 1.45rem/1.3 var(--display);color:var(--claro);text-wrap:balance}
+.horarios{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.9rem}
+.horarios li{padding:.7rem 1.3rem;border:1.5px solid var(--oro);border-radius:12px;background:var(--negro)}
+.horarios b{display:block;font:italic 400 2rem/1.1 var(--display);color:var(--claro)}
+.vivos .nota{margin-bottom:1.5rem}
 .ritual{width:min(100%,440px);margin:auto;overflow:visible;color:var(--claro);stroke-linecap:round}
 .aura circle{fill:none;stroke:var(--oro);stroke-width:1.5;transform-origin:200px 200px;animation:expandir 6s calc(var(--i)*-2s) linear infinite}
 .orbita{transform-origin:200px 200px;animation:girar 50s linear infinite}

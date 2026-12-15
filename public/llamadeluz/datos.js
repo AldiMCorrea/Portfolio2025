@@ -26,7 +26,7 @@ const FIN_DE_ANIO = { id: "fin-de-anio", nombre: "Lectura de fin de año", preci
   preguntas: ["¿Qué situación o patrón debo soltar?", "¿Qué parte de mí necesita sanar?", "¿Qué tengo que tener en cuenta para el próximo año?", "Pregunta libre"] };
 
 // Cantidad de preguntas puntuales → precio
-const PUNTUALES = { 1: 3000, 2: 6000, 3: 8000, 4: 9000, 5: 10000 };
+const PUNTUALES = { 1: 3000, 2: 5000, 3: 8000, 4: 9000, 5: 10000 };
 
 const CON_AMIGA = [
   { id: "2-vinculares", nombre: "2 lecturas vinculares", precio: 10000, normal: 12000 },
@@ -67,7 +67,7 @@ const OPINIONES = [
 // Si la respuesta está vacía, la pregunta se oculta al publicar.
 const PREGUNTAS_FRECUENTES = [
   ["¿Cómo recibo mi lectura?", "Por WhatsApp. Cele te manda la foto de tus cartas y te explica la lectura en audios."],
-  ["¿También atiende en persona?", ""],
+  ["¿También atiende en persona?", "Solo en eventos. Las lecturas individuales son por redes."],
   ["¿Cuánto dura una lectura?", "Una pregunta lleva unos 15 minutos y una lectura completa, unos 40. Puede extenderse, depende de vos: hay quienes reciben su lectura y listo, y quienes se quedan charlando con Cele sobre lo que les resonó y lo que no."],
   ["¿Cómo se paga?", "Por transferencia al alias Llamadeluz (Celeste Micaela Lopez Jerez, Brubank). Cele comienza a trabajar solo cuando la transferencia está hecha y le mandaste el comprobante por WhatsApp."],
   ["¿Cuánto tarda Cele en responder?", ""],
@@ -108,7 +108,8 @@ const SIGNOS = [
 ];
 
 // Lectura de carta astral. Con precio null no se muestra ninguno y Cele lo pasa por chat.
-const CARTA_ASTRAL = { precio: null };
+// Con activa: false la sección no se muestra.
+const CARTA_ASTRAL = { activa: false, precio: null };
 
 const LIMPIEZA = { nombre: "Limpieza energética", precio: 10000 };
 

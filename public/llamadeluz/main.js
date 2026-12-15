@@ -335,6 +335,7 @@ else new IntersectionObserver(([e], o) => {
 
 // Carta astral: se juntan los datos de nacimiento y la hace Cele
 $("#ca-fecha").max = $("#ev-fecha").min; // hasta hoy
+if (CARTA_ASTRAL.activa) document.querySelectorAll('#astral, a[href="#astral"]').forEach((e) => (e.hidden = false));
 $("#astral-precio").textContent = CARTA_ASTRAL.precio ? pesos(CARTA_ASTRAL.precio) : "";
 $("#form-astral").onsubmit = (e) => {
   e.preventDefault();
