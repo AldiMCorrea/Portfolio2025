@@ -1,0 +1,184 @@
+/* Aldana Correa · Aerial Artist */
+(() => {
+  const WHATSAPP = '5493517892061';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // ---------- Fotos ----------
+  const comp = ['3791', '3794', '3796', '3800', '3802', '3804', '3808', '3810', '3814', '3816', '3820', '3824', '3827', '3829'];
+  const sequence = ['3791', '3796', '3794', '3802', '3804', '3808', '3810', '3814', '3816', '3820', '3824', '3827', '3829'];
+  const photos = [
+    ...['3810', '3829', '3794', '3824', '3802', '3791', '3816', '3804', '3827', '3814'].map((n) => ({ cat: 'comp', full: `img/comp-${n}.jpg`, sm: `img/comp-${n}-p.jpg` })),
+    ...['1402', '1370', '1413', '1379', '1415', '1401', '1369', '1403', '1371', '1405'].map((n) => ({ cat: 'stage', full: `img/stage-${n}.jpg`, sm: `img/stage-${n}-sm.jpg` })),
+    ...['3354', 'hoop', '3331', '3390', '3423', '3426', '3447'].map((n) => {
+      const id = n === 'hoop' ? 'hoop-studio' : `studio-${n}`;
+      return { cat: 'studio', full: `img/${id}.jpg`, sm: `img/${id}-sm.jpg` };
+    }),
+  ];
+
+  // ---------- Textos ----------
+  const en = {
+    'nav.comp': 'Competition', 'nav.about': 'About', 'nav.acts': 'Acts', 'nav.gallery': 'Gallery', 'nav.press': 'Press kit', 'nav.booking': 'Booking',
+    'hero.award': 'TAAT national champion · 2020 World Championship qualifier',
+    'hero.eyebrow': 'Aerial artist · Coach',
+    'hero.lead': 'Static trapeze, aerial hoop, silks and straps. Acts that turn the air into a stage.',
+    'hero.cta': 'Book an act', 'hero.cta2': 'View gallery',
+    'hero.stat1': 'years in aerial arts', 'hero.stat2': 'national champion', 'hero.stat3': 'available to tour',
+    'comp.eyebrow': 'Competition',
+    'comp.title': 'National champion, on the road to the <em>World</em> Championship',
+    'comp.sub': 'At the Argentine Aerial Acrobatics Tournament (Torneo Argentino de Acrotelas) I won first place nationally and qualified for the 2020 World Championship with a static trapeze routine.',
+    'comp.event': 'Argentine Aerial Acrobatics Tournament',
+    'comp.b1': 'national place', 'comp.b2': 'World qualifier', 'comp.b3t': 'Trapeze', 'comp.b3': 'static · routine',
+    'comp.hint': 'Swipe to see the routine →',
+    'about.caption': 'Aerial straps', 'about.eyebrow': 'About me',
+    'about.title': 'Strength, technique and <em>poetry</em> in the air',
+    'about.p1': "I'm an aerial artist and aerial acrobatics coach with more than 10 years of experience in aerial disciplines. My work blends strength and technical precision with dance and expression.",
+    'about.p2': 'I perform on static trapeze, aerial hoop, silks, straps, dance trapeze and aerial hammock, and I create custom acts for every stage, every lighting design and every audience.',
+    'about.p3': 'I also teach: I coach at Aerial Experience, a space in Córdoba, Argentina, where everyone can find their own way to fly.',
+    'about.cta': 'Get in touch',
+    'disc.eyebrow': 'Disciplines', 'disc.title': 'Six apparatus, one <em>flight</em>',
+    'disc.hoop': 'Aerial hoop', 'disc.hoopT': 'Spins, balances and drops inside a suspended circle. My stage apparatus.',
+    'disc.silks': 'Aerial silks', 'disc.silksT': 'Wraps, climbs and drops on two long fabrics that become part of the choreography.',
+    'disc.strapsT': 'Two straps that demand strength and control: pulls, rotations and dynamic figures.',
+    'disc.static': 'Static trapeze', 'disc.staticT': 'Poses and transitions on the bar, with clean lines and precision. My competition apparatus.',
+    'disc.danceT': 'The trapeze that flies: swings, spins and choreographic movement in the air.',
+    'disc.hammockT': 'A hammock-shaped fabric for inversions, wraps and soft drops.',
+    'acts.eyebrow': 'For your event', 'acts.title': 'Acts people <em>remember</em>',
+    'acts.sub': 'Every act is adapted to the venue, the available height and the lighting design.',
+    'acts.a1': 'Stage act', 'acts.a1T': 'Trapeze or aerial hoop with choreography and lighting design, made for theatres, galas and festivals.',
+    'acts.a2': 'Event shows', 'acts.a2T': 'Weddings, parties, launches and corporate events: an aerial moment that amazes your guests.',
+    'acts.a3': 'Workshops & classes', 'acts.a3T': 'Hoop, silks, straps and trapeze intensives for schools, studios and festivals, in English or Spanish.',
+    'gal.eyebrow': 'Gallery', 'gal.title': 'Competition, stage and <em>studio</em>',
+    'gal.all': 'All', 'gal.comp': 'Competition', 'gal.stage': 'Stage', 'gal.studio': 'Studio',
+    'press.title': 'Everything you need to <em>book me</em>',
+    'press.bio': 'Short bio', 'press.copy': 'Copy', 'press.copied': 'Copied ✓',
+    'press.bioT': 'Aldana Correa is an aerial artist and coach from Córdoba, Argentina, national champion at the Argentine Aerial Acrobatics Tournament (TAAT) and 2020 World Championship qualifier in static trapeze, with more than 10 years of experience in aerial hoop, silks, straps and trapeze. She creates custom acts for stages, events and festivals, and teaches at Aerial Experience.',
+    'press.photos': 'High-res photos', 'press.photosT': 'Competition, stage and studio photos in high resolution, free for press and promotion with credit.',
+    'press.photosComp': 'Competition photos', 'press.photosCta': 'Stage & studio',
+    'press.rider': 'Technical rider', 'press.riderT': 'Clear height, rigging point and lighting and sound requirements for each act. I send it with the proposal.',
+    'press.riderCta': 'Request rider',
+    'book.title': "Let's make your event <em>fly</em>",
+    'book.text': "Tell me the date, the city and the type of event. I'll reply with a proposal and the technical rider.",
+    'book.name': 'Name', 'book.date': 'Event date', 'book.city': 'City and country', 'book.type': 'Type of event',
+    'book.t1': 'Stage act or festival', 'book.t2': 'Wedding or party', 'book.t3': 'Corporate event', 'book.t4': 'Workshop or classes', 'book.t5': 'Other',
+    'book.msg': 'Tell me more (optional)', 'book.send': 'Send via WhatsApp',
+    'footer.by': 'Website by',
+  };
+  const es = {};
+  $$('[data-i18n]').forEach((el) => { es[el.dataset.i18n] = el.innerHTML; });
+  es['press.copied'] = 'Copiado ✓';
+  let lang = 'es';
+  const t = (k) => (lang === 'en' ? en[k] : es[k]) ?? es[k] ?? k;
+
+  function setLang(next) {
+    lang = next;
+    document.documentElement.lang = next;
+    $$('[data-i18n]').forEach((el) => { const v = t(el.dataset.i18n); if (v) el.innerHTML = v; });
+    $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
+    try { localStorage.setItem('aldi-lang', next); } catch {}
+  }
+  $$('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  const saved = (() => { try { return localStorage.getItem('aldi-lang'); } catch { return null; } })();
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  const initial = urlLang || saved || (navigator.language?.startsWith('es') ? 'es' : 'en');
+  if (initial === 'en') setLang('en');
+
+  // ---------- Hero: fotos que se alternan ----------
+  const slides = $$('.hero-slides img');
+  const dots = $('.hero-dots');
+  let current = 0, timer;
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', `${i + 1}`);
+    b.setAttribute('aria-selected', String(i === 0));
+    b.addEventListener('click', () => { show(i); restart(); });
+    dots.append(b);
+  });
+  function show(i) {
+    slides[current].classList.remove('is-on');
+    dots.children[current].setAttribute('aria-selected', 'false');
+    current = i;
+    slides[current].classList.add('is-on');
+    dots.children[current].setAttribute('aria-selected', 'true');
+  }
+  const restart = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % slides.length), 5500); };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+
+  // ---------- Lightbox ----------
+  const lb = $('#lightbox'), lbImg = $('img', lb);
+  let list = [], idx = 0;
+  function openLb(items, i) { list = items; idx = i; lbImg.src = list[idx]; lb.hidden = false; document.body.style.overflow = 'hidden'; $('.lb-close').focus(); }
+  function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
+  const step = (d) => { idx = (idx + d + list.length) % list.length; lbImg.src = list[idx]; };
+  $('.lb-close').addEventListener('click', closeLb);
+  $('.lb-prev').addEventListener('click', () => step(-1));
+  $('.lb-next').addEventListener('click', () => step(1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  let touchX = null;
+  lb.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => { if (touchX === null) return; const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); touchX = null; });
+
+  // ---------- Secuencia de la coreografía ----------
+  const strip = $('#filmstrip');
+  const seqFull = sequence.map((n) => `img/comp-${n}.jpg`);
+  sequence.forEach((n, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Foto ${i + 1}`);
+    b.innerHTML = `<img src="img/comp-${n}-p.jpg" alt="" loading="lazy"><span>${String(i + 1).padStart(2, '0')}</span>`;
+    b.addEventListener('click', () => openLb(seqFull, i));
+    strip.append(b);
+  });
+
+  // ---------- Galería ----------
+  const masonry = $('#masonry');
+  photos.forEach((p) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.cat = p.cat;
+    b.innerHTML = `<img src="${p.sm}" alt="" loading="lazy">`;
+    b.addEventListener('click', () => {
+      const visible = photos.filter((x) => !masonry.querySelector(`[data-full="${x.full}"]`)?.hidden);
+      openLb(visible.map((x) => x.full), visible.indexOf(p));
+    });
+    b.dataset.full = p.full;
+    masonry.append(b);
+  });
+  $$('.filters button').forEach((f) => f.addEventListener('click', () => {
+    $$('.filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
+    $$('button', masonry).forEach((b) => { b.hidden = f.dataset.filter !== 'all' && b.dataset.cat !== f.dataset.filter; });
+  }));
+
+  // ---------- Aparecer al hacer scroll ----------
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach((el) => io.observe(el));
+
+  // ---------- Copiar bio ----------
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const text = $(b.dataset.copy).innerText.trim();
+    try { await navigator.clipboard.writeText(text); } catch { return; }
+    const prev = b.innerHTML; b.innerHTML = t('press.copied');
+    setTimeout(() => { b.innerHTML = prev; }, 1800);
+  }));
+
+  // ---------- Booking por WhatsApp ----------
+  $('#booking-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const L = lang === 'en'
+      ? ['Hi Aldana! I would like to book an aerial act.', 'Name', 'Date', 'City', 'Event', 'Details']
+      : ['¡Hola Aldana! Quiero contratar un acto aéreo.', 'Nombre', 'Fecha', 'Ciudad', 'Evento', 'Detalles'];
+    const lines = [L[0], `${L[1]}: ${d.name}`, d.date && `${L[2]}: ${d.date}`, `${L[3]}: ${d.city}`, `${L[4]}: ${d.type}`, d.msg && `${L[5]}: ${d.msg}`].filter(Boolean);
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+  });
+
+  $('#year').textContent = new Date().getFullYear();
+  void comp;
+})();
