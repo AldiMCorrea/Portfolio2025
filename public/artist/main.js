@@ -44,7 +44,7 @@
     'p2.text': 'I teach Aerial Straps, Static Trapeze, Dance Trapeze, Aerial Silks, Aerial Hammock and Aerial Hoop, adapting every session to each person’s level, goals and needs. I help artists create and refine their acts so they reach the stage with their own voice.',
     'p2.text2': 'I believe in enthusiastic, innovative and personalised teaching, where every student builds strength, safety and confidence.',
     'gal.show': 'Show',
-    'nav.comp': 'Competition', 'nav.about': 'About', 'nav.acts': 'Acts', 'nav.gallery': 'Gallery', 'nav.press': 'Press kit', 'nav.booking': 'Booking',
+    'nav.comp': 'Competition', 'nav.about': 'About', 'nav.contact': 'Contact', 'reel.play': 'Watch show reel · 0:30', 'nav.acts': 'Acts', 'nav.gallery': 'Gallery', 'nav.press': 'Press kit', 'nav.booking': 'Booking',
     'hero.award': 'TAAT national champion · 2020 World Championship qualifier',
     'hero.eyebrow': 'Aerial artist · Coach',
     'hero.lead': 'Static trapeze, aerial hoop, silks and straps. Acts that turn the air into a stage.',
@@ -229,6 +229,12 @@
       : ['¡Hola Aldana! Quiero contratar un acto aéreo.', 'Nombre', 'Fecha', 'Ciudad', 'Evento', 'Detalles'];
     const lines = [L[0], `${L[1]}: ${d.name}`, d.date && `${L[2]}: ${d.date}`, `${L[3]}: ${d.city}`, `${L[4]}: ${d.type}`, d.msg && `${L[5]}: ${d.msg}`].filter(Boolean);
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+  });
+
+  // Reproductor propio: botón grande de play sobre el póster; los controles aparecen al reproducir
+  const rp = $('.reel-play');
+  if (rp) rp.addEventListener('click', () => {
+    const v = $('#reel-video'); v.controls = true; rp.hidden = true; v.play().catch(() => {});
   });
 
   // Show reel: vertical en celular, horizontal en compu
