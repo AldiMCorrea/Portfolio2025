@@ -375,3 +375,26 @@ h1 { margin-bottom: 26px; }
   .hs-actions { margin-top: 20px; flex-wrap: nowrap; gap: 8px; }
   .hs-actions .btn { padding: 12px 16px; font-size: .88rem; white-space: nowrap; }
 }
+
+/* ---------- Hero v3: video a todo el ancho, título tipo cine abajo ---------- */
+@media (min-width: 761px) {
+  .hero-split { align-items: flex-end; padding: 0 max(24px, 5vw) 56px; }
+  .hero-split::before { background:
+      linear-gradient(180deg, rgb(7 6 11 / .55) 0%, transparent 18%),
+      linear-gradient(180deg, transparent 48%, rgb(7 6 11 / .78) 80%, var(--bg) 100%); }
+  .hs-text { max-width: none; width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 40px; }
+  .hs-text .award { grid-column: 1 / -1; justify-self: start; margin-bottom: 18px; }
+  .hero-split h1.wordmark { grid-column: 1 / -1; margin: 0; white-space: nowrap; }
+  .hero-split .wordmark .wm-caps, .hero-split .wordmark .wm-script { display: inline-block; font-size: clamp(3rem, 7.2vw, 6.6rem); letter-spacing: .06em; line-height: 1; }
+  .hero-split .wordmark .wm-caps { margin-right: .32em; }
+  .hero-split .hero-rule { grid-column: 1 / -1; max-width: none; margin: 22px 0 18px; background: linear-gradient(90deg, rgb(255 255 255 / .45), rgb(255 255 255 / .08)); }
+  .hero-split .hero-roles { grid-column: 1; }
+  .hero-split .hero-roles br { display: none; }
+  .hero-split .hero-roles span + br + span::before { content: '  ·  '; white-space: pre; }
+  .hs-actions { grid-column: 2; margin: 0; flex-wrap: nowrap; }
+  .hs-cap { top: 108px; bottom: auto; right: max(24px, 5vw); }
+}
+@media (min-width: 761px) {
+  .hero-split .wordmark .wm-caps, .hero-split .wordmark .wm-script { font-size: clamp(2.6rem, 5.4vw, 5.2rem); }
+  .hs-bg video { object-position: 50% 20%; }
+}
