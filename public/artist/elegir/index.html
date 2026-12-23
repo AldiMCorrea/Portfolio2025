@@ -71,7 +71,7 @@
 <div class="game-bar glass-panel">
   <button type="button" class="game-btn undo btn-glass" id="undo" aria-label="Volver a la anterior">↶</button>
   <button type="button" class="game-btn no btn-glass" id="no" aria-label="No me gusta">✕</button>
-  <div class="game-count"><strong id="count">1 / 76</strong><span id="liked">0 elegidas</span></div>
+  <div class="game-count"><strong id="count">1 / 58</strong><span id="liked">0 elegidas</span></div>
   <button type="button" class="game-btn yes" id="yes" aria-label="Me encanta">♥</button>
   <button type="button" class="game-btn undo btn-glass" id="finish" aria-label="Terminar">✓</button>
 </div>
@@ -82,7 +82,7 @@
     <h2>¿Cuál va en tu <em>portada</em>?</h2>
     <p>Te muestro cada foto como quedaría en el banner de tu web, con tu nombre encima.</p>
     <p>Tocá <strong>♥</strong> si te encanta y <strong>✕</strong> si no. En el celular también podés deslizar: derecha = ♥, izquierda = ✕. En la compu, las flechas ← →.</p>
-    <p class="hint">Son 76 fotos: competencia, show, escenario y estudio. Podés terminar cuando quieras con ✓.</p>
+    <p class="hint">Son 58 fotos: competencia, escenario y estudio. Podés terminar cuando quieras con ✓.</p>
     <div class="row"><button type="button" class="btn btn-light" id="start">Empezar</button></div>
   </div>
 </div>
@@ -107,8 +107,7 @@
   const comp = []; for (let n = 3790; n <= 3830; n++) comp.push(`comp-${n}`);
   const stage = ['1402', '1370', '1413', '1379', '1415', '1401', '1369', '1403', '1371', '1405'].map((n) => `stage-${n}`);
   const studio = ['studio-3354', 'hoop-studio', 'studio-3331', 'studio-3390', 'studio-3423', 'studio-3426', 'studio-3447'];
-  const show = ['1205', '1202', '1213', '1209', '1226', '1203', '1215', '1227', '1201', '1222', '1206', '1219', '1225', '1199', '1214', '1217', '1204', '1197'].map((n) => `show-${n}`);
-  const all = [...comp, ...show, ...stage, ...studio];
+  const all = [...comp, ...stage, ...studio];
   const src = (id) => `img/${id}.jpg`;
   const KEY = 'aldi-portada-v2';
 
