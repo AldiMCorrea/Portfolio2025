@@ -127,6 +127,15 @@
   const restart = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % slides.length), 5000); };
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
 
+  // Video corto de la competencia en el banner (si el dispositivo lo permite)
+  const hv = $('.hero-video');
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (hv && !saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hv.src = matchMedia('(max-width: 700px)').matches ? hv.dataset.v : hv.dataset.h;
+    hv.addEventListener('playing', () => { clearInterval(timer); hv.classList.add('is-on'); }, { once: true });
+    hv.play().catch(() => {});
+  }
+
   // ---------- Lightbox ----------
   const lb = $('#lightbox'), lbImg = $('img', lb);
   let list = [], idx = 0;
@@ -164,7 +173,7 @@
     });
     $$('#stu-filters button').forEach((f) => f.addEventListener('click', () => {
       $$('#stu-filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
-      btns.forEach((b) => { b.hidden = f.dataset.stu !== 'all' && b.dataset.cat !== f.dataset.stu; });
+      btns.forEach((b) => { b.hidden = f.dataset.stu !== 'all' && b.dataset.cat !== f.dataset.stu; }); stuWrap.scrollLeft = 0;
     }));
   }
 

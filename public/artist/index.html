@@ -46,6 +46,7 @@
   <section class="hero hero-editorial">
     <div class="hero-slides" aria-hidden="true">
       <img src="img/comp-3791.jpg" alt="" class="is-on">
+      <video class="hero-video" muted loop playsinline preload="none" poster="video/hero-poster.jpg" data-h="video/hero.mp4" data-v="video/hero-vertical.mp4"></video>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-panel glass-panel">
@@ -153,7 +154,11 @@
       <button type="button" data-stu="gato" aria-pressed="false" data-i18n="stu.gato">El gato con sombrero · telas 2021</button>
       <button type="button" data-stu="payasas" aria-pressed="false" data-i18n="stu.payasas">Payasas malvadas · trapecio 2021</button>
     </div>
-    <div class="masonry" id="stu-masonry"></div>
+    <div class="stu-carousel">
+      <button type="button" class="car-btn car-prev btn-glass" aria-label="Anterior">‹</button>
+      <div class="car-track" id="stu-masonry"></div>
+      <button type="button" class="car-btn car-next btn-glass" aria-label="Siguiente">›</button>
+    </div>
     <div class="stu-all">
       <span data-i18n="stu.allTitle">Bajar todas las fotos del acto:</span>
       <a class="social glass-chip" href="https://drive.google.com/drive/folders/1y6-yDCBlZ0eLgz1Tse_65yc2Kn1L81Qo" target="_blank" rel="noreferrer" data-i18n="stu.trape">Trapecio y lira · 2019</a>
