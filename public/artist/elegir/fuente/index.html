@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Elegí tu tipografía · Aldana Correa</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300&family=Cormorant+Garamond:wght@300;400&family=Italiana&family=Bodoni+Moda:ital,wght@0,400;1,400&family=Cinzel:wght@400&family=Josefin+Sans:wght@100;200&family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@100;200&family=Tenor+Sans&family=Marcellus&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #07060b; color: #f4f1f8; font: 300 16px/1.5 'Outfit', sans-serif; }
+  header { padding: 28px 20px 10px; text-align: center; }
+  h1 { font: 300 1.6rem 'Outfit'; margin: 0 0 6px; }
+  header p { color: rgb(244 241 248 / .65); margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; padding: 20px; max-width: 1400px; margin: 0 auto 110px; }
+  .opt { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 0; padding: 0; cursor: pointer; background: #000 url(../../img/comp-3810.jpg) 70% 35% / cover; color: #fff; text-align: left; box-shadow: 0 0 0 1px rgb(255 255 255 / .1); transition: transform .3s, box-shadow .3s; }
+  .opt::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .85) 30%, transparent 75%); }
+  .opt:hover { transform: translateY(-3px); }
+  .opt[aria-pressed="true"] { box-shadow: 0 0 0 3px #ff8fb4, 0 20px 40px -20px #ff8fb4; }
+  .name { position: absolute; left: 7%; top: 50%; transform: translateY(-50%); z-index: 1; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.05; }
+  .tag { position: absolute; left: 12px; bottom: 12px; z-index: 1; font: 500 .75rem 'Outfit'; letter-spacing: .08em; padding: 5px 11px; border-radius: 99px; background: rgb(0 0 0 / .45); backdrop-filter: blur(8px); }
+  .heart { position: absolute; right: 14px; top: 12px; z-index: 1; font-size: 1.6rem; opacity: 0; transition: opacity .2s; color: #ff8fb4; }
+  .opt[aria-pressed="true"] .heart { opacity: 1; }
+  .bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 10px 10px 10px 20px; border-radius: 99px; background: rgb(255 255 255 / .08); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 1px 1px rgb(255 255 255 / .4), 0 0 0 .5px rgb(255 255 255 / .15); }
+  .bar button { font: 500 .95rem 'Outfit'; border: 0; border-radius: 99px; padding: 12px 22px; cursor: pointer; background: linear-gradient(#fff, #dcd7e6); color: #0b0a12; }
+  #msg { font-size: .9rem; color: #f3c77a; min-width: 120px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>¿Con qué letra va tu nombre?</h1>
+  <p>Tocá las que te gusten (podés marcar varias) y después “Copiar”.</p>
+</header>
+<div class="grid" id="grid"></div>
+<div class="bar"><span id="msg">0 elegidas</span><button type="button" id="copy">Copiar mi elección</button></div>
+<script>
+  const opts = [
+    ['A', 'Jost fina (como Caro)', "font-family:'Jost';font-weight:200;letter-spacing:.02em", 'Aldana Correa'],
+    ['B', 'Jost mayúsculas espaciadas', "font-family:'Jost';font-weight:300;letter-spacing:.28em;text-transform:uppercase;font-size:clamp(1.5rem,3vw,2.3rem)", 'Aldana<br>Correa'],
+    ['C', 'Cormorant clásica', "font-family:'Cormorant Garamond';font-weight:300;letter-spacing:.01em", 'Aldana Correa'],
+    ['D', 'Cormorant mayúsculas', "font-family:'Cormorant Garamond';font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(1.7rem,3.4vw,2.6rem)", 'Aldana<br>Correa'],
+    ['E', 'Italiana', "font-family:'Italiana';letter-spacing:.04em", 'Aldana Correa'],
+    ['F', 'Bodoni itálica', "font-family:'Bodoni Moda';font-style:italic", 'Aldana Correa'],
+    ['G', 'Bodoni + itálica', "font-family:'Bodoni Moda'", 'Aldana <i>Correa</i>'],
+    ['H', 'Cinzel', "font-family:'Cinzel';letter-spacing:.12em;font-size:clamp(1.6rem,3.2vw,2.4rem)", 'Aldana<br>Correa'],
+    ['I', 'Josefin fina', "font-family:'Josefin Sans';font-weight:100;letter-spacing:.06em", 'Aldana Correa'],
+    ['J', 'Playfair itálica', "font-family:'Playfair Display';font-style:italic", 'Aldana Correa'],
+    ['K', 'Montserrat ultra fina', "font-family:'Montserrat';font-weight:100;letter-spacing:.32em;text-transform:uppercase;font-size:clamp(1.4rem,2.8vw,2.1rem)", 'Aldana<br>Correa'],
+    ['L', 'Tenor Sans', "font-family:'Tenor Sans';letter-spacing:.14em;text-transform:uppercase;font-size:clamp(1.5rem,3vw,2.3rem)", 'Aldana<br>Correa'],
+    ['M', 'Marcellus', "font-family:'Marcellus';letter-spacing:.06em", 'Aldana Correa'],
+    ['N', 'Cormorant + Jost', "font-family:'Cormorant Garamond';font-weight:300", "Aldana <span style=\"font-family:'Jost';font-weight:200;letter-spacing:.3em;text-transform:uppercase;font-size:.5em;display:block;margin-top:.4em\">Correa · Aerial Artist</span>"],
+  ];
+  const picked = new Set();
+  const grid = document.getElementById('grid');
+  opts.forEach(([id, label, style, html]) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `<span class="name" style="${style}">${html}</span><span class="tag">${id} · ${label}</span><span class="heart">♥</span>`;
+    b.addEventListener('click', () => {
+      picked.has(id) ? picked.delete(id) : picked.add(id);
+      b.setAttribute('aria-pressed', String(picked.has(id)));
+      document.getElementById('msg').textContent = `${picked.size} elegida${picked.size === 1 ? '' : 's'}`;
+    });
+    grid.append(b);
+  });
+  document.getElementById('copy').addEventListener('click', async () => {
+    const t = `Tipografías que me gustan: ${[...picked].map((id) => id + ' (' + opts.find((o) => o[0] === id)[1] + ')').join(', ') || 'ninguna'}`;
+    try { await navigator.clipboard.writeText(t); document.getElementById('msg').textContent = '¡Copiado! Pegalo en el chat'; }
+    catch { document.getElementById('msg').textContent = t; }
+  });
+</script>
+</body>
+</html>
