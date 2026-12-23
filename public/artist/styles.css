@@ -76,7 +76,9 @@ p { margin: 0 0 1em; }
   width: min(1180px, calc(100% - 24px)); display: flex; align-items: center; gap: 24px;
   padding: 10px 10px 10px 26px; border-radius: 99px; --a: .04;
 }
-.nav-brand { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.nav-brand { text-decoration: none; white-space: nowrap; display: flex; align-items: baseline; gap: 6px; }
+.nav-brand .wm-caps { display: inline; font-size: 1.15rem; letter-spacing: .06em; }
+.nav-brand .wm-script { display: inline; font-size: 1.9rem; line-height: 0; }
 .nav-links { display: flex; gap: 26px; margin: 0 auto; }
 .nav-links a { text-decoration: none; font-size: .92rem; color: var(--ink-2); transition: color .2s; }
 .nav-links a:hover { color: var(--ink); }
@@ -98,7 +100,12 @@ p { margin: 0 0 1em; }
 .hero-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 40%, transparent 30%, rgb(0 0 0 / .55) 80%), linear-gradient(transparent 60%, var(--bg)); pointer-events: none; }
 .hero-content { position: relative; z-index: 2; max-width: 620px; }
 .award { margin: 0 0 26px; font-weight: 400; color: var(--gold); }
-h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(4rem, 11vw, 8.6rem); line-height: .86; letter-spacing: -.02em; margin-bottom: 26px; }
+h1 { margin-bottom: 26px; }
+/* Wordmark como el logo de Aerial Experience: Cormorant en mayúsculas + firma */
+.wm-caps { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400; text-transform: uppercase; letter-spacing: .03em; line-height: 1; }
+.wm-script { display: block; font-family: 'Mrs Saint Delafield', cursive; font-weight: 400; line-height: .8; color: var(--ink); }
+.wordmark .wm-caps { font-size: clamp(3.4rem, 9vw, 7.2rem); }
+.wordmark .wm-script { font-size: clamp(4.6rem, 12vw, 9.6rem); margin: -.12em 0 0 .9em; }
 .hero-lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--ink-2); max-width: 30ch; margin-bottom: 34px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-stats {
@@ -157,6 +164,12 @@ h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(4rem, 11vw, 8
 .about-actions { display: flex; align-items: center; gap: 22px; margin-top: 30px; flex-wrap: wrap; }
 .link-arrow { text-decoration: none; color: var(--ink-2); font-size: .95rem; border-bottom: 1px solid rgb(255 255 255 / .25); padding-bottom: 2px; }
 .link-arrow:hover { color: var(--ink); }
+.ae-card { display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: center; margin-top: 34px; padding: 14px; text-decoration: none; border-radius: 24px; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.ae-card:hover { transform: translateY(-3px); }
+.ae-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; }
+.ae-card .eyebrow { margin-bottom: 6px; }
+.ae-card-text { font-size: .95rem; color: var(--ink-2); margin-bottom: 8px; }
+@media (max-width: 480px) { .ae-card { grid-template-columns: 1fr; } }
 
 /* Disciplinas */
 .disc-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }

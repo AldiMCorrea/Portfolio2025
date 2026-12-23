@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Mrs+Saint+Delafield&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
 <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <header class="nav glass-panel">
-  <a href="#top" class="nav-brand">Aldana Correa</a>
+  <a href="#top" class="nav-brand" aria-label="Aldana Correa"><span class="wm-caps">Aldana</span><span class="wm-script">Correa</span></a>
   <nav class="nav-links" aria-label="Secciones">
     <a href="#competition" data-i18n="nav.comp">Competencia</a>
     <a href="#about" data-i18n="nav.about">Sobre mí</a>
@@ -54,7 +54,7 @@
     <div class="hero-content">
       <p class="award glass-chip"><span aria-hidden="true">🏆</span> <span data-i18n="hero.award">Campeona nacional TAAT · Clasificada al Mundial 2020</span></p>
       <p class="eyebrow" data-i18n="hero.eyebrow">Artista aérea · Coach</p>
-      <h1>Aldana<br><em>Correa</em></h1>
+      <h1 class="wordmark" aria-label="Aldana Correa"><span class="wm-caps">Aldana</span><span class="wm-script">Correa</span></h1>
       <p class="hero-lead" data-i18n="hero.lead">Trapecio fijo, aro aéreo, telas y straps. Actos que convierten el aire en escenario.</p>
       <div class="hero-actions">
         <a href="#booking" class="btn btn-light" data-i18n="hero.cta">Contratar un acto</a>
@@ -105,8 +105,15 @@
       <p data-i18n="about.p3">También enseño: soy coach en Aerial Experience, un espacio en Córdoba para que cada persona descubra su propia forma de volar.</p>
       <div class="about-actions">
         <a href="#booking" class="btn btn-glass btn-sm" data-i18n="about.cta">Escribime</a>
-        <a href="https://www.aldicorrea.com/aerialexperience/" class="link-arrow" target="_blank" rel="noreferrer">Aerial Experience →</a>
       </div>
+      <a href="https://www.aldicorrea.com/aerialexperience/" class="ae-card glass-card" target="_blank" rel="noreferrer">
+        <img src="img/aerialexperience-preview.jpg" alt="Vista previa del sitio de Aerial Experience" loading="lazy">
+        <div>
+          <p class="eyebrow">Aerial Experience</p>
+          <p class="ae-card-text" data-i18n="about.ae">Clases de aerial dance en Nueva Córdoba: straps, dance trapeze y aerial hammock.</p>
+          <span class="link-arrow" data-i18n="about.aeCta">Visitar el sitio →</span>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -180,7 +187,7 @@
           <h3 data-i18n="press.bio">Bio corta</h3>
           <button type="button" class="btn btn-glass btn-sm" data-copy="#bio-short" data-i18n="press.copy">Copiar</button>
         </div>
-        <p id="bio-short" data-i18n="press.bioT">Aldana Correa es artista aérea y coach de Córdoba, Argentina, campeona nacional del Torneo Argentino de Acrotelas (TAAT) y clasificada al Mundial 2020 en trapecio fijo, con más de 10 años de experiencia en aro aéreo, telas, straps y trapecio. Crea actos a medida para escenario, eventos y festivales, y enseña en Aerial Experience.</p>
+        <p id="bio-short" data-i18n="press.bioT">Aldana Correa es artista aérea, Aerial Coach e instructora de acrobacia aérea de Córdoba, Argentina, con más de 10 años de experiencia en disciplinas aéreas. Campeona nacional del Torneo Argentino de Acrotelas (TAAT) y clasificada al Mundial 2020 en trapecio fijo, se presenta en trapecio, aro aéreo, telas, straps, dance trapeze y aerial hammock. Su trabajo combina fuerza, flexibilidad, técnica y conciencia corporal con la danza y la expresión, y entiende el aire como un espacio de libertad. Junto a sus amigas creó Aerial Experience, un refugio para la libre expresión donde cada persona puede descubrir su propia forma de volar.</p>
       </article>
       <article class="glass-card reveal">
         <h3 data-i18n="press.photos">Fotos en alta</h3>
