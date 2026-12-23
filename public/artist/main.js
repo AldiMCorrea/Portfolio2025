@@ -9,6 +9,7 @@
   const sequence = ['3791', '3796', '3794', '3802', '3804', '3808', '3810', '3814', '3816', '3820', '3824', '3827', '3829'];
   const photos = [
     ...['3810', '3829', '3794', '3824', '3802', '3791', '3816', '3804', '3827', '3814'].map((n) => ({ cat: 'comp', full: `img/comp-${n}.jpg`, sm: `img/comp-${n}-p.jpg` })),
+    ...['1205', '1202', '1213', '1209', '1226', '1203', '1215', '1227', '1201', '1222', '1206', '1219', '1225', '1199', '1214', '1217', '1204', '1197'].map((n) => ({ cat: 'show', full: `img/show-${n}.jpg`, sm: `img/show-${n}-sm.jpg` })),
     ...['1402', '1370', '1413', '1379', '1415', '1401', '1369', '1403', '1371', '1405'].map((n) => ({ cat: 'stage', full: `img/stage-${n}.jpg`, sm: `img/stage-${n}-sm.jpg` })),
     ...['3354', 'hoop', '3331', '3390', '3423', '3426', '3447'].map((n) => {
       const id = n === 'hoop' ? 'hoop-studio' : `studio-${n}`;
@@ -18,6 +19,23 @@
 
   // ---------- Textos ----------
   const en = {
+    'nav.artist': 'Artist', 'nav.coach': 'Coach',
+    'hero.role1': 'Aerial artist · National champion', 'hero.role2': 'Aerial Coach & Mentor',
+    'hero.strip': "Get in touch and let's create something magical together.",
+    'intro.hello': "Hi, I'm Aldana Correa.",
+    'intro.p1': 'Aerial artist, Aerial Coach and aerial acrobatics instructor with more than 10 years of experience in aerial disciplines.',
+    'intro.p2': 'My passion for movement led me to explore static trapeze, hoop, silks, straps, dance trapeze and aerial hammock, always looking for new ways to challenge the body and to tell something in the air.',
+    'intro.p3': 'I blend strength, flexibility, technique and body awareness with dance and expression. On stage and in the studio I look for the same thing: for the air to be a space of freedom.',
+    'p1.title': 'Aerial artist',
+    'p1.text': 'I create acts that bring together technical precision, strength and poetry. National champion at the 2019 Argentine Aerial Acrobatics Tournament and 2020 World Championship qualifier in static trapeze, I take every routine to theatres, galas, festivals and events, adapting it to the space, the height and the light.',
+    'p1.cta': 'Watch show reel', 'p1.cta2': 'Acts for your event →',
+    'reel.title': 'TAAT National <em>Final</em> 2019',
+    'reel.sub': 'Static trapeze · the routine that won me first place nationally and a spot at the 2020 World Championship.',
+    'reel.credit': 'Video: Best Shot · Leonardo Pérez',
+    'p2.title': 'Aerial Coach & Mentor',
+    'p2.text': 'I teach Aerial Straps, Static Trapeze, Dance Trapeze, Aerial Silks, Aerial Hammock and Aerial Hoop, adapting every session to each person’s level, goals and needs. I help artists create and refine their acts so they reach the stage with their own voice.',
+    'p2.text2': 'I believe in enthusiastic, innovative and personalised teaching, where every student builds strength, safety and confidence.',
+    'gal.show': 'Show',
     'nav.comp': 'Competition', 'nav.about': 'About', 'nav.acts': 'Acts', 'nav.gallery': 'Gallery', 'nav.press': 'Press kit', 'nav.booking': 'Booking',
     'hero.award': 'TAAT national champion · 2020 World Championship qualifier',
     'hero.eyebrow': 'Aerial artist · Coach',
@@ -26,7 +44,7 @@
     'hero.stat1': 'years in aerial arts', 'hero.stat2': 'national champion', 'hero.stat3': 'available to tour',
     'comp.eyebrow': 'Competition',
     'comp.title': 'National champion, on the road to the <em>World</em> Championship',
-    'comp.sub': 'At the Argentine Aerial Acrobatics Tournament (Torneo Argentino de Acrotelas) I won first place nationally and qualified for the 2020 World Championship with a static trapeze routine.',
+    'comp.sub': 'At the 2019 national final of the Argentine Aerial Acrobatics Tournament (Torneo Argentino de Acrotelas) I won first place nationally and qualified for the 2020 World Championship with a static trapeze routine.',
     'comp.event': 'Argentine Aerial Acrobatics Tournament',
     'comp.b1': 'national place', 'comp.b2': 'World qualifier', 'comp.b3t': 'Trapeze', 'comp.b3': 'static · routine',
     'comp.hint': 'Swipe to see the routine →',
@@ -179,6 +197,14 @@
     const lines = [L[0], `${L[1]}: ${d.name}`, d.date && `${L[2]}: ${d.date}`, `${L[3]}: ${d.city}`, `${L[4]}: ${d.type}`, d.msg && `${L[5]}: ${d.msg}`].filter(Boolean);
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
   });
+
+  // Show reel: vertical en celular, horizontal en compu
+  const reel = $('#reel-video');
+  if (reel) {
+    const vertical = matchMedia('(max-width: 700px)').matches;
+    reel.src = vertical ? reel.dataset.v : reel.dataset.h;
+    reel.classList.toggle('is-vertical', vertical);
+  }
 
   $('#year').textContent = new Date().getFullYear();
   void comp;

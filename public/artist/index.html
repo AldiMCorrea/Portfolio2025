@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Mrs+Saint+Delafield&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@200;300;400&family=Mrs+Saint+Delafield&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,10 +24,10 @@
 <header class="nav glass-panel">
   <a href="#top" class="nav-brand" aria-label="Aldana Correa"><span class="wm-caps">Aldana</span><span class="wm-script">Correa</span></a>
   <nav class="nav-links" aria-label="Secciones">
-    <a href="#competition" data-i18n="nav.comp">Competencia</a>
-    <a href="#about" data-i18n="nav.about">Sobre mí</a>
-    <a href="#acts" data-i18n="nav.acts">Actos</a>
-    <a href="#gallery" data-i18n="nav.gallery">Galería</a>
+    <a href="#artist" data-i18n="nav.artist">Artista</a>
+    <a href="#coach" data-i18n="nav.coach">Coach</a>
+    <a href="#reel">Show reel</a>
+        <a href="#gallery" data-i18n="nav.gallery">Galería</a>
     <a href="#press" data-i18n="nav.press">Press kit</a>
   </nav>
   <div class="nav-end">
@@ -41,8 +41,8 @@
 
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero">
+  <!-- HERO (estilo editorial: panel de vidrio sobre la foto) -->
+  <section class="hero hero-editorial">
     <div class="hero-slides" aria-hidden="true">
       <img src="img/comp-3810.jpg" alt="" class="is-on">
       <img src="img/comp-3829.jpg" alt="">
@@ -51,22 +51,54 @@
       <img src="img/comp-3802.jpg" alt="">
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-content">
+    <div class="hero-panel glass-panel">
       <p class="award glass-chip"><span aria-hidden="true">🏆</span> <span data-i18n="hero.award">Campeona nacional TAAT · Clasificada al Mundial 2020</span></p>
-      <p class="eyebrow" data-i18n="hero.eyebrow">Artista aérea · Coach</p>
       <h1 class="wordmark" aria-label="Aldana Correa"><span class="wm-caps">Aldana</span><span class="wm-script">Correa</span></h1>
-      <p class="hero-lead" data-i18n="hero.lead">Trapecio fijo, aro aéreo, telas y straps. Actos que convierten el aire en escenario.</p>
-      <div class="hero-actions">
-        <a href="#booking" class="btn btn-light" data-i18n="hero.cta">Contratar un acto</a>
-        <a href="#gallery" class="btn btn-glass" data-i18n="hero.cta2">Ver galería</a>
+      <hr class="hero-rule">
+      <p class="hero-roles"><span data-i18n="hero.role1">Artista aérea · Campeona nacional</span><br><span data-i18n="hero.role2">Aerial Coach & Mentora</span></p>
+    </div>
+    <div class="hero-dots" role="tablist" aria-label="Fotos"></div>
+  </section>
+  <div class="hero-strip">
+    <p data-i18n="hero.strip">Escribime y creemos algo mágico juntos.</p>
+    <a href="#booking" class="btn btn-light btn-sm" data-i18n="hero.cta">Contratar un acto</a>
+  </div>
+
+  <!-- INTRO -->
+  <section id="about" class="section split">
+    <figure class="split-photo reveal"><img src="img/studio-3354.jpg" alt="Aldana Correa invertida en straps, sonriendo" loading="lazy"></figure>
+    <div class="split-text reveal">
+      <p class="lead-hello" data-i18n="intro.hello">Hola, soy Aldana Correa.</p>
+      <p data-i18n="intro.p1">Artista aérea, Aerial Coach e instructora de acrobacia aérea, con más de 10 años de experiencia en disciplinas aéreas.</p>
+      <p data-i18n="intro.p2">Mi pasión por el movimiento me llevó a explorar el trapecio fijo, el aro, las telas, los straps, el dance trapeze y el aerial hammock, buscando siempre nuevas formas de desafiar el cuerpo y de contar algo en el aire.</p>
+      <p data-i18n="intro.p3">Combino fuerza, flexibilidad, técnica y conciencia corporal con la danza y la expresión. En el escenario y en la docencia busco lo mismo: que el aire sea un espacio de libertad.</p>
+    </div>
+  </section>
+
+  <!-- PILAR 1: ARTISTA -->
+  <section id="artist" class="section pillar">
+    <div class="pillar-panel glass-panel reveal">
+      <h2 class="pillar-title" data-i18n="p1.title">Artista aérea</h2>
+      <p data-i18n="p1.text">Creo actos que unen precisión técnica, fuerza y poesía. Campeona nacional del Torneo Argentino de Acrotelas 2019 y clasificada al Mundial 2020 en trapecio fijo, llevo cada coreografía a teatros, galas, festivales y eventos, adaptándola al espacio, a la altura y a la luz.</p>
+      <div class="pillar-actions">
+        <a href="#reel" class="btn btn-glass" data-i18n="p1.cta">Ver show reel</a>
+        <a href="#acts" class="link-arrow" data-i18n="p1.cta2">Actos para tu evento →</a>
       </div>
     </div>
-    <ul class="hero-stats glass-panel">
-      <li><strong>+10</strong><span data-i18n="hero.stat1">años en disciplinas aéreas</span></li>
-      <li><strong>N.º 1</strong><span data-i18n="hero.stat2">campeona nacional</span></li>
-      <li><strong>ES · EN</strong><span data-i18n="hero.stat3">disponible para giras</span></li>
-    </ul>
-    <div class="hero-dots" role="tablist" aria-label="Fotos"></div>
+    <figure class="pillar-photo reveal"><img src="img/show-1205.jpg" alt="Aldana Correa en trapecio bajo luz roja" loading="lazy"></figure>
+  </section>
+
+  <!-- SHOW REEL -->
+  <section id="reel" class="section reel">
+    <div class="section-head reveal">
+      <p class="eyebrow">Show reel</p>
+      <h2 data-i18n="reel.title">Final Nacional <em>TAAT</em> 2019</h2>
+      <p class="section-sub" data-i18n="reel.sub">Trapecio fijo · la coreografía con la que gané el primer puesto nacional y clasifiqué al Mundial 2020.</p>
+    </div>
+    <div class="reel-frame glass-panel reveal">
+      <video id="reel-video" controls playsinline preload="none" poster="video/showreel-poster.jpg" data-h="video/showreel.mp4" data-v="video/reel-vertical.mp4"></video>
+    </div>
+    <p class="reel-credit" data-i18n="reel.credit">Video: Best Shot · Leonardo Pérez</p>
   </section>
 
   <!-- COMPETITION -->
@@ -75,7 +107,7 @@
       <div class="reveal">
         <p class="eyebrow" data-i18n="comp.eyebrow">Competencia</p>
         <h2 data-i18n="comp.title">Campeona nacional, rumbo al <em>Mundial</em></h2>
-        <p class="section-sub" data-i18n="comp.sub">En el Torneo Argentino de Acrotelas gané el primer puesto nacional y clasifiqué al Mundial 2020 con una coreografía de trapecio fijo.</p>
+        <p class="section-sub" data-i18n="comp.sub">En la Final Nacional 2019 del Torneo Argentino de Acrotelas gané el primer puesto nacional y clasifiqué al Mundial 2020 con una coreografía de trapecio fijo.</p>
         <div class="comp-event glass-chip">
           <img src="img/taat-logo.jpg" alt="Logo del Torneo Argentino de Acrotelas (TAAT)" width="44" height="44">
           <span><strong>TAAT</strong> · <span data-i18n="comp.event">Torneo Argentino de Acrotelas</span></span>
@@ -91,21 +123,13 @@
     <p class="filmstrip-hint" data-i18n="comp.hint">Deslizá para ver la coreografía →</p>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="section about">
-    <figure class="about-photo reveal">
-      <img src="img/studio-3354.jpg" alt="Aldana Correa invertida en straps, sonriendo" loading="lazy">
-      <figcaption class="glass-chip" data-i18n="about.caption">Aerial straps</figcaption>
-    </figure>
-    <div class="about-text reveal">
-      <p class="eyebrow" data-i18n="about.eyebrow">Sobre mí</p>
-      <h2 data-i18n="about.title">Fuerza, técnica y <em>poesía</em> en el aire</h2>
-      <p data-i18n="about.p1">Soy artista aérea y coach de acrobacia aérea, con más de 10 años de experiencia en disciplinas aéreas. Mi trabajo une la fuerza y la precisión técnica con la danza y la expresión.</p>
-      <p data-i18n="about.p2">Me presento en trapecio fijo, aro aéreo, telas, straps, dance trapeze y aerial hammock, y creo actos a medida para cada escenario, cada luz y cada público.</p>
-      <p data-i18n="about.p3">También enseño: soy coach en Aerial Experience, un espacio en Córdoba para que cada persona descubra su propia forma de volar.</p>
-      <div class="about-actions">
-        <a href="#booking" class="btn btn-glass btn-sm" data-i18n="about.cta">Escribime</a>
-      </div>
+  <!-- PILAR 2: COACH -->
+  <section id="coach" class="section pillar pillar-reverse">
+    <figure class="pillar-photo reveal"><img src="img/hoop-studio.jpg" alt="Aldana Correa en aro aéreo en el estudio" loading="lazy"></figure>
+    <div class="pillar-panel glass-panel reveal">
+      <h2 class="pillar-title" data-i18n="p2.title">Aerial Coach & Mentora</h2>
+      <p data-i18n="p2.text">Enseño Aerial Straps, Trapecio Fijo, Dance Trapeze, Telas, Aerial Hammock y Aerial Hoop, adaptando cada entrenamiento al nivel, los objetivos y las necesidades de cada persona. Acompaño a artistas a crear y pulir sus actos para que lleguen al escenario con su propia voz.</p>
+      <p data-i18n="p2.text2">Creo en una enseñanza entusiasta, innovadora y personalizada, donde cada alumno construya fuerza, seguridad y confianza.</p>
       <a href="https://www.aldicorrea.com/aerialexperience/" class="ae-card glass-card" target="_blank" rel="noreferrer">
         <img src="img/aerialexperience-preview.jpg" alt="Vista previa del sitio de Aerial Experience" loading="lazy">
         <div>
@@ -169,6 +193,7 @@
     <div class="filters glass-panel" role="group" aria-label="Filtrar">
       <button type="button" data-filter="all" aria-pressed="true" data-i18n="gal.all">Todas</button>
       <button type="button" data-filter="comp" aria-pressed="false" data-i18n="gal.comp">Competencia</button>
+      <button type="button" data-filter="show" aria-pressed="false" data-i18n="gal.show">Show</button>
       <button type="button" data-filter="stage" aria-pressed="false" data-i18n="gal.stage">Escenario</button>
       <button type="button" data-filter="studio" aria-pressed="false" data-i18n="gal.studio">Estudio</button>
     </div>
@@ -240,7 +265,7 @@
 </main>
 
 <footer class="footer">
-  <p>© <span id="year"></span> Aldana Correa · Aerial Artist</p>
+  <p>© <span id="year"></span> Aldana Correa · Aerial Artist · Córdoba, Argentina</p>
   <p><span data-i18n="footer.by">Sitio hecho por</span> <a href="https://auralixstudio.com" target="_blank" rel="noreferrer">Auralix</a></p>
 </footer>
 
