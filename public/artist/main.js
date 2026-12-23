@@ -28,6 +28,7 @@
     'stu.dl': 'Download full size', 'stu.allTitle': 'Download every photo of the act:',
     'nav.artist': 'Artist', 'nav.coach': 'Coach',
     'hero.role1': 'Aerial artist · National champion', 'hero.role2': 'Aerial Coach & Mentor',
+    'hero.cta1': 'Watch show reel', 'hero.cta2': 'Book an act', 'hero.cap': 'TAAT National Final 2019 · Static trapeze',
     'hero.strip': "Get in touch and let's create something magical together.",
     'intro.hello': "Hi, I'm Aldana Correa.",
     'intro.p1': 'Aerial artist, Aerial Coach and aerial acrobatics instructor with more than 10 years of experience in aerial disciplines.',
@@ -109,32 +110,9 @@
   const initial = urlLang || saved || (navigator.language?.startsWith('es') ? 'es' : 'en');
   if (initial === 'en') setLang('en');
 
-  // ---------- Hero: las fotos que elegiste en el juego, en tu orden ----------
-  const heroPhotos = ['comp-3791', 'comp-3796', 'comp-3798', 'comp-3799', 'comp-3804', 'comp-3805', 'comp-3806', 'comp-3807', 'comp-3808', 'comp-3809', 'comp-3810', 'comp-3812', 'comp-3813', 'comp-3814', 'comp-3815', 'comp-3816', 'comp-3818', 'comp-3821', 'comp-3822', 'comp-3823', 'comp-3826', 'comp-3827', 'stage-1402', 'stage-1370', 'stage-1413', 'stage-1379', 'stage-1415', 'stage-1401', 'stage-1369', 'stage-1403', 'stage-1371', 'stage-1405', 'studio-3354', 'hoop-studio', 'studio-3331', 'studio-3390', 'studio-3423', 'studio-3426', 'studio-3447'];
-  const wrap = $('.hero-slides');
-  const slides = [wrap.querySelector('img')];
-  heroPhotos.slice(1).forEach(() => { const im = document.createElement('img'); im.alt = ''; wrap.append(im); slides.push(im); });
-  const load = (i) => { const im = slides[i]; if (im && !im.src) { im.src = `img/${heroPhotos[i]}.jpg`; im.classList.toggle('portrait', heroPhotos[i].startsWith('studio') || heroPhotos[i] === 'hoop-studio'); } };
-  load(1);
-  let current = 0, timer;
-  $('.hero-dots')?.remove();
-  function show(i) {
-    load(i); load((i + 1) % slides.length);
-    slides[current].classList.remove('is-on');
-    current = i;
-    slides[current].classList.add('is-on');
-  }
-  const restart = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % slides.length), 5000); };
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
-
-  // Video corto de la competencia en el banner (si el dispositivo lo permite)
+  // ---------- Hero: video corto de la Final TAAT ----------
   const hv = $('.hero-video');
-  const saveData = navigator.connection && navigator.connection.saveData;
-  if (hv && !saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    hv.src = matchMedia('(max-width: 700px)').matches ? hv.dataset.v : hv.dataset.h;
-    hv.addEventListener('playing', () => { clearInterval(timer); hv.classList.add('is-on'); }, { once: true });
-    hv.play().catch(() => {});
-  }
+  if (hv && matchMedia('(prefers-reduced-motion: reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
 
   // Videos de Instagram en las tarjetas de straps y hammock: se reproducen solo cuando se ven
   const dvs = document.querySelectorAll('.disc-video');

@@ -42,20 +42,23 @@
 
 <main id="top">
 
-  <!-- HERO (estilo editorial: panel de vidrio sobre la foto) -->
-  <section class="hero hero-editorial">
-    <div class="hero-slides" aria-hidden="true">
-      <img src="img/comp-3791.jpg" alt="" class="is-on">
-      <video class="hero-video" muted loop playsinline preload="none" poster="video/hero-poster.jpg" data-h="video/hero.mp4" data-v="video/hero-vertical.mp4"></video>
-    </div>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-panel glass-panel">
+  <!-- HERO: texto a la izquierda, video de la Final TAAT a la derecha -->
+  <section class="hero hero-editorial hero-split">
+    <div class="hs-glow" aria-hidden="true"></div>
+    <div class="hs-text">
       <p class="award glass-chip"><span aria-hidden="true">🏆</span> <span data-i18n="hero.award">Campeona nacional TAAT · Clasificada al Mundial 2020</span></p>
       <h1 class="wordmark" aria-label="Aldana Correa"><span class="wm-caps">Aldana</span><span class="wm-script">Correa</span></h1>
       <hr class="hero-rule">
       <p class="hero-roles"><span data-i18n="hero.role1">Artista aérea · Campeona nacional</span><br><span data-i18n="hero.role2">Aerial Coach & Mentora</span></p>
+      <div class="hs-actions">
+        <a href="#reel" class="btn btn-light" data-i18n="hero.cta1">Ver show reel</a>
+        <a href="#booking" class="btn btn-glass" data-i18n="hero.cta2">Contratar un acto</a>
+      </div>
     </div>
-    <div class="hero-dots" role="tablist" aria-label="Fotos"></div>
+    <figure class="hs-media">
+      <video class="hero-video" muted loop playsinline autoplay preload="auto" poster="video/hero-poster.jpg" src="video/hero.mp4" aria-hidden="true"></video>
+      <figcaption data-i18n="hero.cap">Final Nacional TAAT 2019 · Trapecio fijo</figcaption>
+    </figure>
   </section>
   <div class="hero-strip">
     <p data-i18n="hero.strip">Escribime y creemos algo mágico juntos.</p>
