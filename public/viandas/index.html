@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mediodía | Viandas sanas en Córdoba</title>
+<meta name="description" content="Boceto de Auralix Studio para un negocio de viandas saludables en Córdoba.">
+<link rel="icon" href="img/burritobowl.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--t1:#17100d;--t2:#5f534e;--line:#e6dfdc;--caja:#c8371b;--hueco:#a62a11;--borde:#8c210b;--ac:#b83016;--on:#fff;--soft:#fbf0ed}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]){color-scheme:dark;--bg:#000;--t1:#f8f3f1;--t2:#b9aca7;--line:#332b28;--ac:#ff8a6b;--on:#2a0a02;--soft:#1c1210}}
+:root[data-t=dark]{color-scheme:dark;--bg:#000;--t1:#f8f3f1;--t2:#b9aca7;--line:#332b28;--ac:#ff8a6b;--on:#2a0a02;--soft:#1c1210}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--t1);font:500 17px/1.5 "Rethink Sans",system-ui,sans-serif}
+.w{max-width:1200px;margin:auto;padding:0 24px}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;letter-spacing:-.012em;line-height:1.02;text-wrap:balance}h1{font-size:clamp(2.6rem,4.7vw,4.1rem)}h2{font-size:clamp(2rem,4vw,3.2rem)}h3{font-size:1.08rem;line-height:1.25;font-weight:700}
+p{max-width:58ch}.m{color:var(--t2)}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+.b{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--ac);color:var(--on);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.b.s{background:none;color:var(--t1);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.demo{background:var(--soft);font-size:.93rem;text-align:center;padding:9px 20px}.demo a{color:var(--ac);font-weight:700}
+header .w{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{font-weight:800;font-size:1.5rem;letter-spacing:-.015em;color:var(--t1);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:26px}nav a{color:var(--t1);text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{color:var(--ac)}
+#tema{width:48px;padding:0}#tema svg{width:21px;height:21px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding-top:8px;padding-bottom:72px}
+.hero p{margin:22px 0 28px;font-size:1.15rem}.acc{display:flex;gap:12px;flex-wrap:wrap}
+/* la caja */
+.caja{background:var(--caja);border-radius:30px;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;box-shadow:inset 0 0 0 3px var(--borde),0 26px 50px -22px rgba(80,18,4,.55)}
+.h{position:relative;border:0;border-radius:18px;background:var(--hueco);color:#fff;padding:10px 10px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0;box-shadow:inset 0 7px 12px -5px rgba(50,8,0,.65)}
+.h b{font-size:1rem}.h .p{width:min(100%,136px);aspect-ratio:1;display:block;filter:drop-shadow(0 7px 6px rgba(45,7,0,.45))}
+.h .n{font-size:.92rem;line-height:1.25;font-weight:600;min-height:2.5em;display:grid;place-items:center}
+.h[aria-pressed=true]{outline:3px solid #fff;outline-offset:-3px}.h:hover .p{transform:rotate(8deg)}.h .p{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.h:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.cae{animation:cae .55s cubic-bezier(.2,1.25,.4,1) both;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes cae{from{opacity:0;transform:translateY(-70px) scale(1.18) rotate(-14deg)}}
+.et{background:#fff;color:#17100d;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+.et dl{margin:0;font-size:.92rem}.et dl div{display:flex;justify-content:space-between;gap:6px}.et dd{margin:0;font-weight:700}
+.et strong{font-size:clamp(1.3rem,2.3vw,1.8rem);letter-spacing:-.01em;line-height:1;font-weight:800}.et button{min-height:46px;border:0;border-radius:11px;background:#b83016;color:#fff;font-weight:700;width:100%}.et :focus-visible{outline-color:#17100d}
+.op{display:flex;gap:14px 26px;flex-wrap:wrap;margin-top:18px}.seg{display:flex;align-items:center;gap:4px;border:0;padding:0;margin:0}.seg legend{float:left;padding:0 8px 0 0;font-weight:600;color:var(--t2)}
+.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.seg span{display:block;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);font-weight:600}.seg input:checked+span{border-color:var(--ac);color:var(--ac)}.seg input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+/* menú */
+section{padding:76px 0}#menu{border-top:1px solid var(--line)}
+.tira{position:sticky;top:0;z-index:4;background:var(--bg);display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;padding:12px 0;margin:26px 0 8px;border-bottom:1px solid var(--line)}
+.tira button{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px 6px 8px;border-radius:12px;border:1.5px solid transparent;background:none;font-weight:700;text-align:left}.tira img{width:42px;height:42px}#tira .b{background:var(--ac);color:var(--on);padding:0 20px;border:0}.tira [aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.fil{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.platos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px;margin-top:22px}
+.pl{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;border-radius:20px}
+.pl .f{display:grid;place-items:center;background:var(--soft);border-radius:20px;padding:22px;margin-bottom:14px}.pl .f{padding:16px}.pl img{width:168px;max-width:100%;height:auto;aspect-ratio:1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.pl:hover img{transform:rotate(12deg) scale(1.05)}
+.pl[aria-pressed=true] .f{box-shadow:inset 0 0 0 3px var(--ac)}.pl .k{color:var(--t2);font-size:.95rem;margin-top:4px}.pl .d{color:var(--ac);font-weight:700;font-size:.95rem;margin-top:4px}
+/* semana */
+.sem{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:3fr 3fr 1.4fr;border-top:4px solid var(--caja)}.sem li{padding:20px 28px 0 0;position:relative}.sem li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--caja);box-shadow:0 0 0 5px var(--bg)}.sem b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.005em}
+.sem li:last-child{min-width:230px}
+.zona{background:var(--soft);border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+label.l{display:block;font-weight:700;margin-bottom:8px}select,dialog input{width:100%;min-height:52px;border-radius:12px;border:1.5px solid var(--t2);background:var(--bg);padding:0 14px}
+#rz{margin-top:14px;font-weight:600;min-height:3em}
+.preg{display:grid;grid-template-columns:4fr 7fr;gap:48px}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:1.12rem;padding:19px 0}details p{padding:0 0 20px;color:var(--t2)}
+footer{border-top:1px solid var(--line);padding:34px 0 46px}footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--ac);font-weight:700}
+dialog{border:0;border-radius:24px;padding:30px;width:min(520px,calc(100vw - 32px));background:var(--bg);color:var(--t1)}dialog::backdrop{background:rgba(20,6,2,.65)}dialog h2{font-size:1.9rem;margin-bottom:18px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#msj{white-space:pre-wrap;font:inherit;background:var(--soft);border-radius:4px 18px 18px 18px;padding:16px 18px;margin:18px 0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-bottom:60px}.platos{grid-template-columns:repeat(3,minmax(0,1fr))}.zona,.preg{grid-template-columns:1fr;gap:26px}}
+@media(max-width:680px){.w{padding:0 18px}nav{display:none}section{padding:56px 0}.caja{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px;border-radius:26px}.h .p{width:min(100%,116px)}.platos{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.pl .f{padding:14px}.tira{gap:2px}.tira button{flex-direction:column;gap:2px;padding:6px 2px;font-size:.93rem}.tira img{width:36px;height:36px}#tira .b{padding:0 12px;margin-left:4px}#tira .b i{display:none}.sem{grid-template-columns:1fr;border-top:0;border-left:4px solid var(--caja);margin-left:8px}.sem li{padding:0 0 28px 26px}.sem li::before{top:4px;left:-12px}.zona{padding:28px 20px}.dos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Boceto de muestra: la marca, los precios y los valores nutricionales son de ejemplo. <a href="https://auralixstudio.com/">Hecho por Auralix Studio</a></div>
+<header><div class="w"><a class="logo" href="#inicio">Mediodía</a><nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#como">Cómo funciona</a><a href="#zonas">Zonas</a><a href="#dudas">Preguntas</a></nav><button class="b s" id="tema"></button></div></header>
+<main>
+<div class="w hero" id="inicio">
+  <div><h1>Cinco almuerzos sanos en una caja</h1><p>Elegís un plato para cada día y te llega todo junto el lunes, en Córdoba. Al mediodía solo calentás.</p><div class="acc"><a class="b" href="#menu">Elegir mis platos</a><button class="b s" id="azar">Sorprendeme</button></div></div>
+  <div><div class="caja" id="caja" role="group" aria-label="Tu caja de la semana"></div>
+  <div class="op"><fieldset class="seg"><legend>Porción</legend><label><input type="radio" name="t" value="0" checked><span>Regular</span></label><label><input type="radio" name="t" value="1"><span>Grande</span></label></fieldset><fieldset class="seg"><legend>Para</legend><label><input type="radio" name="c" value="1" checked><span>1 persona</span></label><label><input type="radio" name="c" value="2"><span>2 personas</span></label></fieldset></div></div>
+</div>
+<section id="menu"><div class="w"><h2 id="tm" aria-live="polite"></h2><p class="m" style="margin-top:14px">Tocá un plato y pasamos al día siguiente. Podés repetir el que más te guste.</p>
+  <div class="tira" id="tira" role="group" aria-label="Día que estás eligiendo"></div>
+  <fieldset class="seg fil" id="fil"><legend class="m">Ver</legend></fieldset><div class="platos" id="platos"></div></div></section>
+<section id="como" style="padding-top:20px"><div class="w"><h2>Pedís una vez, comés toda la semana</h2><ol class="sem"><li><b>Hasta el jueves a las 20</b><p class="m">Armás la caja y nos mandás el pedido por WhatsApp.</p></li><li><b>El domingo cocinamos</b><p class="m">Compramos solo lo que se pidió, así no se tira comida.</p></li><li><b>El lunes te llega</b><p class="m" id="prox"></p></li></ol></div></section>
+<section id="zonas" style="padding-top:20px"><div class="w"><div class="zona"><div><h2>¿Llegamos a tu barrio?</h2><p class="m" style="margin-top:14px">El envío está incluido en todas las zonas de la lista.</p></div><div><label class="l" for="bz">Tu barrio</label><select id="bz"></select><p id="rz" aria-live="polite"></p></div></div></div></section>
+<section id="dudas" style="padding-top:20px"><div class="w preg"><h2>Antes de pedir</h2><div>
+<details open><summary>¿Cuánto duran los platos?</summary><p>Los de lunes a miércoles van en la heladera. Los de jueves y viernes, al freezer: los pasás a la heladera la noche anterior.</p></details>
+<details><summary>¿Cómo los caliento?</summary><p>En microondas, tres minutos con la tapa apenas abierta. Si tenés horno, quince minutos en una fuente.</p></details>
+<details><summary>¿Tengo que pedir todas las semanas?</summary><p>No. Cada caja es un pedido suelto y no hay suscripción.</p></details>
+<details><summary>¿Y si hay algo que no puedo comer?</summary><p>Escribilo en el pedido y te confirmamos qué platos podemos adaptar antes de que pagues.</p></details></div></div></section>
+</main>
+<footer><div class="w"><span class="logo">Mediodía</span><span class="m">Córdoba, Argentina</span><a href="https://auralixstudio.com/">Quiero una web así</a></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Tu pedido</h2><div class="dos"><div><label class="l" for="nom">Tu nombre</label><input id="nom" autocomplete="given-name"></div><div><label class="l" for="bd">Barrio</label><select id="bd"></select></div></div><div id="msj" aria-label="Mensaje del pedido"></div><p class="m" style="margin-bottom:18px;font-size:.95rem">En la web real, este mensaje se abre listo en el WhatsApp del negocio.</p><div class="acc"><button class="b" id="cop">Copiar pedido</button><button class="b s" id="cer">Seguir eligiendo</button></div></dialog>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes'],
+// id del dibujo, nombre, tipo, kcal, proteína (valores de ejemplo)
+P=[['burritobowl','Bowl de arroz, porotos y palta','v',480,17],['chickencurry','Pollo al curry con arroz','c',460,34],['salmonbowl','Bowl de salmón y palta','p',510,31],['pisto','Pisto de verduras con huevo','v',390,18],['stroganoff','Strogonoff de lomo con arroz','c',520,36],['risotto','Risotto de hongos','v',450,14],['oyakodon','Pollo y huevo sobre arroz','c',470,35],['chickpeacurry','Garbanzos al curry','v',440,18],['poke','Poke de atún y edamame','p',460,32],['seco','Guiso de carne con arroz','c',500,37],['shakshuka','Huevos en salsa de tomate','v',380,21],['tofucurry','Curry de tofu y verduras','v',420,20]],
+PRE=[14500,17500],FIL=[['','Todos'],['v','Vegetarianos'],['c','Con carne'],['p','Con pescado']],
+ZON={'Alberdi':0,'Alta Córdoba':1,'Centro':0,'Cerro de las Rosas':1,'Cofico':1,'General Paz':0,'Güemes':0,'Jardín':0,'Nueva Córdoba':0,'Urca':1,'Villa Belgrano':1};
+let caja=[0,1,3,4,2],act=0,fil='',t=0,c=1;
+const $p=n=>'$'+n.toLocaleString('es-AR'),img=(p,x='')=>`<img src="img/${p[0]}.svg" alt="" width="100" height="100" ${x}>`,kcal=p=>Math.round(p[3]*(t?1.3:1)/10)*10,prot=p=>Math.round(p[4]*(t?1.3:1)),total=()=>PRE[t]*5*c;
+function lunes(){const a=new Date(Date.now()-108e5),d=a.getUTCDay(),tarde=d==5||d==6||d==0||(d==4&&a.getUTCHours()>=20);let n=(8-d)%7||7;if(tarde)n+=7;a.setUTCDate(a.getUTCDate()+n);return a.toLocaleDateString('es-AR',{day:'numeric',month:'long',timeZone:'UTC'})}
+function etiqueta(){const m=f=>Math.round(caja.reduce((s,i)=>s+f(P[i]),0)/5);$('#et').innerHTML=`<dl><div><dt>Por plato</dt><dd>${m(kcal)} kcal</dd></div><div><dt>Proteína</dt><dd>${m(prot)} g</dd></div><div><dt>Platos</dt><dd>${5*c}</dd></div></dl><strong>${$p(total())}</strong><button id="ped">Pedir</button>`;$('#ped').onclick=abrir}
+function hueco(i,anima){const b=$(`#caja [data-d="${i}"]`),p=P[caja[i]];b.setAttribute('aria-label',`${DIAS[i]}: ${p[1]}. Cambiar`);b.innerHTML=`<b>${DIAS[i]}</b><span class="p">${img(p,`style="width:100%;height:100%;--i:${anima=='todo'?i:0}" class="${anima?'cae':''}"`)}</span><span class="n">${p[1]}</span>`}
+function marca(){$$('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==act));$('#tm').textContent=`¿Qué comés el ${DIAS[act].toLowerCase()}?`}
+function tira(){$('#tira').innerHTML=DIAS.map((d,i)=>`<button data-d="${i}" aria-label="${d}: ${P[caja[i]][1]}">${img(P[caja[i]])}<span>${d.slice(0,3)}</span></button>`).join('')+`<button class="b" id="ped2"><span>Pedir<i style="font-style:normal"> ${$p(total())}</i></span></button>`;$('#ped2').onclick=abrir}
+function platos(){$('#platos').innerHTML=P.map((p,i)=>fil&&p[2]!=fil?'':`<button class="pl" data-p="${i}" aria-pressed="${caja[act]==i}"><span class="f">${img(p,'loading="lazy"')}</span><h3>${p[1]}</h3><span class="k">${kcal(p)} kcal, ${prot(p)} g de proteína</span><span class="d">${caja.map((x,d)=>x==i?DIAS[d]:'').filter(Boolean).join(', ')}</span></button>`).join('')}
+function todo(){tira();platos();etiqueta();marca()}
+$('#caja').innerHTML=DIAS.map((d,i)=>`<button class="h" data-d="${i}"></button>`).join('')+'<div class="et" id="et"></div>';DIAS.forEach((_,i)=>hueco(i,'todo'));
+$('#fil').insertAdjacentHTML('beforeend',FIL.map(([v,n],i)=>`<label><input type="radio" name="f" value="${v}" ${i?'':'checked'}><span>${n}</span></label>`).join(''));
+document.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),p=e.target.closest('[data-p]');
+ if(d){act=+d.dataset.d;const enCaja=d.closest('#caja');platos();marca();if(enCaja)$('#menu').scrollIntoView()}
+ if(p){const i=+p.dataset.p;caja[act]=i;hueco(act,1);act=(act+1)%5;todo();$(`[data-p="${i}"]`)?.focus({preventScroll:true})}});
+$('#azar').onclick=()=>{const a=P.map((_,i)=>i);for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}caja=a.slice(0,5);DIAS.forEach((_,i)=>hueco(i,'todo'));todo()};
+document.addEventListener('change',e=>{const n=e.target.name,v=e.target.value;if(n=='t')t=+v;if(n=='c')c=+v;if(n=='f')fil=v;if('tcf'.includes(n)&&n){platos();tira();etiqueta();marca()}});
+const ops='<option value="">Elegí tu barrio</option>'+Object.keys(ZON).map(z=>`<option>${z}</option>`).join('')+'<option value="otro">Otro barrio</option>';$('#bz').innerHTML=$('#bd').innerHTML=ops;
+$('#bz').onchange=e=>{const z=e.target.value;$('#bd').value=z;$('#rz').textContent=!z?'':z=='otro'?'Todavía no llegamos, pero podés retirar tu caja en Güemes.':`Sí. Entregamos en ${z} los lunes, ${ZON[z]?'de 14 a 18':'de 9 a 13'}.`};
+function msj(){const z=$('#bd').value,n=$('#nom').value.trim();$('#msj').textContent=`Hola${n?', soy '+n:''}. Quiero la caja del lunes ${lunes()}:\n\n${DIAS.map((d,i)=>`${d}: ${P[caja[i]][1]}`).join('\n')}\n\nPorción ${t?'grande':'regular'}, para ${c} ${c>1?'personas':'persona'}${z?`\n${z=='otro'?'Retiro en Güemes':'Barrio: '+z}`:''}\nTotal: ${$p(total())}`}
+function abrir(){msj();$('#cop').textContent='Copiar pedido';$('#dlg').showModal()}
+$('#nom').oninput=$('#bd').onchange=msj;$('#cer').onclick=()=>$('#dlg').close();$('#dlg').onclick=e=>{if(e.target==$('#dlg'))$('#dlg').close()};
+$('#cop').onclick=async()=>{try{await navigator.clipboard.writeText($('#msj').textContent);$('#cop').textContent='Copiado'}catch{$('#cop').textContent='Seleccioná el texto y copialo'}};
+$('#prox').textContent=`Si pedís ahora, tu caja sale el lunes ${lunes()}.`;
+const SOL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>',LUNA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>';
+const pon=x=>{document.documentElement.dataset.t=x;$('#tema').innerHTML=x=='dark'?SOL:LUNA;$('#tema').setAttribute('aria-label',x=='dark'?'Pasar a modo claro':'Pasar a modo oscuro')};let g;try{g=localStorage.getItem('mediodia-tema')}catch{}pon(g||'light');
+$('#tema').onclick=()=>{const x=document.documentElement.dataset.t=='dark'?'light':'dark';pon(x);try{localStorage.setItem('mediodia-tema',x)}catch{}};
+todo();
+})();
+</script>
+</body>
+</html>
