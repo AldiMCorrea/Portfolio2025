@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Morfi Listo | Identidad de marca</title><link rel="icon" href="logos/morfi-listo-plato-icono.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--t1:#17100d;--t2:#5f534e;--line:#e6dfdc;--r:#c8371b;--ac:#b83016;--on:#fff;--soft:#fbf0ed}
+:root[data-t=dark]{color-scheme:dark;--bg:#000;--t1:#f8f3f1;--t2:#b9aca7;--line:#332b28;--ac:#ff8a6b;--on:#2a0a02;--soft:#1c1210}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t1);font:500 17px/1.5 "Rethink Sans",system-ui,sans-serif}
+.w{max-width:1160px;margin:auto;padding:0 24px}h1,h2,h3,p{margin:0}h2{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800;letter-spacing:-.012em;line-height:1.05;text-wrap:balance}h3{font-size:1.2rem;font-weight:700}
+p{max-width:62ch}.m{color:var(--t2)}section{padding:72px 0 0}h2+p{margin-top:14px}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.tapa{background:var(--r);color:#fff;padding:24px 0 64px}.tapa .top{display:flex;justify-content:space-between;align-items:center}.tapa button{background:none;border-color:#ffffff80}.tapa :focus-visible{outline-color:#fff}
+.tapa .lg{padding:72px 0 40px}.tapa .lg svg{width:min(100%,900px);display:block}.tapa p{font-size:1.35rem;font-weight:600;max-width:34ch;line-height:1.35}
+.tabla{overflow-x:auto;margin-top:26px}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;vertical-align:top;padding:16px 20px 16px 0;border-bottom:1px solid var(--line)}th{color:var(--t2);font-weight:600;font-size:.95rem}td:first-child{font-weight:800;font-size:1.2rem;white-space:nowrap}tr.g td:first-child{color:var(--ac)}
+.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.op{display:block;text-align:left;padding:0;border-radius:22px;overflow:hidden;font-weight:500;height:100%}.op[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.op .v{display:grid;place-items:center;height:170px;padding:0 34px;background:#fff}.op .v svg{width:100%;max-height:74px}.op .v{padding:0 26px!important}.op .t{padding:20px 22px 24px;border-top:1px solid var(--line);display:block}.op .t b{display:block;font-size:1.2rem;font-weight:800;margin-bottom:6px}
+.apl{display:grid;grid-template-columns:7fr 5fr;gap:18px;margin-top:28px}.x{border-radius:24px;overflow:hidden;min-height:360px;position:relative;display:grid;place-items:center;background:var(--soft)}
+.x figcaption{position:absolute;left:22px;bottom:16px;font-size:.95rem;font-weight:600;color:var(--t2)}figure{margin:0}
+.bandeja{margin-bottom:28px;width:min(82%,370px);aspect-ratio:1.55;background:#a62a11;border-radius:30px;padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;box-shadow:0 26px 44px -20px #3c0c0099,inset 0 0 0 4px #8c210b}.bandeja>img{width:100%;height:100%;object-fit:contain;padding:6px;background:#8f230d;border-radius:16px;min-height:0;min-width:0}
+.faja{position:absolute;inset:-9px 27%;background:#fff;border-radius:6px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 9%;box-shadow:0 10px 22px #3c0c0066;color:#17100d;text-align:center;font-weight:700;font-size:.95rem;line-height:1.25}.faja svg{width:100%;max-height:120px}.bolsa span{display:block;margin:auto}
+.cel{width:min(80%,310px);background:#fff;color:#17100d;border-radius:20px;overflow:hidden;box-shadow:0 18px 36px -18px #3c0c0080;margin-bottom:26px}.cel .c{display:flex;gap:12px;align-items:center;padding:14px;border-bottom:1px solid #e6dfdc;font-weight:700;line-height:1.2}.cel .c svg{width:48px;height:48px;border-radius:50%;flex:none}.cel small{display:block;font-weight:500;color:#5f534e;font-size:.9rem}.cel p{background:#fbf0ed;border-radius:4px 14px 14px;margin:14px;padding:12px 14px;font-size:.97rem}
+.bolsa{width:184px;height:200px;background:var(--r);position:relative;border-radius:4px 4px 10px 10px;display:grid;place-items:center;padding:24px;box-shadow:0 20px 34px -18px #3c0c00a0}.bolsa::before{content:"";position:absolute;top:-46px;left:52px;width:80px;height:50px;border:7px solid #8c210b;border-bottom:0;border-radius:44px 44px 0 0}.bolsa svg{width:100%}
+.neg{background:#000}.neg svg{width:62%}.neg figcaption{color:#b9aca7}
+.col{display:grid;grid-template-columns:4fr 2fr 2fr;gap:0;margin-top:28px;border-radius:24px;overflow:hidden;border:1px solid var(--line)}.col div{padding:24px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.35}.col b{font-size:1.15rem}
+.com{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:20px}.com span{display:flex;align-items:center;gap:10px}.com i{width:30px;height:30px;border-radius:50%;border:1px solid #0002}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:26px}.mu{font-size:clamp(2.4rem,5.5vw,4rem);font-weight:800;line-height:1.02;letter-spacing:-.012em}
+.voz{margin:0;display:grid;gap:18px}.voz dt{color:var(--t2);font-weight:600}.voz dd{margin:2px 0 0;font-size:1.25rem;font-weight:700;line-height:1.3}
+ul{padding-left:20px;margin:14px 0 0}li{margin:7px 0}footer{margin-top:72px;border-top:1px solid var(--line);padding:26px 0 44px}a{color:var(--ac);font-weight:700}
+@media(max-width:820px){.ops,.apl,.dos{grid-template-columns:minmax(0,1fr)}.dos{gap:30px}.col{grid-template-columns:1fr}.col div{min-height:120px}section{padding-top:56px}.w{padding:0 18px}.tapa .lg{padding:52px 0 30px}.faja{inset:-9px 22%;font-size:.93rem}}
+</style></head><body>
+<div class="tapa"><div class="w"><div class="top"><b>Identidad de marca</b><button id="tema">Modo oscuro</button></div><div class="lg" data-l="blanco"></div><p>El almuerzo sano de toda la semana, ya hecho. Vos solo calentás.</p></div></div>
+<main class="w">
+<section><h2>Por qué Morfi Listo</h2><p>"Morfi" es comida en criollo: cercano, con humor y sin vueltas. "Listo" promete lo que la gente compra, que es no tener que cocinar. Y también es lo que decís cuando algo ya está resuelto.</p>
+<div class="tabla"><table><thead><tr><th>Nombre</th><th>A favor</th><th>En contra</th><th>Dominio</th></tr></thead><tbody>
+<tr class="g"><td>Morfi Listo</td><td>Se entiende en un segundo y no se parece a Nutrimix. El "listo" ya trae su propio símbolo.</td><td>No dice "sano", así que lo tiene que decir la bajada.</td><td>.com libre<br>.com.ar libre</td></tr>
+<tr><td>Morfi Sano</td><td>Dice comida y salud, sin explicar nada.</td><td>"Sano" lo usan muchas marcas del rubro.</td><td>.com libre<br>.com.ar libre</td></tr>
+<tr><td>MorfiBox</td><td>Corto y moderno. Nombra la caja.</td><td>Mezcla criollo con inglés.</td><td>.com libre<br>.com.ar libre</td></tr>
+<tr><td>Morfeli</td><td>Palabra propia, fácil de hacer única.</td><td>Hay que explicarla.</td><td>.com libre<br>.com.ar libre</td></tr></tbody></table></div>
+<p class="m" style="margin-top:16px">Dominios consultados el 23 de diciembre de 2026. En una búsqueda rápida no apareció otro negocio llamado Morfi Listo, aunque "morfi" sí lo usan otras marcas de comida. Falta revisar INPI e Instagram antes de usarlo.</p></section>
+<section><h2>Tres logos posibles</h2><p>Tocá uno y mirá cómo cambia en la caja, el chat y la bolsa. Las letras están dibujadas a medida.</p><div class="ops" id="ops"></div>
+<div class="apl"><figure class="x"><div class="bandeja" id="ban"><div class="faja"><span data-l="apilado-color"></span><span>Tus viandas de la semana</span></div></div><figcaption>Faja de la caja</figcaption></figure>
+<figure class="x"><div class="cel"><div class="c"><span data-l="icono" style="display:flex"></span><span>Morfi Listo<small>Viandas en Córdoba</small></span></div><p>¡Hola! Tu caja del lunes ya está confirmada. Te la llevamos de 9 a 13.</p></div><figcaption>Perfil de WhatsApp</figcaption></figure>
+<figure class="x neg"><span data-l="oscuro" style="display:contents"></span><figcaption>Sobre negro</figcaption></figure>
+<figure class="x"><div class="bolsa" style="margin:20px 0 28px"><span data-l="apilado-blanco" style="width:76%"></span></div><figcaption>Bolsa de entrega</figcaption></figure></div></section>
+<section><h2>Un solo color de marca</h2><p>El rojo tomate manda. Los otros colores aparecen solo en la comida, para que los platos se luzcan.</p>
+<div class="col"><div style="background:#c8371b;color:#fff"><b>Tomate</b>#C8371B</div><div style="background:#17100d;color:#fff"><b>Tinta</b>#17100D</div><div style="background:#fff;color:#17100d"><b>Blanco</b>#FFFFFF</div></div>
+<div class="com" aria-label="Colores de la comida"><span><i style="background:#e2ae2a"></i>Curry #E2AE2A</span><span><i style="background:#8a9b45"></i>Palta #8A9B45</span><span><i style="background:#fdfaf0"></i>Arroz #FDFAF0</span><span><i style="background:#344670"></i>Loza #344670</span></div></section>
+<section><h2>Letra y voz</h2><div class="dos"><div><p class="mu">Tu semana, lista</p><p style="margin-top:18px">Rethink Sans: 800 para títulos, 500 para textos. Es gratis y acompaña las curvas del logo.</p></div>
+<dl class="voz"><div><dt>Bajada</dt><dd>Viandas sanas de lunes a viernes</dd></div><div><dt>Para redes</dt><dd>¿Miércoles sin ganas de cocinar? Morfi listo.</dd></div><div><dt>En la caja</dt><dd>Abrí, calentá, comé.</dd></div><div><dt>Cuando algo sale mal</dt><dd>Hoy llegamos tarde. Tu caja está en camino y la tenés antes de las 14.</dd></div></dl></div></section>
+<section><h2>Cómo usarlo</h2><div class="dos"><div><h3>Sí</h3><ul><li>Escribir Morfi Listo con dos mayúsculas en los textos. El logo va siempre en minúscula.</li><li>Dejar alrededor un espacio igual al alto de la "o".</li><li>Acompañarlo con "viandas sanas" cuando alguien lo ve por primera vez.</li></ul></div><div><h3>No</h3><ul><li>Cambiar el rojo por otro color según la ocasión.</li><li>Ponerlo sobre una foto cargada: usar la versión sobre rojo.</li><li>Usar el logo completo a menos de 110 px de ancho. Ahí va el ícono.</li></ul></div></div></section>
+</main><footer class="w"><p class="m">Propuesta de muestra de <a href="https://auralixstudio.com/">Auralix Studio</a>. <a href="../">Ver el boceto de la web</a></p></footer>
+<script src="logos.js"></script><script>
+(()=>{const $=s=>document.querySelector(s),T={plato:['El plato listo','La última "o" es un plato con un tilde: comida y "ya está" en un solo dibujo. Es el que recomiendo.'],caja:['La caja','Los cinco platos y el tilde en el sexto hueco. Cuenta el producto, pero pierde detalle en chiquito.'],vapor:['Calentito','Los puntos de las íes son vapor. Muy rico, aunque una fuente humeante la usan muchos.']};
+$('#ops').innerHTML=Object.keys(T).map(k=>`<button class="op" data-k="${k}"><span class="v">${LOGOS[k].color}</span><span class="t"><b>${T[k][0]}</b>${T[k][1]}</span></button>`).join('');
+$('#ban').insertAdjacentHTML('afterbegin',['burritobowl','chickencurry','pisto','stroganoff','salmonbowl','risotto'].map(f=>`<img src="../img/${f}.svg" alt="">`).join(''));
+const pon=k=>{document.querySelectorAll('[data-l]').forEach(e=>e.innerHTML=LOGOS[k][e.dataset.l]);document.querySelectorAll('.op').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))};
+$('#ops').onclick=e=>{const b=e.target.closest('.op');if(b)pon(b.dataset.k)};pon('plato');
+$('#tema').onclick=()=>{const d=document.documentElement,o=d.dataset.t=='dark';d.dataset.t=o?'light':'dark';$('#tema').textContent=o?'Modo oscuro':'Modo claro'}})();
+</script></body></html>

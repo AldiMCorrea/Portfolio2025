@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Mediodía | Viandas sanas en Córdoba</title>
+<title>Morfi Listo | Viandas sanas en Córdoba</title>
 <meta name="description" content="Boceto de Auralix Studio para un negocio de viandas saludables en Córdoba.">
-<link rel="icon" href="img/burritobowl.svg" type="image/svg+xml">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +24,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 .demo{background:var(--soft);font-size:.93rem;text-align:center;padding:9px 20px}.demo a{color:var(--ac);font-weight:700}
 header .w{display:flex;align-items:center;gap:28px;min-height:68px}
-.logo{font-weight:800;font-size:1.5rem;letter-spacing:-.015em;color:var(--t1);text-decoration:none;margin-right:auto}
+.logo{font-weight:800;font-size:1.5rem;letter-spacing:-.015em;color:var(--t1);text-decoration:none;margin-right:auto}.logo svg{display:block;height:31px;width:auto}footer .logo{margin:0}
 nav{display:flex;gap:26px}nav a{color:var(--t1);text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{color:var(--ac)}
 #tema{width:48px;padding:0}#tema svg{width:21px;height:21px}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding-top:8px;padding-bottom:72px}
@@ -70,10 +70,10 @@ dialog{border:0;border-radius:24px;padding:30px;width:min(520px,calc(100vw - 32p
 </head>
 <body>
 <div class="demo">Boceto de muestra: la marca, los precios y los valores nutricionales son de ejemplo. <a href="https://auralixstudio.com/">Hecho por Auralix Studio</a></div>
-<header><div class="w"><a class="logo" href="#inicio">Mediodía</a><nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#como">Cómo funciona</a><a href="#zonas">Zonas</a><a href="#dudas">Preguntas</a></nav><button class="b s" id="tema"></button></div></header>
+<header><div class="w"><a class="logo" href="#inicio" aria-label="Morfi Listo, inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 857 158" role="img" aria-label="Morfi Listo"><g transform="translate(0 0)"><path d="M12 150V50M12 94a32 32 0 0 1 64 0V150M76 94a32 32 0 0 1 64 0V150" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(168 0)"><circle cx="50" cy="100" r="38" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(284 0)"><path d="M12 150V50M12 100A38 38 0 0 1 50 62H60" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(346 0)"><path d="M30 150V42A26 26 0 0 1 56 16H66M2 62H62" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(420 0)"><path d="M14 50V150" fill="none" stroke="currentColor" stroke-width="24"/><circle cx="14" cy="17" r="15" fill="currentColor"/></g><g transform="translate(502 0) scale(1)"><g transform="translate(0 0)"><path d="M12 2V150" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(48 0)"><path d="M14 50V150" fill="none" stroke="currentColor" stroke-width="24"/><circle cx="14" cy="17" r="15" fill="currentColor"/></g><g transform="translate(90 0)"><path d="M73 80C69 67 57 62 43 62 27 62 15 69 15 81 15 94 28 97 43 100 59 103 72 107 72 120 72 132 59 138 43 138 28 138 15 132 11 119" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(178 0)"><path d="M30 18V112A26 26 0 0 0 56 138H66M2 62H62" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(255 0)"><circle cx="50" cy="100" r="40" fill="none" stroke="var(--ac)" stroke-width="20"/><path d="M36 101L47 112 65 90" fill="none" stroke="var(--ac)" stroke-width="10"/></g></g></svg></a><nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#como">Cómo funciona</a><a href="#zonas">Zonas</a><a href="#dudas">Preguntas</a></nav><button class="b s" id="tema"></button></div></header>
 <main>
 <div class="w hero" id="inicio">
-  <div><h1>Cinco almuerzos sanos en una caja</h1><p>Elegís un plato para cada día y te llega todo junto el lunes, en Córdoba. Al mediodía solo calentás.</p><div class="acc"><a class="b" href="#menu">Elegir mis platos</a><button class="b s" id="azar">Sorprendeme</button></div></div>
+  <div><h1>Tu semana de almuerzos sanos, lista</h1><p>Elegís cinco platos y te llegan juntos en una caja el lunes, en Córdoba. Vos solo calentás.</p><div class="acc"><a class="b" href="#menu">Elegir mis platos</a><button class="b s" id="azar">Sorprendeme</button></div></div>
   <div><div class="caja" id="caja" role="group" aria-label="Tu caja de la semana"></div>
   <div class="op"><fieldset class="seg"><legend>Porción</legend><label><input type="radio" name="t" value="0" checked><span>Regular</span></label><label><input type="radio" name="t" value="1"><span>Grande</span></label></fieldset><fieldset class="seg"><legend>Para</legend><label><input type="radio" name="c" value="1" checked><span>1 persona</span></label><label><input type="radio" name="c" value="2"><span>2 personas</span></label></fieldset></div></div>
 </div>
@@ -88,8 +88,8 @@ dialog{border:0;border-radius:24px;padding:30px;width:min(520px,calc(100vw - 32p
 <details><summary>¿Tengo que pedir todas las semanas?</summary><p>No. Cada caja es un pedido suelto y no hay suscripción.</p></details>
 <details><summary>¿Y si hay algo que no puedo comer?</summary><p>Escribilo en el pedido y te confirmamos qué platos podemos adaptar antes de que pagues.</p></details></div></div></section>
 </main>
-<footer><div class="w"><span class="logo">Mediodía</span><span class="m">Córdoba, Argentina</span><a href="https://auralixstudio.com/">Quiero una web así</a></div></footer>
-<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Tu pedido</h2><div class="dos"><div><label class="l" for="nom">Tu nombre</label><input id="nom" autocomplete="given-name"></div><div><label class="l" for="bd">Barrio</label><select id="bd"></select></div></div><div id="msj" aria-label="Mensaje del pedido"></div><p class="m" style="margin-bottom:18px;font-size:.95rem">En la web real, este mensaje se abre listo en el WhatsApp del negocio.</p><div class="acc"><button class="b" id="cop">Copiar pedido</button><button class="b s" id="cer">Seguir eligiendo</button></div></dialog>
+<footer><div class="w"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 857 158" role="img" aria-label="Morfi Listo"><g transform="translate(0 0)"><path d="M12 150V50M12 94a32 32 0 0 1 64 0V150M76 94a32 32 0 0 1 64 0V150" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(168 0)"><circle cx="50" cy="100" r="38" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(284 0)"><path d="M12 150V50M12 100A38 38 0 0 1 50 62H60" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(346 0)"><path d="M30 150V42A26 26 0 0 1 56 16H66M2 62H62" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(420 0)"><path d="M14 50V150" fill="none" stroke="currentColor" stroke-width="24"/><circle cx="14" cy="17" r="15" fill="currentColor"/></g><g transform="translate(502 0) scale(1)"><g transform="translate(0 0)"><path d="M12 2V150" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(48 0)"><path d="M14 50V150" fill="none" stroke="currentColor" stroke-width="24"/><circle cx="14" cy="17" r="15" fill="currentColor"/></g><g transform="translate(90 0)"><path d="M73 80C69 67 57 62 43 62 27 62 15 69 15 81 15 94 28 97 43 100 59 103 72 107 72 120 72 132 59 138 43 138 28 138 15 132 11 119" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(178 0)"><path d="M30 18V112A26 26 0 0 0 56 138H66M2 62H62" fill="none" stroke="currentColor" stroke-width="24"/></g><g transform="translate(255 0)"><circle cx="50" cy="100" r="40" fill="none" stroke="var(--ac)" stroke-width="20"/><path d="M36 101L47 112 65 90" fill="none" stroke="var(--ac)" stroke-width="10"/></g></g></svg></span><span class="m">Córdoba, Argentina</span><a href="marca/">Ver la marca</a><a href="https://auralixstudio.com/">Quiero una web así</a></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Listo, este es tu pedido</h2><div class="dos"><div><label class="l" for="nom">Tu nombre</label><input id="nom" autocomplete="given-name"></div><div><label class="l" for="bd">Barrio</label><select id="bd"></select></div></div><div id="msj" aria-label="Mensaje del pedido"></div><p class="m" style="margin-bottom:18px;font-size:.95rem">En la web real, este mensaje se abre listo en el WhatsApp del negocio.</p><div class="acc"><button class="b" id="cop">Copiar pedido</button><button class="b s" id="cer">Seguir eligiendo</button></div></dialog>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes'],
@@ -115,14 +115,14 @@ $('#azar').onclick=()=>{const a=P.map((_,i)=>i);for(let i=a.length-1;i;i--){cons
 document.addEventListener('change',e=>{const n=e.target.name,v=e.target.value;if(n=='t')t=+v;if(n=='c')c=+v;if(n=='f')fil=v;if('tcf'.includes(n)&&n){platos();tira();etiqueta();marca()}});
 const ops='<option value="">Elegí tu barrio</option>'+Object.keys(ZON).map(z=>`<option>${z}</option>`).join('')+'<option value="otro">Otro barrio</option>';$('#bz').innerHTML=$('#bd').innerHTML=ops;
 $('#bz').onchange=e=>{const z=e.target.value;$('#bd').value=z;$('#rz').textContent=!z?'':z=='otro'?'Todavía no llegamos, pero podés retirar tu caja en Güemes.':`Sí. Entregamos en ${z} los lunes, ${ZON[z]?'de 14 a 18':'de 9 a 13'}.`};
-function msj(){const z=$('#bd').value,n=$('#nom').value.trim();$('#msj').textContent=`Hola${n?', soy '+n:''}. Quiero la caja del lunes ${lunes()}:\n\n${DIAS.map((d,i)=>`${d}: ${P[caja[i]][1]}`).join('\n')}\n\nPorción ${t?'grande':'regular'}, para ${c} ${c>1?'personas':'persona'}${z?`\n${z=='otro'?'Retiro en Güemes':'Barrio: '+z}`:''}\nTotal: ${$p(total())}`}
+function msj(){const z=$('#bd').value,n=$('#nom').value.trim();$('#msj').textContent=`Hola Morfi Listo${n?', soy '+n:''}. Quiero la caja del lunes ${lunes()}:\n\n${DIAS.map((d,i)=>`${d}: ${P[caja[i]][1]}`).join('\n')}\n\nPorción ${t?'grande':'regular'}, para ${c} ${c>1?'personas':'persona'}${z?`\n${z=='otro'?'Retiro en Güemes':'Barrio: '+z}`:''}\nTotal: ${$p(total())}`}
 function abrir(){msj();$('#cop').textContent='Copiar pedido';$('#dlg').showModal()}
 $('#nom').oninput=$('#bd').onchange=msj;$('#cer').onclick=()=>$('#dlg').close();$('#dlg').onclick=e=>{if(e.target==$('#dlg'))$('#dlg').close()};
 $('#cop').onclick=async()=>{try{await navigator.clipboard.writeText($('#msj').textContent);$('#cop').textContent='Copiado'}catch{$('#cop').textContent='Seleccioná el texto y copialo'}};
 $('#prox').textContent=`Si pedís ahora, tu caja sale el lunes ${lunes()}.`;
 const SOL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>',LUNA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>';
-const pon=x=>{document.documentElement.dataset.t=x;$('#tema').innerHTML=x=='dark'?SOL:LUNA;$('#tema').setAttribute('aria-label',x=='dark'?'Pasar a modo claro':'Pasar a modo oscuro')};let g;try{g=localStorage.getItem('mediodia-tema')}catch{}pon(g||'light');
-$('#tema').onclick=()=>{const x=document.documentElement.dataset.t=='dark'?'light':'dark';pon(x);try{localStorage.setItem('mediodia-tema',x)}catch{}};
+const pon=x=>{document.documentElement.dataset.t=x;$('#tema').innerHTML=x=='dark'?SOL:LUNA;$('#tema').setAttribute('aria-label',x=='dark'?'Pasar a modo claro':'Pasar a modo oscuro')};let g;try{g=localStorage.getItem('morfilisto-tema')}catch{}pon(g||'light');
+$('#tema').onclick=()=>{const x=document.documentElement.dataset.t=='dark'?'light':'dark';pon(x);try{localStorage.setItem('morfilisto-tema',x)}catch{}};
 todo();
 })();
 </script>
