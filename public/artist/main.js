@@ -110,6 +110,14 @@
   const initial = urlLang || saved || (navigator.language?.startsWith('es') ? 'es' : 'en');
   if (initial === 'en') setLang('en');
 
+  // ---------- Modo claro / oscuro ----------
+  const tt = $('#theme-toggle');
+  const paintTheme = () => { const light = document.documentElement.dataset.theme === 'light'; tt.setAttribute('aria-label', light ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'); };
+  if (tt) { paintTheme(); tt.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next; try { localStorage.setItem('aldi-theme', next); } catch (e) {} paintTheme();
+  }); }
+
   // ---------- Hero: video corto de la Final TAAT ----------
   const hv = $('.hero-video');
   if (hv) {

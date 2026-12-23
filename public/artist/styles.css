@@ -398,3 +398,54 @@ h1 { margin-bottom: 26px; }
   .hero-split .wordmark .wm-caps, .hero-split .wordmark .wm-script { font-size: clamp(2.6rem, 5.4vw, 5.2rem); }
   .hs-bg video { object-position: 50% 20%; }
 }
+
+/* ---------- Botón de tema ---------- */
+.theme-toggle { width: 38px; height: 38px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; color: var(--ink-2); background: rgb(255 255 255 / .06); transition: color .2s, background .2s; }
+.theme-toggle:hover { color: var(--ink); background: rgb(255 255 255 / .14); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .i-moon { display: none; }
+html[data-theme="light"] .theme-toggle .i-sun { display: none; }
+html[data-theme="light"] .theme-toggle .i-moon { display: block; }
+
+/* ================= MODO CLARO ================= */
+html[data-theme="light"] {
+  --bg: #f5f1ea;
+  --ink: #1d1922;
+  --ink-2: rgb(29 25 34 / .74);
+  --ink-3: rgb(29 25 34 / .52);
+  --violet: #6b4fd8;
+  --gold: #a9741c;
+  --g: 255 255 255;
+  --a: .55;
+  --spec: .9;
+  --hl: .5;
+}
+html[data-theme="light"] body { background: var(--bg); }
+html[data-theme="light"] .ambient span { opacity: .10; filter: blur(110px); }
+html[data-theme="light"] .ambient span:nth-child(3) { opacity: .06; }
+html[data-theme="light"] .glass-panel, html[data-theme="light"] .glass-card, html[data-theme="light"] .glass-chip, html[data-theme="light"] .btn-glass {
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .9), 0 0 0 1px rgb(29 25 34 / .08), 0 18px 40px -24px rgb(60 40 80 / .35); }
+html[data-theme="light"] h2 em, html[data-theme="light"] h1 em { background: none; color: #7a4a8c; -webkit-text-fill-color: currentColor; }
+html[data-theme="light"] .btn-light { color: #fff; background: #1d1922; box-shadow: 0 10px 24px -14px rgb(29 25 34 / .6); }
+html[data-theme="light"] .filters button[aria-pressed="true"] { background: #1d1922; color: #fff; }
+html[data-theme="light"] .lang { background: rgb(29 25 34 / .06); }
+html[data-theme="light"] .lang button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .1); }
+html[data-theme="light"] .theme-toggle { background: rgb(29 25 34 / .06); }
+html[data-theme="light"] .award, html[data-theme="light"] .award span { color: var(--gold); }
+html[data-theme="light"] input, html[data-theme="light"] select, html[data-theme="light"] textarea { color: var(--ink); background: rgb(255 255 255 / .7); border-color: rgb(29 25 34 / .14); }
+html[data-theme="light"] ::selection { color: #fff; }
+/* Fondos con foto: en claro se ven como una foto suave de fondo */
+html[data-theme="light"] .acts-bg img, html[data-theme="light"] .booking-bg img { opacity: .22; filter: grayscale(.4); }
+/* El banner sigue oscuro (es un video de escenario): texto claro siempre */
+html[data-theme="light"] .hero-split { --ink: #f4f1f8; --ink-2: rgb(244 241 248 / .78); --ink-3: rgb(244 241 248 / .55); --gold: #f3c77a; --a: .08; --spec: .5; --hl: .16; color: var(--ink); }
+html[data-theme="light"] .hero-split .btn-light { color: #0b0a12; background: linear-gradient(#fff, #e6e1ee); }
+html[data-theme="light"] .hero-split .glass-chip, html[data-theme="light"] .hero-split .btn-glass { box-shadow: inset 0 1px 1px rgb(255 255 255 / .4), 0 0 0 .5px rgb(255 255 255 / .2); }
+@media (min-width: 761px) {
+  html[data-theme="light"] .hero-split::before { background: linear-gradient(180deg, rgb(7 6 11 / .55) 0%, transparent 18%), linear-gradient(180deg, transparent 45%, rgb(7 6 11 / .85) 88%, rgb(7 6 11 / .9) 100%); }
+}
+@media (max-width: 760px) {
+  html[data-theme="light"] .hero-split::before { background: linear-gradient(transparent 25%, rgb(7 6 11 / .6) 50%, rgb(7 6 11 / .95) 85%); }
+}
+/* Tarjetas de disciplinas con foto: texto claro sobre la foto */
+html[data-theme="light"] .disc { --ink: #f4f1f8; --ink-2: rgb(244 241 248 / .8); color: var(--ink); }
+html[data-theme="light"] .nav { --a: .74; }
