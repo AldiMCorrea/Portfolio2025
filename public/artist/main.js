@@ -102,25 +102,22 @@
   const initial = urlLang || saved || (navigator.language?.startsWith('es') ? 'es' : 'en');
   if (initial === 'en') setLang('en');
 
-  // ---------- Hero: fotos que se alternan ----------
-  const slides = $$('.hero-slides img');
-  const dots = $('.hero-dots');
+  // ---------- Hero: las fotos que elegiste en el juego, en tu orden ----------
+  const heroPhotos = ['comp-3791', 'comp-3796', 'comp-3798', 'comp-3799', 'comp-3804', 'comp-3805', 'comp-3806', 'comp-3807', 'comp-3808', 'comp-3809', 'comp-3810', 'comp-3812', 'comp-3813', 'comp-3814', 'comp-3815', 'comp-3816', 'comp-3818', 'comp-3821', 'comp-3822', 'comp-3823', 'comp-3826', 'comp-3827', 'stage-1402', 'stage-1370', 'stage-1413', 'stage-1379', 'stage-1415', 'stage-1401', 'stage-1369', 'stage-1403', 'stage-1371', 'stage-1405', 'studio-3354', 'hoop-studio', 'studio-3331', 'studio-3390', 'studio-3423', 'studio-3426', 'studio-3447'];
+  const wrap = $('.hero-slides');
+  const slides = [wrap.querySelector('img')];
+  heroPhotos.slice(1).forEach(() => { const im = document.createElement('img'); im.alt = ''; wrap.append(im); slides.push(im); });
+  const load = (i) => { const im = slides[i]; if (im && !im.src) { im.src = `img/${heroPhotos[i]}.jpg`; im.classList.toggle('portrait', heroPhotos[i].startsWith('studio') || heroPhotos[i] === 'hoop-studio'); } };
+  load(1);
   let current = 0, timer;
-  slides.forEach((_, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', `${i + 1}`);
-    b.setAttribute('aria-selected', String(i === 0));
-    b.addEventListener('click', () => { show(i); restart(); });
-    dots.append(b);
-  });
+  $('.hero-dots')?.remove();
   function show(i) {
+    load(i); load((i + 1) % slides.length);
     slides[current].classList.remove('is-on');
-    dots.children[current].setAttribute('aria-selected', 'false');
     current = i;
     slides[current].classList.add('is-on');
-    dots.children[current].setAttribute('aria-selected', 'true');
   }
-  const restart = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % slides.length), 5500); };
+  const restart = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % slides.length), 5000); };
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
 
   // ---------- Lightbox ----------

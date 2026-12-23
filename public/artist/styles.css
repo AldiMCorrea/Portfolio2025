@@ -301,3 +301,6 @@ h1 { margin-bottom: 26px; }
 .reel-frame video { display: block; width: 100%; border-radius: 22px; background: #000; aspect-ratio: 16 / 9; }
 .reel-frame video.is-vertical { aspect-ratio: 9 / 16; max-height: 82svh; margin: 0 auto; width: auto; max-width: 100%; }
 .reel-credit { margin: 14px 4px 0; font-size: .82rem; color: var(--ink-3); }
+
+/* Fotos verticales del estudio en la portada: encuadre más alto */
+.hero-editorial .hero-slides img.portrait { object-position: 60% 22%; }
