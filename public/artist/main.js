@@ -25,6 +25,7 @@
     'stu.sub': 'Routines I created with my static trapeze, aerial hoop and silks students for the end-of-year showcases.',
     'stu.all': 'All', 'stu.trape': 'Trapeze & hoop · 2019', 'stu.gato': 'The Cat in the Hat · silks 2021', 'stu.payasas': 'Wicked clowns · trapeze 2021',
     'stu.credit': 'Photos: Best Shot · Expresarte 2019 & 2021',
+    'stu.dl': 'Download full size', 'stu.allTitle': 'Download every photo of the act:',
     'nav.artist': 'Artist', 'nav.coach': 'Coach',
     'hero.role1': 'Aerial artist · National champion', 'hero.role2': 'Aerial Coach & Mentor',
     'hero.strip': "Get in touch and let's create something magical together.",
@@ -129,9 +130,11 @@
   // ---------- Lightbox ----------
   const lb = $('#lightbox'), lbImg = $('img', lb);
   let list = [], idx = 0;
-  function openLb(items, i) { list = items; idx = i; lbImg.src = list[idx]; lb.hidden = false; document.body.style.overflow = 'hidden'; $('.lb-close').focus(); }
+  let dls = null; const lbDl = $('.lb-dl', lb);
+  const paintDl = () => { const u = dls && dls[idx]; lbDl.hidden = !u; if (u) lbDl.href = u; };
+  function openLb(items, i, dl) { list = items; idx = i; dls = dl || null; paintDl(); lbImg.src = list[idx]; lb.hidden = false; document.body.style.overflow = 'hidden'; $('.lb-close').focus(); }
   function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
-  const step = (d) => { idx = (idx + d + list.length) % list.length; lbImg.src = list[idx]; };
+  const step = (d) => { idx = (idx + d + list.length) % list.length; lbImg.src = list[idx]; paintDl(); };
   $('.lb-close').addEventListener('click', closeLb);
   $('.lb-prev').addEventListener('click', () => step(-1));
   $('.lb-next').addEventListener('click', () => step(1));
@@ -156,7 +159,7 @@
       const b = document.createElement('button');
       b.type = 'button'; b.dataset.cat = cat;
       b.innerHTML = `<img src="img/alumnos/${key}-sm.jpg" alt="" loading="lazy">`;
-      b.addEventListener('click', () => { const vis = btns.filter((x) => !x.hidden); openLb(vis.map((x) => `img/alumnos/${stuData[btns.indexOf(x)][1]}.jpg`), vis.indexOf(b)); });
+      b.addEventListener('click', () => { const vis = btns.filter((x) => !x.hidden); const k = (x) => stuData[btns.indexOf(x)][1]; openLb(vis.map((x) => `img/alumnos/${k(x)}.jpg`), vis.indexOf(b), vis.map((x) => k(x).startsWith('estudio-') ? `img/alumnos/${k(x)}.jpg` : `https://drive.usercontent.google.com/download?id=${k(x).replace(/^(c10|2021-gato|2021-payasas)-/, '')}&export=download`)); });
       stuWrap.append(b); btns.push(b);
     });
     $$('#stu-filters button').forEach((f) => f.addEventListener('click', () => {

@@ -325,3 +325,8 @@ h1 { margin-bottom: 26px; }
 .socials-sm .social { padding: 0; width: 42px; height: 42px; justify-content: center; }
 .strip-actions { display: flex; align-items: center; gap: 14px; }
 .footer { align-items: center; }
+
+/* Descargas para alumnos */
+.lb-dl { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+.lb-dl[hidden] { display: none; }
+.stu-all { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; color: var(--ink-2); }
