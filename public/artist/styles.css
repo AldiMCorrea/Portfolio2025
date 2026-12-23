@@ -347,3 +347,7 @@ h1 { margin-bottom: 26px; }
 .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 48px; height: 48px; border-radius: 50%; font-size: 1.6rem; line-height: 1; display: grid; place-items: center; cursor: pointer; }
 .car-prev { left: -18px; } .car-next { right: -18px; }
 @media (max-width: 700px) { .car-btn { display: none; } .car-track button { height: 300px; } }
+
+/* Videos en tarjetas de disciplinas */
+.disc-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; z-index: -2; opacity: 0; transition: opacity .8s ease; }
+.disc-video.is-on { opacity: 1; }

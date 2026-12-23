@@ -136,6 +136,16 @@
     hv.play().catch(() => {});
   }
 
+  // Videos de Instagram en las tarjetas de straps y hammock: se reproducen solo cuando se ven
+  const dvs = document.querySelectorAll('.disc-video');
+  if (dvs.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().then(() => v.classList.add('is-on')).catch(() => {}); } else v.pause();
+    }), { threshold: 0.35 });
+    dvs.forEach((v) => io.observe(v));
+  }
+
   // ---------- Lightbox ----------
   const lb = $('#lightbox'), lbImg = $('img', lb);
   let list = [], idx = 0;
