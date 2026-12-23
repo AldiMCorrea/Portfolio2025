@@ -112,7 +112,10 @@
 
   // ---------- Hero: video corto de la Final TAAT ----------
   const hv = $('.hero-video');
-  if (hv && matchMedia('(prefers-reduced-motion: reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
+  if (hv) {
+    hv.src = matchMedia('(max-width: 760px)').matches ? hv.dataset.v : hv.dataset.h;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
+  }
 
   // Videos de Instagram en las tarjetas de straps y hammock: se reproducen solo cuando se ven
   const dvs = document.querySelectorAll('.disc-video');

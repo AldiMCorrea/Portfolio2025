@@ -44,7 +44,6 @@
 
   <!-- HERO: texto a la izquierda, video de la Final TAAT a la derecha -->
   <section class="hero hero-editorial hero-split">
-    <div class="hs-glow" aria-hidden="true"></div>
     <div class="hs-text">
       <p class="award glass-chip"><span aria-hidden="true">🏆</span> <span data-i18n="hero.award">Campeona nacional TAAT · Clasificada al Mundial 2020</span></p>
       <h1 class="wordmark" aria-label="Aldana Correa"><span class="wm-caps">Aldana</span><span class="wm-script">Correa</span></h1>
@@ -55,10 +54,10 @@
         <a href="#booking" class="btn btn-glass" data-i18n="hero.cta2">Contratar un acto</a>
       </div>
     </div>
-    <figure class="hs-media">
-      <video class="hero-video" muted loop playsinline autoplay preload="auto" poster="video/hero-poster.jpg" src="video/hero.mp4" aria-hidden="true"></video>
-      <figcaption data-i18n="hero.cap">Final Nacional TAAT 2019 · Trapecio fijo</figcaption>
-    </figure>
+    <div class="hs-bg" aria-hidden="true">
+      <video class="hero-video" muted loop playsinline autoplay preload="auto" poster="video/hero-poster.jpg" data-h="video/hero.mp4" data-v="video/hero-vertical.mp4"></video>
+    </div>
+    <p class="hs-cap" data-i18n="hero.cap">Final Nacional TAAT 2019 · Trapecio fijo</p>
   </section>
   <div class="hero-strip">
     <p data-i18n="hero.strip">Escribime y creemos algo mágico juntos.</p>
