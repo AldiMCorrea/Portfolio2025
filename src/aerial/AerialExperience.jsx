@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaMoon, FaSun, FaInstagram, FaWhatsapp, FaUsers, FaMapMarkerAlt } from 'react-icons/fa';
 import './AerialExperience.css';
+import AuralixCredit from '../components/AuralixCredit';
 import logoBlack from './aerial-logo-black.png';
 import logoWhite from './aerial-logo-white.png';
 import coachPhoto from './coach.png';
@@ -364,6 +365,7 @@ function AerialExperience() {
         <p className="ae-footer-copyright">
           © {new Date().getFullYear()} Aerial Experience. {t('footer.rights')} · <a href="/">aldicorrea.com</a>
         </p>
+        <AuralixCredit spanish={i18n.resolvedLanguage === 'es'} />
       </footer>
     </div>
   );

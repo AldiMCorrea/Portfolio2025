@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import './App.css';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -8,6 +9,7 @@ import Resume from './components/Resume';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import TypingEffect from './components/TypingEffect';
+import AuralixCredit from './components/AuralixCredit';
 
 const getInitialTheme = () => {
   if (typeof window === 'undefined') return 'light';
@@ -16,6 +18,7 @@ const getInitialTheme = () => {
 
 function App() {
   const [theme, setTheme] = useState(getInitialTheme);
+  const { i18n } = useTranslation();
 
   // Stamp the explicit choice on <html> so it always wins over the OS/browser
   // preference, in both directions (light chosen while OS is dark, and vice versa).
@@ -43,6 +46,9 @@ function App() {
           `"The future belongs to those who believe in the beauty of their dreams." - Eleanor Roosevelt`
         ]} />
       </main>
+      <footer style={{ padding: '0 20px 36px' }}>
+        <AuralixCredit spanish={i18n.language?.startsWith('es')} tagline={false} />
+      </footer>
     </div>
   );
 }
